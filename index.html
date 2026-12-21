@@ -340,6 +340,29 @@ table.stmt{width:100%;border-collapse:collapse;font-size:14px}
 .tgl input{width:20px;height:20px;accent-color:var(--ink)}
 .toast{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 40px rgba(10,14,21,.3);animation:rise .25s ease both;white-space:nowrap;max-width:calc(100% - 32px)}
 .sofiabar{display:none}
+.ilink{display:inline-flex;align-items:center;gap:4px}
+.lk{max-width:540px}
+.live-card{background:var(--night);color:#fff;border-radius:22px;padding:22px 22px 20px;margin-bottom:16px}
+.live-card .eyebrow{color:#8B95A3;display:flex;align-items:center;gap:8px}
+.live-card b{display:block;font-size:26px;letter-spacing:-.02em;margin-top:10px;line-height:1.15}
+.live-card span{display:block;color:#B9C1CC;font-size:14px;margin-top:4px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:18px}
+.bar i{display:block;height:100%;width:64%;background:#7FD4AE;border-radius:9px}
+.tl li.done .node i{background:var(--go);border-color:var(--go);color:#fff}
+.tl li.now .node i{border-color:var(--pend);color:var(--pend);box-shadow:0 0 0 5px var(--pendbg)}
+.tl li.done b,.tl li.done .tm{color:var(--muted)}
+.otp{font-family:var(--mono);font-size:26px;letter-spacing:.45em;text-align:center;height:62px;border:1px solid var(--line2);border-radius:14px;width:100%;padding:0 0 0 .45em;color:var(--ink);background:#fff}
+.sso{display:flex;flex-direction:column;gap:10px}
+.found{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.found:first-of-type{border-top:0}
+.found input{width:20px;height:20px;accent-color:var(--ink)}
+.found .tx{flex:1;min-width:0}
+.found b{display:block;font-weight:600}
+.found .tx>span{display:block;font-size:13px;color:var(--muted)}
+.bring{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.bring li{display:flex;gap:10px;align-items:flex-start}
+.linkrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:12px;padding:0 6px 0 12px;height:46px;margin-top:6px}
+.linkrow code{flex:1;font-family:var(--mono);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ---------- prototype panel ---------- */
 .proto{position:fixed;left:18px;bottom:18px;z-index:100;font-size:13px}
@@ -530,9 +553,10 @@ function defaults(){
   return {route:'home',role:'concierge',currency:'GBP',viewport:'desktop',scenario:'instant',tripState:'confirmed',
     protoOpen:window.innerWidth>1100,trip:tripDefaults('concierge'),option:'fab',others:false,payment:'card',channel:'WhatsApp',
     updates:'me',trav:{james:true,anna:true,max:true},share:{times:true,arranger:true,price:false},
-    check:0,offerReady:false,approved:false,savedRecord:false,chat:null,q:''};
+    check:0,offerReady:false,approved:false,savedRecord:false,chat:null,q:'',
+    linkState:'upcoming',linkContact:'booker',linkOff:false,acct:{step:'choose',done:false,later:false,method:'Apple',earlier:true},signin:'start'};
 }
-let S=load()||defaults();
+let S=Object.assign(defaults(),load()||{});
 let T={pop:null,drawer:null,toast:null,typing:false}; // transient
 function load(){try{const s=JSON.parse(sessionStorage.getItem('fbw-proto'));return s&&s.trip?s:null}catch(e){return null}}
 function save(){try{sessionStorage.setItem('fbw-proto',JSON.stringify(S))}catch(e){}}
@@ -591,7 +615,7 @@ function header(dark){
   else nav=`<a href="#home">How it works</a><a href="#home">Aircraft</a><a href="#home">The promise</a><a href="#home">For bookers</a>`;
   const home=r.booker?'#workspace':'#home';
   const sofia=`<button class="pill" data-act="chat"><span class="live"></span>Sofia <span class="sub">· replies in about 5 min</span></button>`;
-  const who=r.guest?`<button class="pill hide-n" data-act="signin">Sign in</button>`:`<a class="me" href="${r.booker?'#workspace':'#trip'}" aria-label="${esc(r.user)}">${r.initials}</a>`;
+  const who=r.guest&&S.acct.done?`<a class="me" href="#trip" aria-label="Alex Morgan">AM</a>`:r.guest?`<button class="pill" data-act="signin">Sign in</button>`:`<a class="me" href="${r.booker?'#workspace':'#trip'}" aria-label="${esc(r.user)}">${r.initials}</a>`;
   return `<header class="hdr ${dark?'dark':''}"><div class="hdr-in">
     <a class="logo" href="${home}">${LOGO}FBW</a>
     <nav class="nav" aria-label="Main">${nav}</nav>
@@ -612,7 +636,7 @@ function personCard(title,sub){
 }
 function footer(){return `<footer class="foot"><span>FBW · Private flights, door to door</span><span>Flights operated by <span class="ph">[Operator Ltd]</span>, UK CAA AOC <span class="ph">[no.]</span></span><span class="sp"></span><span>Prototype · sample data · square brackets are facts to confirm</span></footer>`}
 function sofiaBar(){
-  if(['signoff'].includes(S.route))return'';
+  if(['signoff','link'].includes(S.route))return'';
   return `<div class="sofiabar"><div class="av">SM<span class="on"></span></div><div class="tx"><b>Sofia, here for you</b>Replies in about 5 min</div><button class="btn btn-ghost" data-act="chat">${ic('chat',16)}Message</button><button class="btn btn-primary" data-act="toast" data-arg="Calling Sofia on +44 20 [0000 0000]" aria-label="Call Sofia">${ic('phone',16)}</button></div>`;
 }
 
@@ -844,7 +868,7 @@ SCREENS.quote=()=>{
       <p class="why">${esc(q.why)} Flown by <span class="ph">[Operator Ltd]</span>, licensed UK operator · <button class="link" data-act="drawer" data-arg="trust">Why you can trust this</button></p>
       ${smart}
       <div class="cta-row"><a class="btn btn-primary" href="#confirm" style="min-width:240px">Confirm booking</a>
-        ${r.booker?`<a class="link" href="#signoff" data-act="sentsignoff">Send to ${esc(principal().short)} for sign-off</a>`:`<button class="link" data-act="chat">Ask Sofia a question</button>`}</div>
+        ${r.booker?`<a class="link" href="#link" data-act="sentsignoff">Send to ${esc(principal().short)} for sign-off</a>`:`<button class="link" data-act="chat">Ask Sofia a question</button>`}</div>
       <div class="hold">${ic('lock',15)}Card held, charged only once every leg is confirmed. Price held until 18:00 today.</div>
       <hr class="hr">
       ${S.others?`<div class="eyebrow">Other aircraft</div>${others.map(altRow).join('')}<div style="margin-top:12px"><button class="link small" data-act="others">Hide</button></div>`
@@ -937,6 +961,8 @@ SCREENS.trip=()=>{
     <div class="row" style="margin-bottom:20px;align-items:flex-end"><div><div class="eyebrow">FBW-2417 · ${fmtDate(t.date)}</div><h1 class="h2" style="margin-top:8px">${r.booker?esc(principal().name)+' · ':''}${esc(shortPlace(t.from))} → ${esc(t.to.name)}</h1></div></div>
     <div class="grid2"><div>
       ${band}
+      ${r.guest&&!S.acct.done&&!S.acct.later?`<div class="card tight" style="margin-bottom:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><span class="av" style="background:#EEF0F3;color:var(--ink)">${ic('lock',20)}</span><div style="flex:1;min-width:220px"><b>Keep this trip in one place</b><div class="small muted">Save FBW-2417, your travellers and addresses to an account, so next time it’s filled in. No password.</div></div><button class="btn btn-primary btn-sm" data-act="drawer" data-arg="save">Save to an account</button><button class="link small" data-act="acctlater">Not now</button></div>`:''}
+      ${r.guest&&S.acct.done?`<div class="small muted row" style="margin:-6px 0 16px;gap:8px">${ic('check',15,2)}Saved to your account · alex.morgan@email.com</div>`:''}
       <div class="card"><ul class="tl">${legs.map((l,i)=>{const chg=st==='changed'&&i===lastLand;
         return `<li class="${l[4]||''} ${chg?'chg':''}"><span class="tm">${l[0]}</span><span class="node"><i>${ic(l[1],14,1.8)}</i></span><div><b>${chg?'Luc meets you at the aircraft':esc(l[2])}</b><span>${chg?'Mercedes V-Class · replaces the first car':esc(l[3])}</span></div><span class="lst">${chg?'<span class="tag warn">Changed</span>':st==='pending'&&l[1]==='jet'?'<span class="tag pend">Confirming</span>':''}</span></li>`}).join('')}</ul>
         ${r.booker&&!S.savedRecord?`<div class="prompt">${ic('doc',20)}<div style="flex:1"><b>Save to James’s record?</b><div class="small muted">New from this trip: villa address in Cap Ferrat · Max travels in the cabin · prefers a V-Class at arrival.</div><div class="row" style="margin-top:12px"><button class="btn btn-primary btn-sm" data-act="saverec">Save</button><button class="link small" data-act="saverec">Not now</button></div></div></div>`:''}
@@ -954,25 +980,73 @@ SCREENS.trip=()=>{
     </aside></div></div>`;
 };
 
-SCREENS.signoff=()=>{
-  ensureTrip();const r=R(),t=S.trip,q=curOpt(),ap=S.approved;
-  if(!r.booker) return `${header()}<div class="wrap narrow"><div class="card"><h1 class="h2">Sign-off is for people who book for someone else.</h1><p class="muted">Switch to Concierge / EA or Travel adviser in the prototype panel to see what the principal receives.</p></div></div>`;
-  return `<div class="hdr"><div class="hdr-in"><span class="logo">${LOGO}FBW</span><span class="sp"></span><a class="link small" href="#quote">${ic('back',14)} Back to ${r.booker?r.first+'’s':'booker'} view</a></div></div>
-  <div class="wrap" style="max-width:560px">
-    <div class="tag pend" style="margin-bottom:18px">Preview · what ${esc(principal().short)} sees</div>
-    <h1 class="h2">${esc(r.first||'Your assistant')} has arranged your trip to ${esc(t.to?t.to.name.split(', ').pop():'')}</h1>
-    <div class="card" style="margin-top:22px">
-      <div class="eyebrow">${fmtDate(t.date)} · car at ${q.legs[0][0]}</div>
-      <ul class="tl" style="margin-top:18px">${q.legs.map(l=>`<li class="${l[4]||''}" style="grid-template-columns:50px 30px minmax(0,1fr);padding-bottom:16px"><span class="tm">${l[0]}</span><span class="node"><i>${ic(l[1],14,1.8)}</i></span><div><b>${esc(l[2])}</b></div></li>`).join('')}</ul>
-      <div class="row" style="margin-top:4px"><span class="small muted">${partyText(t.party)}</span><span class="sp"></span><b style="font-size:22px">${money(q.price)} all in</b></div>
-      ${ap?`<div class="status ok" style="margin:20px 0 0"><span class="si">${ic('check',18,2.2)}</span><div><b>Approved. ${esc(r.first)} will confirm it.</b><span>Sofia Marin at FBW looks after this trip.</span></div></div>`
-        :`<button class="btn btn-primary btn-block" style="margin-top:22px" data-act="approve">Approve</button><button class="btn btn-ghost btn-block" style="margin-top:10px" data-act="chat">Ask ${esc(r.first)} a question</button>`}
-      <p class="xs muted" style="margin:16px 0 0">Sofia Marin at FBW looks after this trip · +44 20 <span class="ph">[0000 0000]</span></p>
-    </div>
-    <div class="card tight" style="margin-top:16px"><div class="eyebrow" style="margin-bottom:10px">In ${esc(r.first)}’s trip record</div>
-      <div class="small" style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px"><span class="mono muted">10:31</span><span>Sent to ${esc(principal().short)} by ${esc(r.user)}</span>${ap?`<span class="mono muted">10:42</span><span>Approved by ${esc(principal().short)}</span><span class="mono muted">10:42</span><span>Card held</span>`:''}</div>
-      <button class="link xs" style="margin-top:10px" data-act="toast" data-arg="Exported as PDF for the client’s file">Export for the client’s file</button></div>
+function daysUntil(iso){const d=Math.round((new Date(iso+'T12:00:00')-new Date(new Date().toDateString()+' 12:00'))/864e5);return d<=0?'Today':d===1?'Tomorrow':`In ${d} days`}
+function dayBefore(iso){const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()-1);return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+function liveLegs(){return curOpt().legs.map(l=>S.tripState==='changed'&&l[1]==='land'?[l[0],l[1],'Luc meets you at the aircraft','Mercedes V-Class · updated by Sofia, 11:02',l[4],'chg']:l)}
+
+SCREENS.link=()=>{
+  ensureTrip();
+  const r=R(),t=S.trip,q=curOpt(),s=S.share,bk=r.booker;
+  const name=bk?principal().short:(r.owner?'Mark':'Alex');
+  const dest=t.to.name.split(', ').pop();
+  const st=(!bk&&S.linkState==='approve')?'upcoming':S.linkState;
+  const viaBooker=bk&&S.linkContact==='booker';
+  const contact=viaBooker?{init:r.initials,who:r.first,line:`${esc(r.user)} · ${esc(r.org)}`,act:`data-act="toast" data-arg="Opens a WhatsApp chat with ${esc(r.first)}"`}
+    :{init:'SM',who:'Sofia',line:'Sofia Marin at FBW · +44 20 <span class="ph">[0000 0000]</span>',act:'data-act="chat"'};
+  const top=`<div class="hdr"><div class="hdr-in"><span class="logo">${LOGO}FBW</span><span class="sp"></span><a class="link small ilink" href="#trip">${ic('back',14)} Back to ${bk?esc(r.first)+'’s':'your'} view</a></div></div>`;
+  const pv=`<div class="tag pend" style="margin-bottom:18px">Preview · what ${esc(name)} sees</div>`;
+  if(S.linkOff) return `${top}<div class="wrap lk">${pv}<div class="card"><h1 class="h2">This link has been turned off.</h1><p class="muted" style="margin:10px 0 18px">Ask ${bk?esc(r.first):'the person who sent it'} for a new one.</p><button class="btn btn-ghost btn-sm" data-act="linkon">Turn it back on</button></div></div>`;
+  const legs=liveLegs(),now=0;
+  let state='';
+  if(st==='approve') state=S.approved
+    ?`<div class="status ok"><span class="si">${ic('check',18,2.2)}</span><div><b>Approved at 10:42.</b><span>${esc(r.first)} is confirming it now. This page updates itself.</span></div></div>`
+    :`<div class="card" style="margin-bottom:16px"><div class="eyebrow">Waiting for your OK</div><p style="margin:10px 0 18px;font-size:16px">${esc(r.first)} has arranged this trip for you. Approve it and ${esc(r.first)} confirms the booking.</p>${s.price?`<div class="row" style="margin-bottom:18px"><span class="muted small">Fixed, all in</span><span class="sp"></span><b style="font-size:22px">${money(q.price)}</b></div>`:''}<button class="btn btn-primary btn-block" data-act="approve">Approve</button><button class="btn btn-ghost btn-block" style="margin-top:10px" ${contact.act}>Ask ${esc(contact.who)} a question</button></div>`;
+  else if(st==='dayof') state=`<div class="live-card"><div class="eyebrow"><span class="live"></span>Live · updated 08:09</div><b>Daniel is 6 min away.</b><span>Mercedes S-Class · LX24 FBW · he’ll call when he’s outside.</span><div class="bar"><i></i></div><div class="row xs" style="margin-top:8px;color:#8B95A3"><span>Left the depot 07:52</span><span class="sp"></span><span>At your door 08:15</span></div></div>`;
+  else state=S.tripState==='changed'
+    ?`<div class="status warn"><span class="si">${ic('car',18)}</span><div><b>Your arrival car has changed. Nothing for you to do.</b><span>Luc will meet you at the aircraft. Still at the door by 13:20.</span></div></div>`
+    :`<div class="status ok"><span class="si">${ic('check',18,2.2)}</span><div><b>Confirmed. Everything is booked, door to door.</b><span>${daysUntil(t.date)} · driver details arrive ${dayBefore(t.date)}</span></div></div>`;
+  const tl=`<ul class="tl" style="margin-top:4px">${legs.map((l,i)=>{const cls=[l[4]||'',l[5]||'',st==='dayof'?(i<now?'done':i===now?'now':''):''].join(' ');
+    return `<li class="${cls}" style="grid-template-columns:52px 30px minmax(0,1fr)"><span class="tm">${l[0]}</span><span class="node"><i>${ic(l[1],14,1.8)}</i></span><div><b>${esc(l[2])}</b>${s.times?`<span>${esc(l[3])}</span>`:''}</div></li>`}).join('')}</ul>`;
+  const bring=bk?['Passports for James and Anna','Max’s pet passport and rabies record','No check-in: arrive any time before 09:00']:['Your passport','No check-in: arrive any time before 09:00'];
+  return `${top}<div class="wrap lk">${pv}
+    ${s.arranger&&bk?`<div class="small muted" style="margin-bottom:6px">Arranged by ${esc(r.user)} · ${esc(r.org)}</div>`:''}
+    <h1 class="h2">${esc(name)}, your trip to ${esc(dest)}</h1>
+    <p class="muted" style="margin:8px 0 20px">${fmtDate(t.date)} · door to door ${q.d2d}${s.price&&st!=='approve'?` · ${money(q.price)} all in`:''}</p>
+    ${state}
+    <div class="card" style="padding:22px 22px 4px">${tl}</div>
+    ${st!=='approve'?`<div class="card tight" style="margin-top:16px"><h3>What to bring</h3><ul class="bring">${bring.map(b=>`<li>${ic('check',16,2)}${b}</li>`).join('')}</ul>
+      <div class="row" style="margin-top:16px"><button class="chip" data-act="toast" data-arg="Added to your calendar">${ic('cal',15)}Add to calendar</button></div></div>`:''}
+    <div class="pcard" style="margin-top:16px"><div class="person"><div class="av">${contact.init}</div><div><b>Questions? Message ${esc(contact.who)}</b><span>${contact.line}</span></div></div>
+      <div class="acts"><button class="btn btn-ghost btn-sm" ${contact.act}>${ic('chat',16)}Message</button><button class="btn btn-ghost btn-sm" data-act="toast" data-arg="Calling ${esc(contact.who)}">${ic('phone',16)}Call</button></div></div>
+    <p class="xs muted" style="margin:18px 0 0;text-align:center">This link is private to you. ${bk?esc(r.first):'The sender'} can turn it off at any time, and it stops working after the trip.</p>
   </div>`;
+};
+SCREENS.signoff=()=>{S.linkState='approve';return SCREENS.link()};
+
+function ssoButtons(next){return `<div class="sso">${['Apple','Google'].map(m=>`<button class="btn btn-ghost btn-block" data-act="${next}" data-arg="${m}">Continue with ${m}</button>`).join('')}<button class="btn btn-ghost btn-block" data-act="${next}" data-arg="Email">${ic('send',16)}Email me a sign-in link</button></div>`}
+function otpBlock(where,next){return `<label class="inp" style="margin-top:18px">6-digit code<input class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······" aria-label="6-digit code"></label>
+  <button class="btn btn-primary btn-block" style="margin-top:14px" data-act="${next}">Verify</button>
+  <div class="row xs muted" style="margin-top:12px"><span>Sent to ${where}</span><span class="sp"></span><button class="link xs" data-act="toast" data-arg="New code sent">Resend code</button></div>
+  <p class="xs muted" style="margin:10px 0 0">Prototype: any code works.</p>`}
+function foundTrips(){ensureTrip();const t=S.trip;return [['FBW-2417',`${shortPlace(t.from)} → ${t.to.name}`,`${fmtDate(t.date)} · upcoming`],['FBW-2203','London → Jersey','2 Dec · completed · invoice ready']]}
+
+SCREENS.signin=()=>{
+  const r=R(),st=S.signin;
+  let body='';
+  if(st==='start') body=`<h1 class="h2">Sign in</h1><p class="muted" style="margin:8px 0 22px">No password. Use Apple, Google or a link by email.</p>${ssoButtons('sinmethod')}
+    <div class="card tight" style="margin-top:26px"><h3>Booked as a guest?</h3><p class="small muted" style="margin:0 0 14px">Find your booking with its reference and the email or mobile you booked with. Then save it to an account.</p><button class="btn btn-ghost btn-sm" data-act="sin" data-arg="find">Find my booking</button></div>
+    <p class="small muted" style="margin-top:22px">Book for clients? <button class="link small" data-act="becomebooker">Sign in to your workspace</button></p>`;
+  else if(st==='find') body=`<button class="link small ilink" data-act="sin" data-arg="start">${ic('back',14)} Back</button><h1 class="h2" style="margin-top:14px">Find my booking</h1><p class="muted" style="margin:8px 0 22px">It’s on your confirmation message, and starts with FBW.</p>
+    <div class="stack" style="gap:12px"><label class="inp">Booking reference<input value="FBW-2417" autocomplete="off"></label><label class="inp">Email or mobile you booked with<input value="alex.morgan@email.com" autocomplete="email"></label></div>
+    <button class="btn btn-primary btn-block" style="margin-top:18px" data-act="sin" data-arg="code">Send me a code</button>
+    <p class="xs muted" style="margin:12px 0 0">Can’t find it? <button class="link xs" data-act="chat">Ask Sofia</button>, who can look it up for you.</p>`;
+  else if(st==='code') body=`<h1 class="h2">Check it’s you</h1><p class="muted" style="margin:8px 0 0">We sent a code to the email on the booking. It proves the trip is yours.</p>${otpBlock('alex•••@email.com','sinfound')}`;
+  else body=`<span class="tag go">${ic('check',13,2)}Found</span><h1 class="h2" style="margin-top:14px">We found 2 trips booked with alex.morgan@email.com</h1>
+    <div class="card tight" style="margin-top:20px">${foundTrips().map(([ref,rt,sub])=>`<label class="found"><input type="checkbox" checked><span class="tx"><b>${esc(rt)}</b><span><span class="mono">${ref}</span> · ${esc(sub)}</span></span></label>`).join('')}
+      <p class="small muted" style="margin:10px 0 6px">Saved with them: 2 travellers, 2 addresses and your WhatsApp number.</p></div>
+    ${S.acct.method&&S.signin==='found'&&S.acct.fromSso?`<button class="btn btn-primary btn-block" style="margin-top:18px" data-act="signindone">Add them to my account</button>`
+      :`<h3 style="margin:24px 0 12px;font-size:15px">Save them to an account</h3>${ssoButtons('signindone')}`}`;
+  return `${header()}<div class="wrap" style="max-width:460px">${body}</div>`;
 };
 
 SCREENS.client=()=>{
@@ -1029,8 +1103,26 @@ function drawer(){
         ${r.booker?`<label class="tgl"><input type="checkbox" data-bind="share.arranger" ${s.arranger?'checked':''}>Your name as the arranger</label>`:''}
         <label class="tgl"><input type="checkbox" data-bind="share.price" ${s.price?'checked':''}>Price</label>
         <p class="xs muted" style="margin:8px 0 0">Never shown: ${r.commission?'commission, ':''}internal notes, other clients.</p></div>
+      ${r.booker?`<div style="margin-top:18px"><div class="eyebrow" style="margin-bottom:8px">Questions go to</div><div class="seg" role="group" aria-label="Questions go to"><button class="${S.linkContact==='booker'?'on':''}" data-act="set" data-arg="linkContact:booker">You</button><button class="${S.linkContact==='fbw'?'on':''}" data-act="set" data-arg="linkContact:fbw">Sofia at FBW</button></div></div>`:''}
+      <div style="margin-top:18px"><div class="eyebrow">The link</div><div class="linkrow"><code>fbw.com/t/7Hq2-Vx9K</code><button class="btn btn-ghost btn-sm" style="height:34px" data-act="toast" data-arg="Link copied">Copy</button></div>
+        <div class="row xs muted" style="margin-top:8px"><span>No sign-in needed · stops working after ${fmtDate(S.trip.date)}</span><span class="sp"></span>${S.linkOff?`<button class="link xs" data-act="linkon">Turn link on</button>`:`<button class="link xs" data-act="linkoff">Turn link off</button>`}</div></div>
       <div class="row" style="margin-top:18px">${['WhatsApp','Email','PDF','Calendar'].map(c=>`<button class="chip" data-act="toast" data-arg="Live itinerary sent by ${c}">${c}</button>`).join('')}</div>
+      <button class="btn btn-primary btn-block" style="margin-top:18px" data-act="previewlink">Preview what ${r.booker?esc(name):'they'} see${r.booker?'s':''}</button>
     </div></aside>`;
+  }
+  if(T.drawer==='save'){
+    const a=S.acct,steps={choose:'',code:'',done:''};
+    let b='';
+    if(a.step==='choose') b=`<p style="margin:0 0 18px">Keep this trip and everything you entered in one place. Next time it’s filled in for you. No password.</p>
+      <div class="card tight" style="margin-bottom:20px"><div class="eyebrow" style="margin-bottom:8px">What we’ll save</div><ul class="incl">
+      <li>${ic('check',16,2)}Trip FBW-2417, with live status and the invoice</li><li>${ic('check',16,2)}Travellers: ${esc(partyText(S.trip.party))}</li><li>${ic('check',16,2)}Addresses: ${esc(S.trip.from?S.trip.from.name:'')}, ${esc(S.trip.to?S.trip.to.name:'')}</li><li>${ic('check',16,2)}How Sofia reaches you: ${S.channel}</li></ul></div>
+      ${ssoButtons('acctmethod')}`;
+    else if(a.step==='code') b=`<p style="margin:0">Check it’s you. We sent a code to <b>+44 7700 •••123</b>, the number on this booking.</p>${otpBlock('+44 7700 •••123','acctverified')}`;
+    else b=`<div class="status ok" style="margin-bottom:18px"><span class="si">${ic('check',18,2.2)}</span><div><b>Account created</b><span>Signed in with ${a.method==='Email'?'an email link':a.method} as alex.morgan@email.com</span></div></div>
+      <div class="card tight"><b>We also found an earlier trip booked with this number</b>
+      <label class="found" style="border-top:0;padding-bottom:0"><input type="checkbox" data-bind="acct.earlier" ${a.earlier?'checked':''}><span class="tx"><b>London → Jersey</b><span><span class="mono">FBW-2203</span> · 2 Dec · completed · invoice ready</span></span></label></div>
+      <button class="btn btn-primary btn-block" style="margin-top:20px" data-act="acctdone">Done</button>`;
+    return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-label="Save this trip to an account"><div class="dhead"><b>${a.step==='done'?'You’re all set':'Save this trip to an account'}</b><button class="x" data-act="close" aria-label="Close">${ic('x',16)}</button></div><div class="dbody">${b}</div></aside>`;
   }
   if(T.drawer==='chat'){
     const msgs=S.chat||[{f:'s',t:`Hi${r.first?' '+r.first:''}, I’m Sofia. I own ${r.booker?esc(principal().short)+'’s':'your'} trip${S.trip.to?' to '+esc(S.trip.to.name.split(', ').pop()):''}. Ask me anything here, or on ${S.channel}.`,tm:'10:31'}];
@@ -1052,12 +1144,14 @@ const NOTES={
   quote:['Price and door-to-door time first. The price appears once.','One recommended aircraft. Others are one tap away, not equal choices.','One smarter option, only if there is one.','Confirm on the spot. Sign-off is an optional link. Operator evidence is in a drawer.'],
   check:['“A person will confirm this” as a premium service: a name, a face and a deadline.','Uses the saved channel instead of asking again.','Never a dead end: an instant alternative stays one tap away.'],
   confirm:['Card held, charged only once every leg is confirmed.','Travellers come from the client record. Nothing re-entered; passport expiry flagged.','Route credit is a way to pay, not a trip type. Same flow for owners.','Audit line: who confirmed, and when.'],
-  trip:['Designed out: “Not yet confirmed” after paying. Pending says who and by when.','One status line. A leg shows only when it needs attention.','When something changes, say what we did, not what went wrong.','Ask to save what’s new to the client record.'],
+  link:['One link for the client: approve before booking, then the live trip. No sign-in; the link is the key.','The booker decides what shows and who the client contacts. Commission and notes never appear.','No “create an account” prompt here: bookers must never feel FBW is going round them to their clients.','The booker can turn it off at any time; it stops working after the trip.'],
+  signin:['No password: Apple, Google or an email link.','Guests find a past booking with its reference and the contact they booked with, plus a one-time code that proves it’s theirs.','Everything entered as a guest becomes the saved profile. Other trips with the same contact are found too.'],
+  trip:['Guests are asked to save the trip to an account after booking, never on the way to paying.','Designed out: “Not yet confirmed” after paying. Pending says who and by when.','One status line. A leg shows only when it needs attention.','When something changes, say what we did, not what went wrong.','Ask to save what’s new to the client record.'],
   signoff:['Optional, for the few who want it. Branded, no commission, no account.','Leaves an audit trail the booker can export.'],
   client:['One record per client that fills itself as you book.','Compliance fields stay in the back office. Commission and notes only for the booker.'],
   expired:['Recovery says what we can do now, not what went wrong.','Nothing is ever charged for an expired price.'],
 };
-const SCRS=[['home','Home (public)'],['workspace','Booker home'],['request','1 · Request'],['quote','2 · Quote'],['check','2 · Human check'],['confirm','3 · Confirm'],['trip','4 · Travel'],['signoff','Principal sign-off'],['client','Client record'],['expired','Recovery: expired']];
+const SCRS=[['home','Home (public)'],['workspace','Booker home'],['request','1 · Request'],['quote','2 · Quote'],['check','2 · Human check'],['confirm','3 · Confirm'],['trip','4 · Travel'],['link','Client trip link'],['signin','Sign in · find booking'],['client','Client record'],['expired','Recovery: expired']];
 function protoPanel(){
   const seg=(key,opts)=>`<div class="pseg">${opts.map(([v,l])=>`<button class="${S[key]===v?'on':''}" data-act="set" data-arg="${key}:${v}">${l}</button>`).join('')}</div>`;
   return `<button class="proto-toggle" data-act="proto" aria-expanded="${S.protoOpen}"><span class="k">Prototype</span>${esc(R().label)} · ${S.viewport==='phone'?'Phone':'Desktop'}</button>
@@ -1067,6 +1161,7 @@ function protoPanel(){
     <h4>Price</h4>${seg('scenario',[['instant','Instant'],['check','Needs a person']])}
     <h4>Trip status after booking</h4>${seg('tripState',[['pending','Being confirmed'],['confirmed','Confirmed'],['changed','Something changed']])}
     <h4>Currency</h4>${seg('currency',[['GBP','GBP'],['EUR','EUR'],['USD','USD']])}
+    ${S.route==='link'?`<h4>Client trip link</h4>${seg('linkState',[['approve','Waiting for OK'],['upcoming','Upcoming'],['dayof','On the day']])}${R().booker?`<div style="height:6px"></div>${seg('linkContact',[['booker','Questions to booker'],['fbw','Questions to Sofia']])}`:''}`:''}
     <h4>Screens</h4><div class="scr">${SCRS.map(([k,l])=>`<a href="#${k}" class="${S.route===k?'on':''}">${l}</a>`).join('')}</div>
     <h4>Why this screen</h4><ul class="why-list">${(NOTES[S.route]||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
     <div style="margin-top:14px"><button class="pseg" style="all:unset;cursor:pointer;color:#8B95A3;font-size:12px;text-decoration:underline" data-act="reset">Reset prototype</button></div>
@@ -1104,17 +1199,28 @@ const ACT={
   pay:k=>{S.payment=k},
   confirm:()=>{S.tripState='pending';S.savedRecord=false;go('trip');clearTimeout(simTimer);simTimer=setTimeout(()=>{if(S.route==='trip'&&S.tripState==='pending'){S.tripState='confirmed';toast(`Confirmed. Sent to you on ${S.channel}.`);render()}},4200)},
   saverec:()=>{S.savedRecord=true;toast('Saved to James’s record')},
-  sentsignoff:()=>{S.approved=false;toast(`Sent to ${principal().short} on WhatsApp. Opening their view.`)},
+  sentsignoff:()=>{S.approved=false;S.linkState='approve';S.linkOff=false;toast(`Sent to ${principal().short} on WhatsApp. Opening their view.`)},
   approve:()=>{S.approved=true;toast(`${principal().short} approved. Card held.`)},
   drawer:d=>{T.drawer=d;T.pop=null},
   chat:()=>{T.drawer='chat';T.pop=null;setTimeout(()=>{const i=document.getElementById('chatinput');i&&i.focus()},60)},
   close:()=>{T.drawer=null},
   toast:m=>toast(m),
-  signin:()=>{toast('Sign in with Google or Apple. Bookers land on their clients and trips.')},
+  signin:()=>{S.signin='start';go('signin')},
+  sin:a=>{S.signin=a;S.acct.fromSso=false},
+  sinmethod:m=>{S.acct.method=m;S.acct.fromSso=true;S.signin=R().guest?'found':'start';if(!R().guest)toast(`Signed in with ${m}`)},
+  sinfound:()=>{S.signin='found'},
+  signindone:m=>{if(m)S.acct.method=m;S.acct.done=true;S.signin='start';toast('Account created. Both trips saved.');go('trip')},
+  acctmethod:m=>{S.acct.method=m;S.acct.step='code'},
+  acctverified:()=>{S.acct.step='done'},
+  acctdone:()=>{S.acct.done=true;S.acct.step='choose';T.drawer=null;toast(S.acct.earlier?'Saved: 2 trips, travellers and addresses':'Saved: this trip, travellers and addresses')},
+  acctlater:()=>{S.acct.later=true;toast('We’ll ask once more with your receipt')},
+  linkoff:()=>{S.linkOff=true;toast('Link turned off. Anyone who opens it sees that it’s off.')},
+  linkon:()=>{S.linkOff=false},
+  previewlink:()=>{T.drawer=null;S.linkState=S.tripState==='pending'?'approve':'upcoming';go('link')},
   becomebooker:()=>{ACT.role('concierge');go('workspace')},
-  set:a=>{const[k,v]=a.split(':');S[k]=v;if(k==='tripState'&&S.route!=='trip'&&S.route!=='workspace')go('trip');if(k==='scenario'){S.offerReady=false;S.check=0}},
-  role:k=>{S.role=k;S.trip=tripDefaults(k);S.payment=k==='owner'?'credit':'card';S.option='fab';S.offerReady=false;S.check=0;S.chat=null;
-    if(!ROLES[k].booker&&['workspace','client','signoff'].includes(S.route))go('home');
+  set:a=>{const[k,v]=a.split(':');S[k]=v;if(k==='linkState'&&S.route!=='link')go('link');if(k==='tripState'&&S.route!=='trip'&&S.route!=='workspace')go('trip');if(k==='scenario'){S.offerReady=false;S.check=0}},
+  role:k=>{S.role=k;S.trip=tripDefaults(k);S.acct={...defaults().acct};S.signin='start';S.payment=k==='owner'?'credit':'card';S.option='fab';S.offerReady=false;S.check=0;S.chat=null;
+    if(!ROLES[k].booker&&['workspace','client'].includes(S.route))go('home');
     else if(ROLES[k].booker&&S.route==='home')go('workspace')},
   proto:()=>{S.protoOpen=!S.protoOpen},
   reset:()=>{try{sessionStorage.removeItem('fbw-proto')}catch(e){}S=defaults();T={pop:null,drawer:null,toast:null};go('home')},

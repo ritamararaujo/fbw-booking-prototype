@@ -13,6 +13,7 @@ Use the **Prototype** panel at the bottom left to switch:
 - **Price:** instant, or needs a person (the human check)
 - **Trip status after booking:** being confirmed, confirmed, something changed
 - **Currency:** GBP, EUR, USD
+- **Client trip link** (on that screen): waiting for approval, upcoming or on the day, and who the client's questions go to
 
 The panel also lists every screen, and a "Why this screen" note links each one to the research.
 
@@ -28,8 +29,9 @@ Four steps: **Request → Quote → Confirm → Travel**.
 | 2 · Quote | One fixed price and door-to-door time, one recommended aircraft |
 | 2 · Human check | A named person confirms helicopter landings, with a deadline |
 | 3 · Confirm | Travellers from the client record; card held, not charged |
-| 4 · Travel | One status line; amber only when something changed |
-| Principal sign-off | Optional approval view for the principal |
+| 4 · Travel | One status line; amber only when something changed. Guests can save the trip to an account here |
+| Client trip link | The page a booker sends their client: approve before booking, then the live trip and the day itself. No sign-in |
+| Sign in · find booking | No-password sign-in, and a guest finding a past booking with its reference and a one-time code |
 | Client record | People, places and preferences, saved as you book |
 | Recovery: expired | What happens when a held price runs out |
 
