@@ -35,6 +35,20 @@ Four steps: **Request → Quote → Confirm → Travel**.
 | Client record | People, places and preferences, saved as you book |
 | Recovery: expired | What happens when a held price runs out |
 
+### Website pages
+
+Every public page shares the header, a phone menu and a full footer. They follow the page layouts in the v0.3 brief.
+
+| Page | What it shows |
+| --- | --- |
+| Aircraft | Light jet, midsize jet and helicopter, filtered by need (a dog, skis, no runway). Details open in a panel |
+| Routes | Popular routes with fixed "from" prices, and a page per route with an example day and a price box |
+| The promise | Six stages you can check, what happens when something goes wrong, and live proof left empty until there are real numbers |
+| For advisers | Commission, the SOP template, a workspace preview, fractional owners and a short registration |
+| About us | Credentials first, then the story and the people you'll deal with |
+| Help and FAQ | Every channel, find a booking, and searchable answers grouped by before you book, before you fly and after you fly |
+| Terms and privacy | Booking terms, privacy, who operates your flight and complaints, in plain words first |
+
 ## Notes
 
 - All trips, names, prices and times are sample data.

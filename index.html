@@ -382,6 +382,107 @@ table.stmt{width:100%;border-collapse:collapse;font-size:14px}
 .why-list li{margin-bottom:6px}
 .why-list li::marker{color:#7FD4AE}
 
+
+/* ---------- website pages ---------- */
+.phero{background:linear-gradient(180deg,#E3E7EC 0%,var(--ground) 100%);border-bottom:1px solid var(--line)}
+.phero-in{max-width:1200px;margin:0 auto;padding:64px 28px 60px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+.phero-in.solo{grid-template-columns:minmax(0,1fr)}
+.phero h1{font-size:54px;line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:14px 0 0;max-width:820px}
+.phero p.lead{font-size:17.5px;line-height:1.55;color:var(--ink2);max-width:580px;margin:18px 0 0}
+.phero .row{margin-top:26px}
+.shot{position:relative;overflow:hidden;background:var(--night);border-radius:22px;min-height:280px;display:grid;place-items:center;align-content:center;gap:12px;padding:24px;text-align:center;color:#8B95A3;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;line-height:1.6}
+.shot::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:18px 18px;mask-image:radial-gradient(circle at 50% 50%,#000,transparent 80%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000,transparent 80%)}
+.shot>*{position:relative}
+.shot .ic{color:#5F6B7B}
+.shot.sm{min-height:170px;border-radius:16px 16px 0 0}
+.c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mt36{margin-top:36px}
+.feat{padding:22px}
+.feat b{display:block;font-size:18px;letter-spacing:-.02em;margin:10px 0 6px;line-height:1.25}
+.feat p{margin:0;font-size:14px;color:var(--ink2);line-height:1.5}
+.feat .num{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cred{padding:20px}
+.cred .eyebrow{margin-bottom:10px}
+.cred b{display:block;font-size:15px;font-weight:600;line-height:1.4}
+.secnote{font-size:13px;color:var(--muted);margin:14px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.acard .bd{padding:22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.acard b.nm{font-size:22px;letter-spacing:-.02em}
+.acard .spec{font-size:13.5px;color:var(--muted)}
+.acard p{margin:6px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.5;flex:1}
+.acard .row{margin-top:16px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{text-align:left;padding:14px 12px;border-top:1px solid var(--line);vertical-align:top}
+.cmp thead th{border-top:0;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.cmp tbody th{font-weight:500;color:var(--muted);width:22%}
+.rtc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;padding:22px;transition:border-color .15s}
+.rtc:hover{border-color:var(--ink)}
+.rtc b.to{font-size:24px;letter-spacing:-.03em;margin-top:6px}
+.rtc .ft{display:flex;align-items:baseline;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.rtc .ft b{font-size:18px}
+.facts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-top:30px}
+.facts4 div{background:var(--surface);padding:20px}
+.facts4 span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.facts4 b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:8px}
+.proofbox{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.proofbox div{border:1px dashed var(--line2);border-radius:14px;padding:16px;min-height:92px}
+.proofbox b{display:block;font-size:26px;letter-spacing:-.02em;color:#B4BAC4}
+.proofbox span{font-size:12.5px;color:var(--muted)}
+.qa{border-top:1px solid var(--line)}
+.qa:first-child{border-top:0}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:16px}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .ic{flex:none;transition:transform .2s;color:var(--muted)}
+.qa[open] summary .ic{transform:rotate(180deg)}
+.qa .a{padding:0 0 20px;color:var(--ink2);font-size:15px;line-height:1.6;max-width:760px}
+.qa .g{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;display:block;margin-bottom:4px}
+.faqtools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:26px 0 8px}
+.search{display:flex;align-items:center;gap:8px;height:44px;border:1px solid var(--line2);border-radius:12px;background:#fff;padding:0 12px;min-width:280px;flex:1;max-width:420px;color:var(--muted)}
+.search input{border:0;outline:0;font:inherit;font-size:15px;flex:1;min-width:0;color:var(--ink);background:none}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.people>div{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:16px}
+.people>div>div>b{display:block;font-size:14.5px}
+.people>div>div>span{display:block;font-size:12.5px;color:var(--muted)}
+.av.ph0{background:#D9DEE5;color:#5F6875}
+.dash{width:100%;border-collapse:collapse;font-size:13.5px}
+.dash th,.dash td{text-align:left;padding:12px 10px;border-top:1px solid var(--line);white-space:nowrap}
+.dash thead th{border-top:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.dash td.r,.dash th.r{text-align:right}
+.mini{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 60px -30px rgba(10,14,21,.35)}
+.mini .big2{font-size:34px;font-weight:600;letter-spacing:-.03em}
+.ltabs{margin:0 0 26px}
+.legal h3{font-size:20px;letter-spacing:-.02em;margin:0 0 14px}
+.legal ul.short{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.legal ul.short li{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.legal ul.short li:first-child{border-top:0}
+.legal ul.short li .ic{color:var(--go);margin-top:3px;flex:none}
+.endband{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:32px 36px}
+.endband h2{font-size:30px!important;margin:0}
+.endband .sp{flex:1}
+.mlinks a,.mlinks button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 2px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:18px;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:var(--ink);cursor:pointer;text-align:left}
+.mlinks a.on{color:var(--go)}
+.menubtn{display:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);place-items:center;cursor:pointer;color:var(--ink);padding:0}
+.hdr.dark .menubtn{background:transparent;border-color:#323A47;color:#fff}
+.sfoot{background:var(--night);color:#B9C1CC;margin-top:96px}
+.sfoot-in{max-width:1200px;margin:0 auto;padding:56px 28px 36px;display:grid;grid-template-columns:minmax(0,1.5fr) repeat(4,minmax(0,1fr));gap:28px}
+.sfoot .logo{color:#fff}
+.sfoot p{font-size:14px;line-height:1.55;margin:14px 0 0;max-width:300px}
+.sfoot h5{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F7987;margin:4px 0 12px;font-weight:500}
+.sfoot a,.sfoot .fl{display:block;color:#D5DBE3;text-decoration:none;font-size:14px;padding:5px 0;background:none;border:0;font-family:inherit;cursor:pointer;text-align:left}
+.sfoot a:hover,.sfoot .fl:hover{color:#fff}
+.sfoot .base{max-width:1144px;margin:0 auto;padding:20px 0 110px;border-top:1px solid #1E2530;display:flex;gap:10px 24px;flex-wrap:wrap;font-size:12.5px;color:#6F7987}
+.sfoot .ph{background:rgba(255,255,255,.08)}
+.dinp{height:44px;border:1px solid #323A47;border-radius:11px;padding:0 12px;font:inherit;font-size:14.5px;background:rgba(255,255,255,.06);color:#fff;width:100%}
+.dinp::placeholder{color:#8B95A3}
+.dinp option{color:var(--ink)}
+.dinp.light{border-color:var(--line2);background:#fff;color:var(--ink)}
+.dinp.light::placeholder{color:var(--muted)}
+.sfoot .pill{background:transparent;border-color:#323A47;color:#fff;margin-top:18px}
+
 /* ---------- narrow (phone) ---------- */
 @container app (max-width: 820px){
   .hdr-in{padding:0 18px;gap:14px;height:58px}
@@ -446,6 +547,23 @@ table.stmt{width:100%;border-collapse:collapse;font-size:14px}
   .sofiabar .tx b{display:block;font-size:14px}
   .sofiabar .btn{height:40px;padding:0 12px;font-size:13px;border-radius:12px}
   .toast{bottom:86px;white-space:normal}
+  .phero-in{grid-template-columns:1fr;padding:36px 18px 34px;gap:26px}
+  .phero h1{font-size:36px}
+  .phero p.lead{font-size:16px}
+  .shot{min-height:200px}
+  .c2,.c3,.c4,.people{grid-template-columns:1fr}
+  .facts4{grid-template-columns:1fr 1fr}
+  .proofbox{grid-template-columns:1fr 1fr}
+  .search{min-width:0;max-width:none;width:100%}
+  .endband{padding:24px}
+  .menubtn{display:grid}
+  .sfoot{margin-top:64px}
+  .sfoot-in{grid-template-columns:1fr 1fr;padding:40px 18px 28px}
+  .sfoot-in>div:first-child{grid-column:1/-1}
+  .sfoot .base{margin:0 18px;padding:18px 0 120px}
+  .cmpwrap{overflow-x:auto}
+  .cmp{min-width:560px}
+  .dashwrap{overflow-x:auto}
   .foot{padding-bottom:130px}
 }
 @keyframes up{from{transform:translateY(40px);opacity:0}}
@@ -474,6 +592,7 @@ const I={
   heli:'<path d="M4 5h16M12 5v4"/><path d="M5 12a3 3 0 0 1 3-3h6a5 5 0 0 1 5 5v0a2 2 0 0 1-2 2H8a3 3 0 0 1-3-3z"/><path d="M10 16v3M16 16v3M8 19h10"/>',
   terminal:'<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>',
   land:'<path d="M3 20h18"/><path d="M4.5 13.5 7 15l11.2 1.8a1.5 1.5 0 0 0 .6-2.9L13 12 9.5 5.5 8 5l1 6-4-1-1.5-2.5L2.5 8z"/>',
+  menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
   door:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
   phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
@@ -554,7 +673,7 @@ function defaults(){
     protoOpen:window.innerWidth>1100,trip:tripDefaults('concierge'),option:'fab',others:false,payment:'card',channel:'WhatsApp',
     updates:'me',trav:{james:true,anna:true,max:true},share:{times:true,arranger:true,price:false},
     check:0,offerReady:false,approved:false,savedRecord:false,chat:null,q:'',
-    linkState:'upcoming',linkContact:'booker',linkOff:false,acct:{step:'choose',done:false,later:false,method:'Apple',earlier:true},signin:'start'};
+    linkState:'upcoming',acFilter:'all',acSel:'light',routeSel:'nce',faqTab:'book',faqQ:'',legalTab:'terms',regType:'Travel adviser',registered:false,linkContact:'booker',linkOff:false,acct:{step:'choose',done:false,later:false,method:'Apple',earlier:true},signin:'start'};
 }
 let S=Object.assign(defaults(),load()||{});
 let T={pop:null,drawer:null,toast:null,typing:false}; // transient
@@ -612,7 +731,7 @@ function header(dark){
   let nav='';
   if(r.booker) nav=`<a href="#workspace" class="${S.route==='workspace'?'on':''}">Trips</a><a href="#client" class="${S.route==='client'?'on':''}">Clients</a>${r.commission?'<a href="#workspace">Commission</a>':''}<a href="#request">New trip</a>`;
   else if(r.owner) nav=`<a href="#trip">Trips</a><a href="#request">New trip</a><a href="#home">Route credit</a>`;
-  else nav=`<a href="#home">How it works</a><a href="#home">Aircraft</a><a href="#home">The promise</a><a href="#home">For bookers</a>`;
+  else nav=SITE.map(([k,l])=>`<a href="#${k}" class="${S.route===k||(k==='routes'&&S.route==='route')?'on':''}">${l}</a>`).join('');
   const home=r.booker?'#workspace':'#home';
   const sofia=`<button class="pill" data-act="chat"><span class="live"></span>Sofia <span class="sub">· replies in about 5 min</span></button>`;
   const who=r.guest&&S.acct.done?`<a class="me" href="#trip" aria-label="Alex Morgan">AM</a>`:r.guest?`<button class="pill" data-act="signin">Sign in</button>`:`<a class="me" href="${r.booker?'#workspace':'#trip'}" aria-label="${esc(r.user)}">${r.initials}</a>`;
@@ -622,6 +741,7 @@ function header(dark){
     <div class="hdr-right">
       <select class="cur" data-bind="currency" aria-label="Currency">${Object.keys(RATES).map(c=>`<option ${S.currency===c?'selected':''}>${c}</option>`).join('')}</select>
       ${sofia}${who}
+      <button class="menubtn" data-act="drawer" data-arg="menu" aria-label="Menu">${ic('menu',18)}</button>
     </div></div></header>`;
 }
 function steps(n){
@@ -634,7 +754,19 @@ function personCard(title,sub){
   return `<div class="pcard"><div class="person"><div class="av">SM<span class="on"></span></div><div><b>${title||'Sofia Marin owns this trip'}</b><span>${sub||'Replies in about 5 min · 24/7'}</span></div></div>
   <div class="acts"><button class="btn btn-ghost btn-sm" data-act="chat">${ic('chat',16)}${S.channel}</button><button class="btn btn-ghost btn-sm" data-act="toast" data-arg="Calling Sofia on +44 20 [0000 0000]">${ic('phone',16)}Call</button></div></div>`;
 }
-function footer(){return `<footer class="foot"><span>FBW · Private flights, door to door</span><span>Flights operated by <span class="ph">[Operator Ltd]</span>, UK CAA AOC <span class="ph">[no.]</span></span><span class="sp"></span><span>Prototype · sample data · square brackets are facts to confirm</span></footer>`}
+function footer(){
+  const col=(h,items)=>`<div><h5>${h}</h5>${items.join('')}</div>`;
+  const a=(href,l)=>`<a href="#${href}">${l}</a>`;
+  const lg=(t,l)=>`<a href="#legal" data-act="legaltab" data-arg="${t}">${l}</a>`;
+  return `<footer class="sfoot"><div class="sfoot-in">
+    <div><span class="logo">${LOGO}FBW</span><p>Private flights, door to door. One fixed price, and a named person from quote to landing.</p>
+      <button class="pill" data-act="chat"><span class="live"></span>Sofia · 24/7 · +44 20 <span class="ph">[0000 0000]</span></button></div>
+    ${col('Fly',[a('request','Get a fixed price'),a('aircraft','Aircraft'),a('routes','Routes'),`<a href="#signin" data-act="findbk">Find my booking</a>`])}
+    ${col('FBW',[a('about','About us'),a('promise','The promise'),a('bookers','For advisers'),a('signin','Sign in')])}
+    ${col('Help',[a('help','Help and FAQ'),`<a href="#help">Contact us</a>`,`<button class="fl" data-act="chat">Message Sofia</button>`])}
+    ${col('The small print',[lg('terms','Booking terms'),lg('privacy','Privacy'),lg('operator','Who operates your flight'),lg('complaints','Complaints')])}
+  </div>
+  <div class="base"><span>Flights operated by <span class="ph">[Operator Ltd]</span>, UK CAA AOC <span class="ph">[no.]</span>. FBW is <span class="ph">[legal entity, company no.]</span>.</span><span class="sp"></span><span>Prototype · sample data · square brackets are facts to confirm</span></div></footer>`}
 function sofiaBar(){
   if(['signoff','link'].includes(S.route))return'';
   return `<div class="sofiabar"><div class="av">SM<span class="on"></span></div><div class="tx"><b>Sofia, here for you</b>Replies in about 5 min</div><button class="btn btn-ghost" data-act="chat">${ic('chat',16)}Message</button><button class="btn btn-primary" data-act="toast" data-arg="Calling Sofia on +44 20 [0000 0000]" aria-label="Call Sofia">${ic('phone',16)}</button></div>`;
@@ -764,6 +896,7 @@ SCREENS.home=()=>{
     <div class="how">
       ${[['Request','Two addresses, a time and who is travelling. Children, infants and dogs included.'],['Quote','One fixed, all-in price and the door-to-door time. Instant, or from a person in about 10 minutes.'],['Confirm','Your card is held, not charged, until every leg is confirmed.'],['Travel','One status line. You hear from us only when something changes.']].map(([b,p],i)=>`<div class="card"><span class="num">0${i+1}</span><b>${b}</b><p>${p}</p></div>`).join('')}
     </div>
+    <p class="secnote"><a class="link" href="#promise">What we promise at every step, and what happens when something goes wrong</a></p>
   </section>
 
   <section class="sec">
@@ -774,13 +907,21 @@ SCREENS.home=()=>{
       <div class="card"><span class="seats">Up to 8 seats</span><b>Midsize jet</b><p>More cabin and a bigger hold for skis, golf bags or a stroller.</p></div>
       <div class="card"><span class="seats">Up to 5 seats</span><b>Helicopter</b><p>Short hops to a helipad near the door. A person confirms the landing site, usually within 10 minutes.</p></div>
     </div>
+    <p class="secnote"><a class="link" href="#aircraft">Compare the aircraft</a></p>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Popular routes</div>
+    <h2 style="margin-top:12px">Priced before you ask.</h2>
+    <div class="c4 mt36">${ROUTES.slice(0,4).map(routeCard).join('')}</div>
+    <p class="secnote"><a class="link" href="#routes">All routes</a> · or enter any two addresses above.</p>
   </section>
 
   <section class="sec">
     <div class="band">
       <div><div class="eyebrow" style="color:#8B95A3">For people who book for others</div><h2 style="margin-top:12px">Your clients, their trips and your commission in one place.</h2>
         <p style="color:#B9C1CC;margin:16px 0 24px">For travel advisers, concierges and executive assistants.</p>
-        <div class="row"><button class="btn btn-light" data-act="becomebooker">Sign in with Google or Apple</button><button class="link" style="color:#fff" data-act="toast" data-arg="SOP template sent: a one-page procedure you can show your principals">Get the SOP template for principals</button></div></div>
+        <div class="row"><button class="btn btn-light" data-act="becomebooker">Sign in with Google or Apple</button><a class="link" style="color:#fff" href="#bookers">How it works for advisers</a></div></div>
       <ul>
         <li>${ic('check',18,2)}<div><b>Commission before you book.</b> Shown on every quote, only to you, with payout dates.</div></li>
         <li>${ic('check',18,2)}<div><b>A playbook per client.</b> Addresses, pets, passports and preferences. Nothing re-entered.</div></li>
@@ -788,6 +929,309 @@ SCREENS.home=()=>{
         <li>${ic('check',18,2)}<div><b>A record of who approved what.</b> Exportable for the client’s file.</div></li>
       </ul>
     </div>
+  </section>
+  ${footer()}`;
+};
+
+
+/* ---------- website pages ---------- */
+const SITE=[['aircraft','Aircraft'],['routes','Routes'],['promise','The promise'],['bookers','For advisers'],['about','About'],['help','Help']];
+const AC=[
+  {id:'light',kind:'jet',name:'Light jet',type:'[Light jet type]',seats:6,bags:'[5] large bags',range:'About 2 h 30',runway:'[1,000 m] runway',host:'No. The co-pilot briefs you',dog:'Yes, in the cabin',tags:['jet','dog'],
+    best:'One to six people and a dog. London to Nice in about 1 h 45.',
+    cabin:'Two pilots. There is no cabin host on a light jet: the co-pilot gives the briefing, and drinks and snacks are on board before you are. The cabin is comfortable seated, but you can’t stand up.',
+    lands:'From Farnborough, Biggin Hill and Luton to Nice, Geneva, Paris Le Bourget, Jersey and most of Europe’s private terminals.',route:'nce'},
+  {id:'mid',kind:'jet',name:'Midsize jet',type:'[Midsize jet type]',seats:8,bags:'[8] large bags, skis or golf bags',range:'About 4 h',runway:'[1,400 m] runway',host:'Yes',dog:'Yes, in the cabin',tags:['jet','dog','bags'],
+    best:'Up to eight people, with skis, golf bags or a stroller. A cabin host on board.',
+    cabin:'Two pilots and a cabin host. More room to move <span class="ph">[stand-up cabin, by type]</span>, and a hold big enough for skis and golf bags.',
+    lands:'The same terminals as the light jet, plus longer trips such as Ibiza and the Balearics.',route:'ibz'},
+  {id:'heli',kind:'heli',name:'Helicopter',type:'[Helicopter type]',seats:5,bags:'Soft bags, by weight',range:'About 1 h 30',runway:'A helipad or private land',host:'No',dog:'<span class="ph">[By type]</span>',tags:['heli','short'],
+    best:'Short hops to a helipad near the door. Nice to Monaco in 7 minutes, London to the Cotswolds in about 45.',
+    cabin:'One or two pilots, depending on the trip. Soft bags only, with a weight allowance we agree with you before we confirm.',
+    lands:'Licensed helipads such as London Battersea and Monaco, and private land with the owner’s permission. A person confirms every landing site, usually within 10 minutes.',route:'monaco'},
+];
+const ROUTES=[
+  {id:'nce',to:'Nice',dep:'Farnborough',arr:'Nice Côte d’Azur',fm:105,tz:1,car:55,d2d:'about 4 h',ac:'Light jet',note:'Cap Ferrat, Antibes and Cannes are all under an hour by car from the aircraft.'},
+  {id:'gva',to:'Geneva',dep:'Farnborough',arr:'Geneva',fm:90,tz:1,car:30,d2d:'about 3 h 15',ac:'Light jet',note:'In ski season, Verbier, Megève and Méribel are a car ride or a short helicopter hop from the aircraft.'},
+  {id:'lbg',to:'Paris',dep:'Biggin Hill',arr:'Paris Le Bourget',fm:65,tz:1,car:35,d2d:'about 2 h 45',ac:'Light jet',note:'Le Bourget is about 35 minutes from central Paris by car, outside rush hour.'},
+  {id:'jer',to:'Jersey',dep:'Biggin Hill',arr:'Jersey',fm:50,tz:0,car:20,d2d:'about 2 h 15',ac:'Light jet',note:'No passport check for UK travellers, but bring photo ID.'},
+  {id:'ibz',to:'Ibiza',dep:'Farnborough',arr:'Ibiza',fm:140,tz:1,car:35,d2d:'about 4 h 30',ac:'Midsize jet',note:'Summer weekends fill early. A held price stays fixed for 24 hours.'},
+  {id:'monaco',to:'Monaco',dep:'Farnborough',arr:'Nice, then helicopter to Monaco',fm:105,tz:1,car:10,heli:7,d2d:'about 3 h 35',ac:'Light jet + helicopter',complex:true,note:'A person confirms the helicopter slot and the weather window, usually within 10 minutes.'},
+  {id:'cvf',to:'Courchevel',dep:'Farnborough',arr:'Courchevel altiport',fm:95,tz:1,car:10,d2d:'about 3 h 15',ac:'<span class="ph">[Approved aircraft]</span>',complex:true,note:'A short mountain strip that needs specially approved pilots. A person confirms it with you.'},
+];
+const rtFrom=r=>money(PL(r.id).base-800);
+const rtFly=r=>r.fm<60?`${r.fm} min`:`${Math.floor(r.fm/60)} h ${String(r.fm%60).padStart(2,'0')}`;
+function routeCard(r){
+  return `<a class="card rtc" href="#route" data-act="rtsel" data-arg="${r.id}">
+    <div class="row" style="gap:8px"><span class="eyebrow">London → ${esc(r.to)}</span><span class="sp"></span>${r.complex?`<span class="tag pend">${ic('user',12)}A person confirms</span>`:''}</div>
+    <b class="to">${esc(r.to)}</b>
+    <span class="small muted">${rtFly(r)}${r.heli?` + ${r.heli} min helicopter`:''} in the air · ${r.d2d} door to door</span>
+    <div class="ft"><span class="small muted">From</span><b>${rtFrom(r)}</b><span class="small muted">all in</span><span class="sp" style="flex:1"></span>${ic('chev',16)}</div></a>`;
+}
+function phero(eyebrow,title,lead,side,extra){
+  return `<section class="phero"><div class="phero-in ${side?'':'solo'}"><div><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${lead?`<p class="lead">${lead}</p>`:''}${extra||''}</div>${side||''}</div></section>`;
+}
+function endband(title,sub){
+  return `<section class="sec"><div class="endband"><div><h2>${title||'Two addresses. One fixed price.'}</h2><p class="muted" style="margin:8px 0 0">${sub||'No account needed to see a price. Sofia is here if you’d rather talk.'}</p></div><span class="sp"></span>
+    <a class="btn btn-primary" href="#request">Get a fixed price</a><button class="btn btn-ghost" data-act="chat">${ic('chat',16)}Message Sofia</button></div></section>`;
+}
+function qa(q,a,g){return `<details class="qa"><summary><span>${g?`<span class="g">${g}</span>`:''}${q}</span>${ic('chevd',18)}</summary><div class="a">${a}</div></details>`}
+
+SCREENS.aircraft=()=>{
+  const F=[['all','All'],['jet','Jets'],['heli','Helicopters'],['dog','With a dog'],['bags','Skis and golf bags'],['short','No runway needed']];
+  const list=AC.filter(a=>S.acFilter==='all'||a.tags.includes(S.acFilter));
+  return `${header()}
+  ${phero('Aircraft and helicopters','What you fly in, and what it means for your trip.','Light and midsize jets, plus helicopters. Organised by what you need, not by manufacturer. On every quote we recommend one and show you why.')}
+  <section class="sec" style="padding-top:44px">
+    <div class="chips" style="margin-top:0" role="group" aria-label="Filter aircraft">${F.map(([k,l])=>`<button class="chip ${S.acFilter===k?'on':''}" data-act="set" data-arg="acFilter:${k}" aria-pressed="${S.acFilter===k}">${l}</button>`).join('')}</div>
+    <div class="c3" style="margin-top:20px">${list.map(a=>`<div class="card acard">
+      <div class="shot sm">${ic(a.kind,30,1.2)}<span>[Exterior photo · real tail]</span></div>
+      <div class="bd"><span class="eyebrow">Up to ${a.seats} seats</span><b class="nm">${a.name}</b><span class="spec">${a.bags} · ${a.range} range</span>
+        <p>${a.best}</p>
+        <div class="row"><button class="btn btn-ghost btn-sm" data-act="acopen" data-arg="${a.id}">See inside</button><a class="btn btn-primary btn-sm" href="#request" data-act="acprice" data-arg="${a.id}">Price a trip</a></div></div></div>`).join('')||`<p class="muted">Nothing matches that. <button class="link" data-act="set" data-arg="acFilter:all">Show all</button></p>`}</div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow">Side by side</div><h2 style="margin-top:12px">Which one fits.</h2>
+    <div class="card cmpwrap mt36" style="padding:8px 18px"><table class="cmp"><thead><tr><th></th>${AC.map(a=>`<th>${a.name}</th>`).join('')}</tr></thead><tbody>
+      ${[['Seats',a=>'Up to '+a.seats],['Bags',a=>a.bags],['Range',a=>a.range],['Needs',a=>a.runway],['Cabin host',a=>a.host],['Dog in the cabin',a=>a.dog]].map(([l,f])=>`<tr><th>${l}</th>${AC.map(a=>`<td>${f(a)}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    <p class="secnote">Every aircraft is flown by <span class="ph">[Operator Ltd]</span> with two pilots on every jet flight. Exact types are named on your quote.</p>
+  </section>
+  <section class="sec">
+    <div class="eyebrow">Routes</div><h2 style="margin-top:12px">Where they fly most.</h2>
+    <div class="c4 mt36">${ROUTES.slice(0,4).map(routeCard).join('')}</div>
+    <p class="secnote"><a class="link" href="#routes">All routes</a></p>
+  </section>
+  ${endband()}${footer()}`;
+};
+
+SCREENS.routes=()=>`${header()}
+  ${phero('Routes','Popular routes, priced before you ask.','Fixed, all-in prices from your door, with both cars included. Don’t see yours? Enter any two addresses and get a price in seconds.',null,`<div class="row"><a class="btn btn-primary" href="#request">Price any route</a></div>`)}
+  <section class="sec" style="padding-top:44px">
+    <div class="c3">${ROUTES.map(routeCard).join('')}</div>
+    <p class="secnote">Prices are from London for up to four people, one way, in ${S.currency}. Your quote is fixed for your date, time and party.</p>
+  </section>
+  ${endband('Anywhere within about 4 hours.','We fly most routes under 1,000 nautical miles. If it needs a person, we say so and they reply in about 10 minutes.')}${footer()}`;
+
+SCREENS.route=()=>{
+  const r=ROUTES.find(x=>x.id===S.routeSel)||ROUTES[0];
+  const t=(h,m)=>{const d=h*60+m;return `${String(Math.floor(d/60)%24).padStart(2,'0')}:${String(d%60).padStart(2,'0')}`};
+  const up=9*60+30,land=up+r.fm+r.tz*60;
+  const legs=[[t(8,15),'car','Car from your door','Mercedes S-Class or similar'],[t(9,0),'terminal',`${r.dep} private terminal`,'Straight to the aircraft. No queues'],[t(9,30),'jet',`${r.ac.replace(/<[^>]+>/g,'')} to ${r.heli?'Nice':r.arr}`,`${rtFly(r)} in the air`,'air']];
+  if(r.heli) legs.push([t(0,land+20),'heli','Helicopter to Monaco',`${r.heli} min · slot confirmed by a person`,'air'],[t(0,land+20+r.heli+r.car),'door','At the door','Monaco']);
+  else legs.push([t(0,land),'land',`Land at ${r.arr}`,r.tz?'Local time · car at the aircraft':'Car at the aircraft'],[t(0,land+r.car),'door','At the door',`${r.to}${r.tz?', local time':''}`]);
+  return `${header()}
+  ${phero(`<a href="#routes" style="color:inherit;text-decoration:none">Routes</a> / London → ${esc(r.to)}`,`London to ${esc(r.to)} by private jet, door to door.`,r.note,
+    `<div class="mini"><span class="eyebrow">Fixed price from</span><div class="big2" style="margin-top:8px">${rtFrom(r)}</div><p class="small muted" style="margin:6px 0 18px">All in: aircraft, crew, fees and both cars. For up to four people, one way.</p>
+      ${r.complex?`<div class="tag pend" style="margin-bottom:14px">${ic('user',12)}A person confirms this route, usually in 10 min</div>`:''}
+      <a class="btn btn-primary btn-block" href="#request" data-act="pricert" data-arg="${r.id}">Price my trip</a><p class="xs muted" style="margin:10px 0 0;text-align:center">No account needed</p></div>`)}
+  <section class="sec" style="padding-top:44px">
+    <div class="facts4" style="margin-top:0">${[['In the air',rtFly(r)+(r.heli?` + ${r.heli} min`:'')],['Door to door',r.d2d.replace('about ','~')],['From',r.dep],['Aircraft',r.ac]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+  </section>
+  <section class="sec" style="padding-top:56px">
+    <div class="c2" style="align-items:start">
+      <div><div class="eyebrow">An example day</div><h2 style="margin-top:12px;font-size:32px">Leave at 08:15. At the door by ${legs[legs.length-1][0]}.</h2>
+        <p class="muted" style="margin:14px 0 0;max-width:460px">You give us two addresses. We choose the airports, book both cars and tell you one door-to-door time.</p></div>
+      <div class="card" style="padding:24px 24px 4px"><ul class="tl">${legs.map(l=>`<li class="${l[4]||''}" style="grid-template-columns:52px 30px minmax(0,1fr)"><span class="tm">${l[0]}</span><span class="node"><i>${ic(l[1],14,1.8)}</i></span><div><b>${l[2]}</b><span>${l[3]}</span></div></li>`).join('')}</ul></div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow">About this route</div><h2 style="margin-top:12px;font-size:32px">Questions people ask.</h2>
+    <div class="card mt36" style="padding:6px 26px">
+      ${qa('Which airports do you use?',`Usually ${r.dep} in London and ${r.arr} at the other end. We choose whichever gets you to the door soonest on the day, and the price doesn’t change.`)}
+      ${qa('Can I bring my dog?','Yes, in the cabin on our jets. Add them in the search and we’ll check the paperwork with you. <span class="ph">[Pet passport rules by country]</span>.')}
+      ${qa('Can I fly back on a different day?','Yes. Choose Return in the search and pick both dates. Each leg is priced and fixed.')}
+    </div>
+  </section>
+  ${endband(`Price London to ${esc(r.to)}.`,'Your date, your time, your party. Fixed in seconds.')}${footer()}`;
+};
+
+SCREENS.promise=()=>{
+  const st=[['Booking','A price now. A person within 15 minutes.','Fixed price, no negotiation. Your itinerary and calendar file arrive on their own.'],['The day before','One message. No chasing.','Driver, terminal, crew and timings in one note you can forward as it is.'],['Day of the flight','Expected, and greeted by name.','The terminal knows you’re coming. The aircraft is ready 45 minutes before you are.'],['In the air','Quiet, and reachable.','The crew already know your preferences. <span class="ph">[Connectivity by aircraft]</span>.'],['After landing','A check-in, then the invoice.','A message within 2 hours. The invoice within 24, never at the moment you land.'],['Next time','You are remembered.','Travellers, pets and preferences carried forward. Nothing typed twice.']];
+  return `${header()}
+  ${phero('The FBW promise','What happens every time, and what we do when it doesn’t go to plan.','Six promises you can check, from the first price to the next trip. If we miss one, Sofia tells you before you notice.')}
+  <section class="sec" style="padding-top:44px">
+    <h2 style="font-size:32px">Six stages, one person.</h2>
+    <div class="c3 mt36">${st.map(([e,b,p],i)=>`<div class="card feat"><span class="num">0${i+1} · ${e}</span><b>${b}</b><p>${p}</p></div>`).join('')}</div>
+  </section>
+  <section class="sec">
+    <div class="c2" style="align-items:stretch">
+      <div class="card" style="background:var(--night);color:#fff;border-color:var(--night)"><span class="eyebrow" style="color:#8B95A3">When something goes wrong</span>
+        <h2 style="margin-top:14px;font-size:32px;color:#fff">A message within 5 minutes, with a fix already proposed.</h2>
+        <ul class="bring" style="margin-top:22px;color:#C7CED8">${['We tell you first, on your channel, before you have to ask.','We offer a fix: another aircraft, a new time or a full refund. You choose.','We log what happened on your trip, so the record is there if anyone asks.'].map(x=>`<li>${ic('check',16,2)}<span>${x}</span></li>`).join('')}</ul>
+        <p style="color:#8B95A3;font-size:14px;margin:22px 0 0">No call centre. A direct line to the person who fixes it.</p></div>
+      <div class="card"><span class="eyebrow">Live proof, not claims</span>
+        <p class="small muted" style="margin:10px 0 0">These fill in from real trips once FBW is flying. We won’t launch them with invented numbers.</p>
+        <div class="proofbox">${[['Median first reply','[min]'],['On time at the door','[%]'],['Price held at invoice','[%]'],['Trips completed','[n]']].map(([l,v])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div></div>
+    </div>
+  </section>
+  <section class="sec">
+    <h2 style="font-size:32px">Questions people ask before they trust us.</h2>
+    <div class="card mt36" style="padding:6px 26px">
+      ${qa('Is the price really fixed?','Yes. The price we confirm is the price on the invoice. It only changes if you change the trip, and Sofia tells you the cost before anything changes. <span class="ph">[Exact conditions: Pricing and Legal to word]</span>.')}
+      ${qa('Who operates the flight?','<span class="ph">[Operator Ltd]</span>, UK CAA Air Operator Certificate <span class="ph">[no.]</span>. The operator and aircraft are named on your quote, before you pay.')}
+      ${qa('What if I need to change something?','Changes are free until 48 hours before departure. After that, Sofia tells you the cost first and you decide.')}
+      ${qa('What is a first flight like?','A car collects you and drives you to the private terminal. You walk through in minutes, and the crew meet you at the aircraft. There’s no check-in desk and no queue.')}
+    </div>
+  </section>
+  ${endband()}${footer()}`;
+};
+
+SCREENS.about=()=>`${header()}
+  ${phero('About us','Who stands behind the flight.','Before you book, you’ll want to know who operates the aircraft, their safety record and who you’ll deal with. So this page starts with proof, then the story.',
+    `<div class="shot" style="min-height:320px">${ic('users',30,1.2)}<span>[Real photo: crew, hangar or ops room. Not stock.]</span></div>`)}
+  <section class="sec" style="padding-top:44px">
+    <div class="eyebrow">Proof first</div><h2 style="margin-top:12px;font-size:32px">Credentials.</h2>
+    <div class="c4 mt36">${[['Operator','<span class="ph">[Operator Ltd]</span> · UK CAA AOC <span class="ph">[no.]</span>'],['Safety record','<span class="ph">[Audit ratings, e.g. ARGUS / Wyvern, and dates]</span>'],['Experience','<span class="ph">[n,nnn]</span> flights since <span class="ph">[year]</span>'],['Crew','Two pilots on every jet · <span class="ph">[average hours]</span>']].map(([l,v])=>`<div class="card cred"><div class="eyebrow">${l}</div><b>${v}</b></div>`).join('')}</div>
+    <div class="row" style="margin-top:18px"><button class="btn btn-ghost btn-sm" data-act="toast" data-arg="Downloads a one-page credentials PDF">${ic('doc',16)}Download credentials (1 page, PDF)</button><span class="small muted">For advisers and assistants who need to show their principal.</span></div>
+  </section>
+  <section class="sec">
+    <div class="c2" style="align-items:stretch">
+      <div class="card"><div class="eyebrow">The story</div><h2 style="margin-top:12px;font-size:30px">Why FBW exists.</h2>
+        <p style="font-size:16px;line-height:1.6;margin:16px 0 0;color:var(--ink2)"><span class="ph">[Two or three plain sentences. Where FBW comes from, why it now flies for outside clients, and why short routes are a choice, not a limit.]</span></p>
+        <p style="font-size:16px;line-height:1.6;margin:14px 0 0;color:var(--ink2)">What we believe: a private flight should feel certain, not exciting. One price, one person, and nothing for you to coordinate.</p></div>
+      <div class="card"><div class="eyebrow">The people you’ll deal with</div>
+        <div class="people">${[['SM','Sofia Marin','Operations lead · your trip owner',false],['','[Name]','Chief pilot',true],['','[Name]','Founder',true],['','[Name]','Client team lead',true]].map(([i,n,r,ph])=>`<div><span class="av ${ph?'ph0':''}">${ph?ic('user',18):i}</span><div><b>${ph?`<span class="ph">${n}</span>`:n}</b><span>${r}</span></div></div>`).join('')}</div>
+        <p class="small muted" style="margin:14px 0 0">Real names and faces. You can message any of us.</p></div>
+    </div>
+  </section>
+  <section class="sec">
+    <h2 style="font-size:32px">Safety, standards and the small print.</h2>
+    <div class="c3 mt36">
+      <div class="card feat"><b style="margin-top:0">How we operate</b><p><span class="ph">[Safety management, crew rest, maintenance, in plain words.]</span></p></div>
+      <div class="card feat"><b style="margin-top:0">Who regulates us</b><p>The UK Civil Aviation Authority. <span class="ph">[Other regions: Legal to confirm.]</span></p><a class="link small" style="margin-top:10px;display:inline-block" href="#legal" data-act="legaltab" data-arg="operator">Who operates your flight</a></div>
+      <div class="card feat"><b style="margin-top:0">Complaints</b><p>One named owner and a reply within <span class="ph">[2 working days]</span>.</p><a class="link small" style="margin-top:10px;display:inline-block" href="#legal" data-act="legaltab" data-arg="complaints">How to complain</a></div>
+    </div>
+  </section>
+  ${endband()}${footer()}`;
+
+SCREENS.bookers=()=>{
+  const B=[['Speed','A reply in minutes, or an instant price','A slow reply is the deal-breaker, so it’s our first promise.'],['A note you can forward','The 24-hour brief, lightly branded','Written to forward to your client as it is. No prices unless you want them.'],['Commission, seen now','Amount and status on every quote','Visible to you only, before you book. Not hidden until the invoice.'],['Your clients, kept apart','Booker and traveller kept separate','Messages go to the right person. The crew see only what they need.'],['A playbook per client','Preferences saved once per principal','Addresses, pets, passports and the way they like it. Never asked twice.'],['A paper trail','Every step, time-stamped','Who approved what and when, ready to export for the client’s file.']];
+  const rows=[['James Harlow','London → Cap Ferrat','14 Jan','Confirmed',8400,420,'Pending'],['Okafor family','London → Geneva','22 Jan','Price held',11200,560,'Pending'],['Claire Dubois','Paris → London','2 Dec','Completed',5600,280,'Paid 10 Dec']];
+  return `${header()}
+  ${phero('For travel advisers, concierges and executive assistants','Arrange someone else’s trip without it becoming your problem.','You carry the risk and get none of the credit. FBW takes the risk out: a fast reply, a paper trail, and a message you can forward as it is.',
+    `<div class="mini"><div class="row"><span class="eyebrow">Quote · James Harlow</span><span class="sp" style="flex:1"></span><span class="tag go">Instant</span></div>
+      <div class="big2" style="margin-top:12px">${money(8400)}</div><p class="small muted" style="margin:4px 0 16px">London → Cap Ferrat · door to door 4 h 05</p>
+      <div class="row" style="padding:12px 14px;background:var(--gobg);border-radius:12px;color:var(--go);font-size:14px">${ic('credit',16)}<b>Your commission ${money(420)}</b><span class="sp" style="flex:1"></span><span>paid <span class="ph">[14 days]</span> after</span></div>
+      <p class="xs muted" style="margin:12px 0 0">Only you see this line.</p></div>`,
+    `<div class="row"><a class="btn btn-primary" href="#workspace" data-act="becomebooker">Sign in to your workspace</a><a class="btn btn-ghost" href="#bookers" data-act="toregister">Register as a booker</a></div>`)}
+  <section class="sec" style="padding-top:44px">
+    <h2 style="font-size:32px">What you get that a broker call doesn’t give you.</h2>
+    <div class="c3 mt36">${B.map(([e,b,p])=>`<div class="card feat"><span class="eyebrow">${e}</span><b>${b}</b><p>${p}</p></div>`).join('')}</div>
+  </section>
+  <section class="sec">
+    <div class="eyebrow">Your workspace</div><h2 style="margin-top:12px;font-size:32px">Every client, every trip and your commission at a glance.</h2>
+    <div class="card dashwrap mt36" style="padding:10px 20px"><table class="dash"><thead><tr><th>Client</th><th>Route</th><th>Date</th><th>Trip</th><th class="r">Price</th><th class="r">Commission</th><th>Payout</th></tr></thead><tbody>
+      ${rows.map(([c,r,d,t,p,cm,po])=>`<tr><td><b>${c}</b></td><td>${r}</td><td>${d}</td><td><span class="tag ${t==='Confirmed'?'go':t==='Price held'?'warn':''}">${t}</span></td><td class="r">${money(p)}</td><td class="r">${money(cm)}</td><td>${po}</td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="secnote">Sample data. Commission rate and timing <span class="ph">[set commercially]</span>.</p>
+  </section>
+  <section class="sec">
+    <div class="c3" style="align-items:stretch">
+      <div class="card feat"><span class="eyebrow">For concierges and EAs</span><b>The SOP template for principals</b><p>A one-page procedure: how a trip is booked, who approves it and what they’ll receive. Ready to show your principal.</p><div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" data-act="toast" data-arg="Downloads the SOP template (1 page)">${ic('doc',16)}Get the template</button></div></div>
+      <div class="card feat"><span class="eyebrow">Fractional owners</span><b>Book against your share</b><p>Route credit works like money in the same booking flow. Sign in to see your balance and what a trip will use.</p><div class="row" style="margin-top:16px"><a class="btn btn-ghost btn-sm" href="#request" data-act="becomeowner">Owner sign-in</a></div></div>
+      <div class="card feat" id="register" style="background:var(--night);border-color:var(--night);color:#fff">${S.registered
+        ?`<span class="eyebrow" style="color:#8B95A3">Thanks</span><b style="color:#fff">Sofia will be in touch within one working day.</b><p style="color:#B9C1CC">She’ll set up your workspace and walk you through your first booking. You can price trips straight away.</p><div class="row" style="margin-top:16px"><a class="btn btn-light btn-sm" href="#request">Get a fixed price</a></div>`
+        :`<span class="eyebrow" style="color:#8B95A3">Register</span><b style="color:#fff">Tell us who you book for</b>
+        <div class="stack" style="gap:10px;margin-top:12px"><input class="dinp" placeholder="Your name" aria-label="Your name" autocomplete="name"><input class="dinp" placeholder="Firm or household" aria-label="Firm or household" autocomplete="organization"><input class="dinp" type="email" placeholder="Work email" aria-label="Work email" autocomplete="email">
+          <select class="dinp" aria-label="You are a" data-bind="regType">${['Travel adviser','Concierge','Executive assistant','Family office'].map(o=>`<option ${S.regType===o?'selected':''}>${o}</option>`).join('')}</select></div>
+        <button class="btn btn-light btn-block btn-sm" style="margin-top:14px" data-act="register">Register</button><p class="xs" style="color:#8B95A3;margin:10px 0 0">A person replies. No sales sequence.</p>`}</div>
+    </div>
+  </section>
+  ${endband('Price a trip for a client.','You see your commission before you book. Your client never does.')}${footer()}`;
+};
+
+const FAQ={
+  book:['Before you book',[
+    ['Is the price really fixed?','Yes. The price we confirm is the price on the invoice: aircraft, crew, fuel, airport and handling fees, and both cars. It only changes if you change the trip. <span class="ph">[Exact conditions: Pricing and Legal to word]</span>.'],
+    ['Do I need an account?','No. You can see a price and book as a guest. After you book, you can save the trip and your travellers to an account in one step, with no password.'],
+    ['Who operates the flight?','<span class="ph">[Operator Ltd]</span>, UK CAA Air Operator Certificate <span class="ph">[no.]</span>. The operator and aircraft are named on your quote, before you pay.'],
+    ['Why does a person check some trips?','Helicopter landing sites, mountain airports and some complex routes need a person to confirm the slot, the weather and the landing. They reply in about 10 minutes and tell you who they are.'],
+    ['Can I bring my dog or travel with children?','Yes. Add dogs, children and infants in the search. Dogs travel in the cabin on our jets. Car seats come with both cars on request. <span class="ph">[Pet passport rules by country]</span>.'],
+    ['Which currencies and payment methods?','Prices show in pounds, euros or dollars from the first screen to the invoice. Pay by card (held, not charged, until every leg is confirmed), by bank transfer on invoice if you book for clients, or with route credit if you’re a fractional owner.']]],
+  fly:['Before you fly',[
+    ['When will I hear from you?','A trip brief 48 hours before, with driver and crew details the day before. On the day, only if something changes. Everything comes on the channel you chose: WhatsApp, Signal, email or phone.'],
+    ['What do I need to bring?','A passport for each traveller on international trips, and your pet’s passport if they’re coming. There’s no check-in desk: arrive any time before your departure time.'],
+    ['How much luggage can I bring?','It depends on the aircraft, and we check it against your party when we recommend one. Soft bags fit best. Tell us about skis, golf bags or a stroller in the search.'],
+    ['Can I change or cancel?','Changes are free until 48 hours before departure. After that, Sofia tells you the cost first and you decide. Cancel up to 48 hours before for a full refund. <span class="ph">[Later cancellation terms]</span>.'],
+    ['What happens at the private terminal?','Your car drives you to the terminal. Security and passports take minutes, and the crew meet you at the aircraft.'],
+    ['What if the weather or something else changes?','You hear from us within 5 minutes, before you have to ask, with a fix already proposed: another aircraft, a new time or a full refund.']]],
+  after:['After you fly',[
+    ['When do I get the invoice?','Within 24 hours of landing, never at the moment you land. It shows the fixed price you agreed, in your currency.'],
+    ['Can the invoice go to someone else?','Yes. Invoices can go to the traveller, the person who booked, or an accounts address. Change it on the trip page or ask Sofia.'],
+    ['How do I book the same trip again?','From your trips, tap Book again. Travellers, addresses and preferences are filled in for you.'],
+    ['How do I give feedback or complain?','Sofia checks in within 2 hours of landing. For a formal complaint, it goes to a named owner who replies within <span class="ph">[2 working days]</span>.']]],
+};
+function faqList(){
+  const q=(S.faqQ||'').trim().toLowerCase();
+  let items=[];
+  if(q) Object.values(FAQ).forEach(([g,l])=>l.forEach(([a,b])=>{if((a+' '+b).toLowerCase().includes(q))items.push(qa(a,b,g))}));
+  else items=FAQ[S.faqTab][1].map(([a,b])=>qa(a,b));
+  return items.join('')||`<div style="padding:22px 0"><b>No answer for “${esc(S.faqQ)}” yet.</b><p class="muted" style="margin:6px 0 14px">Ask Sofia. She replies in about 5 minutes.</p><button class="btn btn-primary btn-sm" data-act="chat">${ic('chat',16)}Message Sofia</button></div>`;
+}
+SCREENS.help=()=>`${header()}
+  ${phero('Help and contact','A person, whichever way you reach us.','Every channel lands in the same record, so you never repeat yourself. Pick the one you prefer and we’ll stay on it.')}
+  <section class="sec" style="padding-top:44px">
+    <div class="c4">
+      <div class="card feat"><span class="eyebrow">Call</span><b>+44 20 <span class="ph">[0000 0000]</span></b><p>A person answers, 24 hours a day.</p><div class="row" style="margin-top:16px"><button class="btn btn-primary btn-sm" data-act="toast" data-arg="Calling +44 20 [0000 0000]">${ic('phone',16)}Call now</button></div></div>
+      <div class="card feat"><span class="eyebrow">Message</span><b>WhatsApp, Signal or here</b><p>Use the app you already use. Replies in about 5 minutes.</p><div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" data-act="chat">${ic('chat',16)}Message us</button></div></div>
+      <div class="card feat"><span class="eyebrow">Email</span><b><span class="ph">[trips@fbw.com]</span></b><p>For documents and long threads.</p><div class="row" style="margin-top:16px"><button class="btn btn-ghost btn-sm" data-act="toast" data-arg="Opens your email app">${ic('send',16)}Write to us</button></div></div>
+      <div class="card feat"><span class="eyebrow">Call me back</span><div class="stack" style="gap:8px;margin-top:10px"><input class="dinp light" type="tel" placeholder="Your number" aria-label="Your number" autocomplete="tel"><select class="dinp light" aria-label="When"><option>As soon as possible</option><option>This evening</option><option>Tomorrow morning</option></select></div><div class="row" style="margin-top:12px"><button class="btn btn-ghost btn-sm" data-act="toast" data-arg="Sofia will call you back within 15 minutes">Request a call</button></div></div>
+    </div>
+  </section>
+  <section class="sec" style="padding-top:28px">
+    <div class="c2" style="align-items:stretch">
+      <div class="card"><span class="eyebrow">Already booked? Find it fast</span>
+        <div class="c2" style="gap:10px;margin-top:14px"><input class="dinp light" placeholder="Booking reference, e.g. FBW-2417" aria-label="Booking reference"><input class="dinp light" placeholder="Email or mobile you booked with" aria-label="Email or mobile"></div>
+        <div class="row" style="margin-top:12px"><a class="btn btn-primary btn-sm" href="#signin" data-act="findbk">Find my trip</a><span class="small muted">No password. We send you a code.</span></div></div>
+      <div class="card"><span class="eyebrow">Something changed on the day?</span><b style="display:block;font-size:20px;letter-spacing:-.02em;margin-top:10px">We’ll message you first, within 5 minutes.</b>
+        <p class="muted" style="margin:8px 0 0">If your trip is affected, you’ll hear from us on your channel with a fix already proposed. If you haven’t heard and you’re worried, call +44 20 <span class="ph">[0000 0000]</span>.</p></div>
+    </div>
+  </section>
+  <section class="sec">
+    <h2 style="font-size:32px">Answers, by the moment you need them.</h2>
+    <div class="faqtools"><div class="seg" role="group" aria-label="Questions about">${Object.entries(FAQ).map(([k,[l]])=>`<button class="${S.faqTab===k&&!S.faqQ?'on':''}" data-act="faqtab" data-arg="${k}">${l}</button>`).join('')}</div>
+      <label class="search">${ic('search',16)}<input id="faqq" placeholder="Search questions" value="${esc(S.faqQ||'')}" aria-label="Search questions" autocomplete="off"></label></div>
+    <div class="card" style="padding:6px 26px" id="faqlist">${faqList()}</div>
+    <p class="secnote">The small print, in plain words: <a class="link" href="#legal" data-act="legaltab" data-arg="terms">booking terms</a>, <a class="link" href="#legal" data-act="legaltab" data-arg="privacy">privacy</a>, <a class="link" href="#legal" data-act="legaltab" data-arg="operator">who operates your flight</a> and <a class="link" href="#legal" data-act="legaltab" data-arg="complaints">complaints</a>.</p>
+  </section>
+  ${footer()}`;
+
+const LEGAL={
+  terms:['Booking terms','The short version of our booking terms',[
+    'Once we confirm your price, it doesn’t change unless you change the trip.',
+    'Your card is held, not charged, until every leg is confirmed.',
+    'Changes are free until 48 hours before departure. After that, we tell you the cost before anything changes.',
+    'Cancel up to 48 hours before departure for a full refund. <span class="ph">[Later cancellation terms]</span>.',
+    'If we can’t fly, we propose a fix first, and refund you in full if you don’t want it.',
+    'FBW arranges your trip and <span class="ph">[Operator Ltd]</span> operates the flight. <span class="ph">[Agent or principal: Legal to confirm]</span>.']],
+  privacy:['Privacy','What we keep, and why',[
+    'We keep travellers’ names, passports, addresses and preferences only to arrange and run your trips.',
+    'Passport details are deleted <span class="ph">[n]</span> days after your last trip unless you ask us to keep them.',
+    'A principal’s details are visible only to the person who books for them and to your trip owner.',
+    'We never sell your data or use it for anyone else’s marketing.',
+    'You can download or delete everything we hold about you at any time. Ask Sofia, or do it from your account.',
+    'Only essential cookies, unless you say yes to more.']],
+  operator:['Who operates your flight','Who does what',[
+    'FBW is <span class="ph">[legal entity, company no.]</span>, registered in <span class="ph">[England and Wales]</span>.',
+    'Jet flights are operated by <span class="ph">[Operator Ltd]</span>, holder of UK CAA Air Operator Certificate <span class="ph">[no.]</span>.',
+    'Helicopter flights are operated by <span class="ph">[Helicopter operator]</span>, named on your quote when used.',
+    'The operator and aircraft for your trip are always named on the quote, before you pay.']],
+  complaints:['Complaints','If something isn’t right',[
+    'Tell Sofia, or write to <span class="ph">[complaints@fbw.com]</span>.',
+    'A named person owns your complaint: <span class="ph">[Name, role]</span>.',
+    'You get a reply within <span class="ph">[2 working days]</span> and a resolution within <span class="ph">[14 days]</span>.',
+    'If you’re not happy with our answer, you can go to <span class="ph">[ADR body]</span> or the UK Civil Aviation Authority.']],
+};
+SCREENS.legal=()=>{
+  const k=LEGAL[S.legalTab]?S.legalTab:'terms',[title,sub,pts]=LEGAL[k];
+  return `${header()}
+  ${phero('The small print','Plain words first. Legal text second.','Everything that matters, in a few lines. The full legal text sits underneath each one.')}
+  <section class="sec legal" style="padding-top:40px;max-width:900px">
+    <div class="seg ltabs" role="tablist" aria-label="Documents" style="flex-wrap:wrap">${Object.entries(LEGAL).map(([kk,[t]])=>`<button role="tab" aria-selected="${k===kk}" class="${k===kk?'on':''}" data-act="set" data-arg="legalTab:${kk}">${t}</button>`).join('')}</div>
+    <div class="card"><h3>${sub}</h3><ul class="short">${pts.map(x=>`<li>${ic('check',16,2)}<span>${x}</span></li>`).join('')}</ul></div>
+    <div class="card" style="margin-top:14px;padding:6px 26px">${qa(`The full ${title.toLowerCase()}`,'<span class="ph">[Full legal text, to be written by FBW’s lawyers. It must match the plain-language version above.]</span>')}</div>
+    <p class="secnote">Last updated <span class="ph">[date]</span>. Questions? <button class="link" data-act="chat">Ask Sofia</button>.</p>
   </section>
   ${footer()}`;
 };
@@ -1110,6 +1554,24 @@ function drawer(){
       <button class="btn btn-primary btn-block" style="margin-top:18px" data-act="previewlink">Preview what ${r.booker?esc(name):'they'} see${r.booker?'s':''}</button>
     </div></aside>`;
   }
+  if(T.drawer==='menu'){
+    const bk=r.booker?[['workspace','Trips'],['client','Clients'],['request','New trip']]:[];
+    const L=(k,l)=>`<a href="#${k}" class="${S.route===k?'on':''}">${l}${ic('chev',16)}</a>`;
+    return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-label="Menu"><div class="dhead"><span class="logo">${LOGO}FBW</span><button class="x" data-act="close" aria-label="Close">${ic('x',16)}</button></div><div class="dbody">
+      <nav class="mlinks" aria-label="Menu">${bk.map(([k,l])=>L(k,l)).join('')}${L('home','Home')}${SITE.map(([k,l])=>L(k,l)).join('')}</nav>
+      <div class="stack" style="gap:10px;margin-top:22px"><a class="btn btn-primary btn-block" href="#request">Get a fixed price</a>${r.guest&&!S.acct.done?`<a class="btn btn-ghost btn-block" href="#signin" data-act="findbk">Find my booking</a>`:''}</div>
+      <div class="row" style="margin-top:22px"><span class="small muted">Prices in</span><div class="seg">${Object.keys(RATES).map(c=>`<button class="${S.currency===c?'on':''}" data-act="set" data-arg="currency:${c}">${c}</button>`).join('')}</div></div></div></aside>`;
+  }
+  if(T.drawer==='ac'){
+    const a=AC.find(x=>x.id===S.acSel)||AC[0];
+    return `<div class="scrim" data-act="close"></div><aside class="drawer" role="dialog" aria-label="${a.name}"><div class="dhead"><b>${a.name}</b><button class="x" data-act="close" aria-label="Close">${ic('x',16)}</button></div><div class="dbody">
+      <div class="shot" style="min-height:200px">${ic(a.kind,30,1.2)}<span>[Cabin photos, seat map and hold]</span></div>
+      <div class="facts4" style="grid-template-columns:1fr 1fr;margin-top:16px">${[['Seats','Up to '+a.seats],['Range',a.range],['Bags',a.bags],['Needs',a.runway]].map(([l,v])=>`<div style="padding:16px"><span>${l}</span><b style="font-size:16px">${v}</b></div>`).join('')}</div>
+      <h3 style="margin:22px 0 6px;font-size:15px">On board</h3><p style="margin:0;color:var(--ink2);line-height:1.55">${a.cabin}</p>
+      <h3 style="margin:18px 0 6px;font-size:15px">Where it lands</h3><p style="margin:0;color:var(--ink2);line-height:1.55">${a.lands}</p>
+      <p class="small muted" style="margin:18px 0 0">Type: <span class="ph">${a.type}</span> · Operated by <span class="ph">[Operator Ltd]</span></p>
+      <a class="btn btn-primary btn-block" style="margin-top:22px" href="#request" data-act="acprice" data-arg="${a.id}">Price a trip in this aircraft</a></div></aside>`;
+  }
   if(T.drawer==='save'){
     const a=S.acct,steps={choose:'',code:'',done:''};
     let b='';
@@ -1149,8 +1611,17 @@ const NOTES={
   trip:['Guests are asked to save the trip to an account after booking, never on the way to paying.','Designed out: “Not yet confirmed” after paying. Pending says who and by when.','One status line. A leg shows only when it needs attention.','When something changes, say what we did, not what went wrong.','Ask to save what’s new to the client record.'],
   signoff:['Optional, for the few who want it. Branded, no commission, no account.','Leaves an audit trail the booker can export.'],
   client:['One record per client that fills itself as you book.','Compliance fields stay in the back office. Commission and notes only for the booker.'],
+  aircraft:['Organised by what the traveller needs, not by manufacturer. The filters are needs: a dog, skis, no runway.','Says plainly what isn’t on board, such as no cabin host on a light jet.','Details open in a panel, so the comparison stays in view. Every card ends in a price.'],
+  routes:['Each route has its own page, which is also how people find FBW through search and AI answers.','Prices are “from”, fixed and all in, with both cars.','Routes that need a person say so before you ask.'],
+  route:['Door-to-door time leads, not flight time.','The price box is on the page: one tap from reading to a real price.','In the build, route facts would be machine-readable (schema).'],
+  promise:['Turns the service blueprint into promises a booker can check.','Says openly what happens when something goes wrong: that is the real reason people don’t switch.','Live proof stays empty until there are real numbers. No invented stats.'],
+  about:['Heritage is the price of entry: proof first, then story.','Real names and faces. Square brackets are facts FBW still has to supply.','A one-page credentials PDF for advisers and assistants who must show their principal.'],
+  bookers:['Written for the primary audience: people who carry the risk of someone else’s trip.','Commission and the SOP template are visible before signing up, the two non-negotiables from the research.','Short registration, and a person replies.'],
+  help:['Every channel lands in the same client record, so nobody repeats themselves.','Answers grouped by the moment you need them, and searchable.','Find a booking with no password, from the help page.'],
+  legal:['Plain language first, legal text second.','Who operates your flight has its own tab: operator disclosure is expected in this category.','Complaints have a named owner and a response time.'],
   expired:['Recovery says what we can do now, not what went wrong.','Nothing is ever charged for an expired price.'],
 };
+const WEB=[['aircraft','Aircraft'],['routes','Routes'],['route','Route: London → Nice'],['promise','The promise'],['bookers','For advisers'],['about','About us'],['help','Help and FAQ'],['legal','Terms and privacy']];
 const SCRS=[['home','Home (public)'],['workspace','Booker home'],['request','1 · Request'],['quote','2 · Quote'],['check','2 · Human check'],['confirm','3 · Confirm'],['trip','4 · Travel'],['link','Client trip link'],['signin','Sign in · find booking'],['client','Client record'],['expired','Recovery: expired']];
 function protoPanel(){
   const seg=(key,opts)=>`<div class="pseg">${opts.map(([v,l])=>`<button class="${S[key]===v?'on':''}" data-act="set" data-arg="${key}:${v}">${l}</button>`).join('')}</div>`;
@@ -1163,6 +1634,7 @@ function protoPanel(){
     <h4>Currency</h4>${seg('currency',[['GBP','GBP'],['EUR','EUR'],['USD','USD']])}
     ${S.route==='link'?`<h4>Client trip link</h4>${seg('linkState',[['approve','Waiting for OK'],['upcoming','Upcoming'],['dayof','On the day']])}${R().booker?`<div style="height:6px"></div>${seg('linkContact',[['booker','Questions to booker'],['fbw','Questions to Sofia']])}`:''}`:''}
     <h4>Screens</h4><div class="scr">${SCRS.map(([k,l])=>`<a href="#${k}" class="${S.route===k?'on':''}">${l}</a>`).join('')}</div>
+    <h4>Website pages</h4><div class="scr">${WEB.map(([k,l])=>`<a href="#${k}" class="${S.route===k?'on':''}">${l}</a>`).join('')}</div>
     <h4>Why this screen</h4><ul class="why-list">${(NOTES[S.route]||[]).map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
     <div style="margin-top:14px"><button class="pseg" style="all:unset;cursor:pointer;color:#8B95A3;font-size:12px;text-decoration:underline" data-act="reset">Reset prototype</button></div>
   </div>`:''}`;
@@ -1205,7 +1677,7 @@ const ACT={
   chat:()=>{T.drawer='chat';T.pop=null;setTimeout(()=>{const i=document.getElementById('chatinput');i&&i.focus()},60)},
   close:()=>{T.drawer=null},
   toast:m=>toast(m),
-  signin:()=>{S.signin='start';go('signin')},
+  signin:()=>{S.signin='start';if(S.route!=='signin')go('signin')},
   sin:a=>{S.signin=a;S.acct.fromSso=false},
   sinmethod:m=>{S.acct.method=m;S.acct.fromSso=true;S.signin=R().guest?'found':'start';if(!R().guest)toast(`Signed in with ${m}`)},
   sinfound:()=>{S.signin='found'},
@@ -1218,6 +1690,16 @@ const ACT={
   linkon:()=>{S.linkOff=false},
   previewlink:()=>{T.drawer=null;S.linkState=S.tripState==='pending'?'approve':'upcoming';go('link')},
   becomebooker:()=>{ACT.role('concierge');go('workspace')},
+  becomeowner:()=>{ACT.role('owner');toast('Signed in as Mark Ellison. Route credit is your payment method.')},
+  rtsel:id=>{S.routeSel=id},
+  pricert:id=>{S.trip.to=PL(id);S.trip.date=null;setTimeout(()=>{T.pop=S.trip.from?'when':'from';render()},40)},
+  acopen:id=>{S.acSel=id;T.drawer='ac'},
+  acprice:id=>{T.drawer=null;const a=AC.find(x=>x.id===id);if(a&&a.kind==='heli'){ACT.pricert('monaco')}else setTimeout(()=>{T.pop=S.trip.from?(S.trip.to?'when':'to'):'from';render()},40)},
+  findbk:()=>{S.signin='find'},
+  faqtab:k=>{S.faqTab=k;S.faqQ=''},
+  legaltab:k=>{S.legalTab=k},
+  register:()=>{S.registered=true;toast('Registered. A person replies within one working day.')},
+  toregister:()=>{setTimeout(()=>{const el=document.getElementById('register');el&&el.scrollIntoView({behavior:'smooth',block:'center'})},60)},
   set:a=>{const[k,v]=a.split(':');S[k]=v;if(k==='linkState'&&S.route!=='link')go('link');if(k==='tripState'&&S.route!=='trip'&&S.route!=='workspace')go('trip');if(k==='scenario'){S.offerReady=false;S.check=0}},
   role:k=>{S.role=k;S.trip=tripDefaults(k);S.acct={...defaults().acct};S.signin='start';S.payment=k==='owner'?'credit':'card';S.option='fab';S.offerReady=false;S.check=0;S.chat=null;
     if(!ROLES[k].booker&&['workspace','client'].includes(S.route))go('home');
@@ -1271,6 +1753,7 @@ document.addEventListener('click',e=>{
   if(!isLink)render();
 });
 document.addEventListener('input',e=>{
+  if(e.target.id==='faqq'){S.faqQ=e.target.value;const l=document.getElementById('faqlist');if(l)l.innerHTML=faqList();document.querySelectorAll('.faqtools .seg button').forEach(b=>b.classList.toggle('on',!S.faqQ&&b.dataset.arg===S.faqTab));return}
   if(e.target.id==='placeq'){S.q=e.target.value;const l=document.getElementById('placelist');if(l)l.innerHTML=placeList()}
 });
 document.addEventListener('change',e=>{
