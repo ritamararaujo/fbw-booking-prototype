@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your trip · FBW</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles/site.css">
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="sticky top-0 z-30 border-b border-line bg-ground/88 backdrop-blur-md" data-shared>
+      <div class="mx-auto flex h-14.5 max-w-page items-center gap-3.5 px-4.5 desk:h-16 desk:px-7">
+        <span class="flex items-center gap-2.5 font-mono text-label font-medium tracking-logo">
+          <span class="icon size-5.5 icon-logo"></span>
+          FBW
+        </span>
+        <a class="ml-auto inline-flex items-center gap-1 text-small text-link" href="trip.html#client">
+          <span class="icon size-3.5 icon-back"></span>
+          <span>Back to <span data-text="booker.first"></span>’s view</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- State: Waiting for approval -->
+      <section data-state="approve" data-label="Waiting for approval" data-trip="clientOneWay" data-user="client">
+        <div class="mx-auto max-w-135 px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <div class="mb-4.5 tag tag-info">
+            <span>Preview · what <span data-text="client.first"></span> sees</span>
+          </div>
+          <div class="mb-1.5 text-small text-muted">Arranged by <span data-text="booker.name"></span> · <span data-text="booker.org"></span></div>
+          <h1 class="text-title-small leading-headline font-semibold tracking-title desk:text-title"><span data-text="client.first"></span>, your trip to <span data-text="trip.destination"></span></h1>
+          <p class="mt-2 mb-5 text-muted"><span data-text="trip.when"></span> · door to door <span data-text="trip.doorToDoor"></span></p>
+          <div class="mb-4 card">
+            <div class="eyebrow">Waiting for your OK</div>
+            <p class="mt-2.5 mb-4.5 text-lead"><span data-text="booker.first"></span> has arranged this trip for you. Approve it and <span data-text="booker.first"></span> confirms the booking.</p>
+            <a class="button-primary button w-full" href="#approved" data-toast-next="Approved. Card held.">Approve</a>
+            <button class="mt-2.5 button w-full button-secondary" type="button" data-toast="Opens a WhatsApp chat with Sarah">
+              <span>Ask <span data-text="booker.first"></span> a question</span>
+            </button>
+          </div>
+          <div class="card px-5.5 pt-5.5 pb-1">
+            <template data-each="flight in trip.flights">
+              <div class="mb-4 flex items-center justify-between gap-3 border-b border-line pb-3.5" data-if="trip.severalFlights">
+                <div>
+                  <b class="block font-semibold"><span data-text="flight.label"></span> · <span data-text="flight.date"></span></b>
+                  <span class="block text-small text-muted" data-text="flight.route"></span>
+                </div>
+              </div>
+              <ol>
+                <template data-each="step in flight.steps">
+                  <li class="group relative grid grid-cols-timeline-phone gap-x-2.5 pb-6" data-attr="data-air:step.air data-mark:step.mark">
+                    <span class="pt-1 font-mono font-medium group-data-[mark=done]:text-muted" data-text="step.time"></span>
+                    <span class="relative flex justify-center">
+                      <span class="step-line-down top-8 -bottom-5.5"></span>
+                      <span class="step-dot"><span class="icon size-4" data-icon="step.icon"></span></span>
+                    </span>
+                    <span>
+                      <b class="block pt-0.75 font-semibold group-data-[mark=done]:text-muted" data-text="step.title"></b>
+                      <span class="block text-small text-muted" data-text="step.note"></span>
+                    </span>
+                  </li>
+                </template>
+              </ol>
+            </template>
+          </div>
+          <div class="mt-4 card p-5">
+            <div class="flex items-center gap-3">
+              <div class="avatar" data-text="booker.initials"></div>
+              <div>
+                <b class="block font-semibold">Questions? Message <span data-text="booker.first"></span></b>
+                <span class="block text-small text-muted"><span data-text="booker.name"></span> · <span data-text="booker.org"></span></span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Opens a WhatsApp chat with Sarah">
+                <span class="icon size-4 icon-chat"></span>
+                Message
+              </button>
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sarah">
+                <span class="icon size-4 icon-phone"></span>
+                Call
+              </button>
+            </div>
+          </div>
+          <p class="mt-4.5 text-center text-caption text-muted">This link is private to you. <span data-text="booker.first"></span> can turn it off at any time, and it stops working after the trip.</p>
+        </div>
+      </section>
+
+      <!-- State: Approved -->
+      <section data-state="approved" data-label="Approved" data-trip="clientOneWay" data-user="client" data-case="linkApproved" hidden>
+        <div class="mx-auto max-w-135 px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <div class="mb-4.5 tag tag-info">
+            <span>Preview · what <span data-text="client.first"></span> sees</span>
+          </div>
+          <div class="mb-1.5 text-small text-muted">Arranged by <span data-text="booker.name"></span> · <span data-text="booker.org"></span></div>
+          <h1 class="text-title-small leading-headline font-semibold tracking-title desk:text-title"><span data-text="client.first"></span>, your trip to <span data-text="trip.destination"></span></h1>
+          <p class="mt-2 mb-5 text-muted"><span data-text="trip.when"></span> · door to door <span data-text="trip.doorToDoor"></span></p>
+          <div class="alert tone-good">
+            <span class="mt-0.5 alert-icon text-label"><span class="icon size-4.5 icon-check"></span></span>
+            <div>
+              <b class="block text-lead font-semibold tracking-snug text-balance desk:text-subheading">Approved at <span data-text="case.approvedAt"></span>.</b>
+              <span class="mt-0.5 block text-label"><span data-text="booker.first"></span> is confirming it now. This page updates itself.</span>
+            </div>
+          </div>
+          <div class="card px-5.5 pt-5.5 pb-1">
+            <template data-each="flight in trip.flights">
+              <div class="mb-4 flex items-center justify-between gap-3 border-b border-line pb-3.5" data-if="trip.severalFlights">
+                <div>
+                  <b class="block font-semibold"><span data-text="flight.label"></span> · <span data-text="flight.date"></span></b>
+                  <span class="block text-small text-muted" data-text="flight.route"></span>
+                </div>
+              </div>
+              <ol>
+                <template data-each="step in flight.steps">
+                  <li class="group relative grid grid-cols-timeline-phone gap-x-2.5 pb-6" data-attr="data-air:step.air data-mark:step.mark">
+                    <span class="pt-1 font-mono font-medium group-data-[mark=done]:text-muted" data-text="step.time"></span>
+                    <span class="relative flex justify-center">
+                      <span class="step-line-down top-8 -bottom-5.5"></span>
+                      <span class="step-dot"><span class="icon size-4" data-icon="step.icon"></span></span>
+                    </span>
+                    <span>
+                      <b class="block pt-0.75 font-semibold group-data-[mark=done]:text-muted" data-text="step.title"></b>
+                      <span class="block text-small text-muted" data-text="step.note"></span>
+                    </span>
+                  </li>
+                </template>
+              </ol>
+            </template>
+          </div>
+          <div class="mt-4 card p-5">
+            <div class="flex items-center gap-3">
+              <div class="avatar" data-text="booker.initials"></div>
+              <div>
+                <b class="block font-semibold">Questions? Message <span data-text="booker.first"></span></b>
+                <span class="block text-small text-muted"><span data-text="booker.name"></span> · <span data-text="booker.org"></span></span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Opens a WhatsApp chat with Sarah">
+                <span class="icon size-4 icon-chat"></span>
+                Message
+              </button>
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sarah">
+                <span class="icon size-4 icon-phone"></span>
+                Call
+              </button>
+            </div>
+          </div>
+          <p class="mt-4.5 text-center text-caption text-muted">This link is private to you. <span data-text="booker.first"></span> can turn it off at any time, and it stops working after the trip.</p>
+        </div>
+      </section>
+
+      <!-- State: Confirmed -->
+      <section data-state="upcoming" data-label="Confirmed" data-trip="clientOneWay" data-user="client" hidden>
+        <div class="mx-auto max-w-135 px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <div class="mb-4.5 tag tag-info">
+            <span>Preview · what <span data-text="client.first"></span> sees</span>
+          </div>
+          <div class="mb-1.5 text-small text-muted">Arranged by <span data-text="booker.name"></span> · <span data-text="booker.org"></span></div>
+          <h1 class="text-title-small leading-headline font-semibold tracking-title desk:text-title"><span data-text="client.first"></span>, your trip to <span data-text="trip.destination"></span></h1>
+          <p class="mt-2 mb-5 text-muted"><span data-text="trip.when"></span> · door to door <span data-text="trip.doorToDoor"></span></p>
+          <div class="alert tone-good">
+            <span class="mt-0.5 alert-icon text-label"><span class="icon size-4.5 icon-check"></span></span>
+            <div>
+              <b class="block text-lead font-semibold tracking-snug text-balance desk:text-subheading">Confirmed. Everything is booked, door to door.</b>
+              <span class="mt-0.5 block text-label">In 22 days · driver details arrive <span data-text="trip.dayBefore"></span></span>
+            </div>
+          </div>
+          <div class="card px-5.5 pt-5.5 pb-1">
+            <template data-each="flight in trip.flights">
+              <div class="mb-4 flex items-center justify-between gap-3 border-b border-line pb-3.5" data-if="trip.severalFlights">
+                <div>
+                  <b class="block font-semibold"><span data-text="flight.label"></span> · <span data-text="flight.date"></span></b>
+                  <span class="block text-small text-muted" data-text="flight.route"></span>
+                </div>
+              </div>
+              <ol>
+                <template data-each="step in flight.steps">
+                  <li class="group relative grid grid-cols-timeline-phone gap-x-2.5 pb-6" data-attr="data-air:step.air data-mark:step.mark">
+                    <span class="pt-1 font-mono font-medium group-data-[mark=done]:text-muted" data-text="step.time"></span>
+                    <span class="relative flex justify-center">
+                      <span class="step-line-down top-8 -bottom-5.5"></span>
+                      <span class="step-dot"><span class="icon size-4" data-icon="step.icon"></span></span>
+                    </span>
+                    <span>
+                      <b class="block pt-0.75 font-semibold group-data-[mark=done]:text-muted" data-text="step.title"></b>
+                      <span class="block text-small text-muted" data-text="step.note"></span>
+                    </span>
+                  </li>
+                </template>
+              </ol>
+            </template>
+          </div>
+          <div class="mt-4 card p-5">
+            <h3 class="mb-3.5 font-semibold">What to bring</h3>
+            <ul class="flex flex-col gap-2 text-label">
+              <li class="flex items-start gap-2.5">
+                <span class="icon size-4 icon-check"></span>
+                <span>Passports for <span data-text="client.first"></span> and <span data-text="client.people.1.first"></span></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="icon size-4 icon-check"></span>
+                <span><span data-text="client.people.2.name"></span>’s pet passport and rabies record</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="icon size-4 icon-check"></span>
+                No check-in: your car gets you there in time
+              </li>
+            </ul>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button class="chip" type="button" data-toast="Added to your calendar">
+                <span class="icon size-4 icon-calendar"></span>
+                Add to calendar
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 card p-5">
+            <div class="flex items-center gap-3">
+              <div class="avatar" data-text="booker.initials"></div>
+              <div>
+                <b class="block font-semibold">Questions? Message <span data-text="booker.first"></span></b>
+                <span class="block text-small text-muted"><span data-text="booker.name"></span> · <span data-text="booker.org"></span></span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Opens a WhatsApp chat with Sarah">
+                <span class="icon size-4 icon-chat"></span>
+                Message
+              </button>
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sarah">
+                <span class="icon size-4 icon-phone"></span>
+                Call
+              </button>
+            </div>
+          </div>
+          <p class="mt-4.5 text-center text-caption text-muted">This link is private to you. <span data-text="booker.first"></span> can turn it off at any time, and it stops working after the trip.</p>
+        </div>
+      </section>
+
+      <!-- State: On the day -->
+      <section data-state="on-the-day" data-label="On the day" data-trip="clientOnTheDay" data-user="client" data-case="linkOnTheDay" hidden>
+        <div class="mx-auto max-w-135 px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <div class="mb-4.5 tag tag-info">
+            <span>Preview · what <span data-text="client.first"></span> sees</span>
+          </div>
+          <div class="mb-1.5 text-small text-muted">Arranged by <span data-text="booker.name"></span> · <span data-text="booker.org"></span></div>
+          <h1 class="text-title-small leading-headline font-semibold tracking-title desk:text-title"><span data-text="client.first"></span>, your trip to <span data-text="trip.destination"></span></h1>
+          <p class="mt-2 mb-5 text-muted"><span data-text="trip.when"></span> · door to door <span data-text="trip.doorToDoor"></span></p>
+          <div class="mb-4 rounded-card bg-night px-5.5 pt-5.5 pb-5 text-on-dark">
+            <div class="flex items-center gap-2 eyebrow text-on-dark-muted">
+              <span class="mt-1 block size-2 animate-live rounded-full bg-live text-label text-on-dark-soft"></span>
+              <span>Live · updated <span data-text="case.updated"></span></span>
+            </div>
+            <b class="mt-2.5 block text-title-small leading-headline font-semibold tracking-heading"><span data-text="case.driver"></span> is <span data-text="case.minutesAway"></span> away.</b>
+            <span class="mt-1 block text-label text-on-dark-soft"><span data-text="case.car"></span> · he’ll call when he’s outside.</span>
+            <div class="mt-4.5 h-1.5 overflow-hidden rounded-segment bg-on-dark/14">
+              <i class="block h-full w-3/5 rounded-segment bg-mint"></i>
+            </div>
+            <div class="mt-2 flex flex-wrap items-center gap-3 text-caption text-on-dark-muted">
+              <span class="mt-1 block text-label text-on-dark-soft">Left the depot <span data-text="case.leftDepot"></span></span>
+              <span class="mt-1 ml-auto block text-label text-on-dark-soft">At your door <span data-text="trip.flights.0.time"></span></span>
+            </div>
+          </div>
+          <div class="card px-5.5 pt-5.5 pb-1">
+            <template data-each="flight in trip.flights">
+              <div class="mb-4 flex items-center justify-between gap-3 border-b border-line pb-3.5" data-if="trip.severalFlights">
+                <div>
+                  <b class="block font-semibold"><span data-text="flight.label"></span> · <span data-text="flight.date"></span></b>
+                  <span class="block text-small text-muted" data-text="flight.route"></span>
+                </div>
+              </div>
+              <ol>
+                <template data-each="step in flight.steps">
+                  <li class="group relative grid grid-cols-timeline-phone gap-x-2.5 pb-6" data-attr="data-air:step.air data-mark:step.mark">
+                    <span class="pt-1 font-mono font-medium group-data-[mark=done]:text-muted" data-text="step.time"></span>
+                    <span class="relative flex justify-center">
+                      <span class="step-line-down top-8 -bottom-5.5"></span>
+                      <span class="step-dot"><span class="icon size-4" data-icon="step.icon"></span></span>
+                    </span>
+                    <span>
+                      <b class="block pt-0.75 font-semibold group-data-[mark=done]:text-muted" data-text="step.title"></b>
+                      <span class="block text-small text-muted" data-text="step.note"></span>
+                    </span>
+                  </li>
+                </template>
+              </ol>
+            </template>
+          </div>
+          <div class="mt-4 card p-5">
+            <h3 class="mb-3.5 font-semibold">What to bring</h3>
+            <ul class="flex flex-col gap-2 text-label">
+              <li class="flex items-start gap-2.5">
+                <span class="icon size-4 icon-check"></span>
+                <span>Passports for <span data-text="client.first"></span> and <span data-text="client.people.1.first"></span></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="icon size-4 icon-check"></span>
+                <span><span data-text="client.people.2.name"></span>’s pet passport and rabies record</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="icon size-4 icon-check"></span>
+                No check-in: your car gets you there in time
+              </li>
+            </ul>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button class="chip" type="button" data-toast="Added to your calendar">
+                <span class="icon size-4 icon-calendar"></span>
+                Add to calendar
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 card p-5">
+            <div class="flex items-center gap-3">
+              <div class="avatar" data-text="booker.initials"></div>
+              <div>
+                <b class="block font-semibold">Questions? Message <span data-text="booker.first"></span></b>
+                <span class="block text-small text-muted"><span data-text="booker.name"></span> · <span data-text="booker.org"></span></span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Opens a WhatsApp chat with Sarah">
+                <span class="icon size-4 icon-chat"></span>
+                Message
+              </button>
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sarah">
+                <span class="icon size-4 icon-phone"></span>
+                Call
+              </button>
+            </div>
+          </div>
+          <p class="mt-4.5 text-center text-caption text-muted">This link is private to you. <span data-text="booker.first"></span> can turn it off at any time, and it stops working after the trip.</p>
+        </div>
+      </section>
+
+      <!-- State: Multi-leg -->
+      <section data-state="multi-leg" data-label="Multi-leg" data-trip="clientMultiLeg" data-user="client" hidden>
+        <div class="mx-auto max-w-135 px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <div class="mb-4.5 tag tag-info">
+            <span>Preview · what <span data-text="client.first"></span> sees</span>
+          </div>
+          <div class="mb-1.5 text-small text-muted">Arranged by <span data-text="booker.name"></span> · <span data-text="booker.org"></span></div>
+          <h1 class="text-title-small leading-headline font-semibold tracking-title desk:text-title"><span data-text="client.first"></span>, your trip to <span data-text="trip.destination"></span></h1>
+          <p class="mt-2 mb-5 text-muted" data-text="trip.when"></p>
+          <div class="alert tone-good">
+            <span class="mt-0.5 alert-icon text-label"><span class="icon size-4.5 icon-check"></span></span>
+            <div>
+              <b class="block text-lead font-semibold tracking-snug text-balance desk:text-subheading">Confirmed. All <span data-text="trip.flightCount"></span> and every car are booked.</b>
+              <span class="mt-0.5 block text-label">In 22 days · driver details arrive <span data-text="trip.dayBefore"></span></span>
+            </div>
+          </div>
+          <div class="card px-5.5 pt-5.5 pb-1">
+            <template data-each="flight in trip.flights">
+              <div class="mb-4 flex items-center justify-between gap-3 border-b border-line pb-3.5" data-if="trip.severalFlights">
+                <div>
+                  <b class="block font-semibold"><span data-text="flight.label"></span> · <span data-text="flight.date"></span></b>
+                  <span class="block text-small text-muted" data-text="flight.route"></span>
+                </div>
+              </div>
+              <ol>
+                <template data-each="step in flight.steps">
+                  <li class="group relative grid grid-cols-timeline-phone gap-x-2.5 pb-6" data-attr="data-air:step.air data-mark:step.mark">
+                    <span class="pt-1 font-mono font-medium group-data-[mark=done]:text-muted" data-text="step.time"></span>
+                    <span class="relative flex justify-center">
+                      <span class="step-line-down top-8 -bottom-5.5"></span>
+                      <span class="step-dot"><span class="icon size-4" data-icon="step.icon"></span></span>
+                    </span>
+                    <span>
+                      <b class="block pt-0.75 font-semibold group-data-[mark=done]:text-muted" data-text="step.title"></b>
+                      <span class="block text-small text-muted" data-text="step.note"></span>
+                    </span>
+                  </li>
+                </template>
+              </ol>
+            </template>
+          </div>
+          <div class="mt-4 card p-5">
+            <h3 class="mb-3.5 font-semibold">What to bring</h3>
+            <ul class="flex flex-col gap-2 text-label">
+              <li class="flex items-start gap-2.5">
+                <span class="icon size-4 icon-check"></span>
+                <span>Passports for <span data-text="client.first"></span> and <span data-text="client.people.1.first"></span></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="icon size-4 icon-check"></span>
+                <span><span data-text="client.people.2.name"></span>’s pet passport and rabies record</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="icon size-4 icon-check"></span>
+                No check-in: your car gets you there in time
+              </li>
+            </ul>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button class="chip" type="button" data-toast="Added to your calendar">
+                <span class="icon size-4 icon-calendar"></span>
+                Add to calendar
+              </button>
+            </div>
+          </div>
+          <div class="mt-4 card p-5">
+            <div class="flex items-center gap-3">
+              <div class="avatar" data-text="booker.initials"></div>
+              <div>
+                <b class="block font-semibold">Questions? Message <span data-text="booker.first"></span></b>
+                <span class="block text-small text-muted"><span data-text="booker.name"></span> · <span data-text="booker.org"></span></span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Opens a WhatsApp chat with Sarah">
+                <span class="icon size-4 icon-chat"></span>
+                Message
+              </button>
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sarah">
+                <span class="icon size-4 icon-phone"></span>
+                Call
+              </button>
+            </div>
+          </div>
+          <p class="mt-4.5 text-center text-caption text-muted">This link is private to you. <span data-text="booker.first"></span> can turn it off at any time, and it stops working after the trip.</p>
+        </div>
+      </section>
+
+      <!-- State: Loading -->
+      <section data-state="loading" data-label="Loading" data-trip="clientOneWay" data-user="client" hidden>
+        <h1 class="sr-only">Opening your trip</h1>
+        <div class="mx-auto max-w-135 px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9">
+          <p class="mb-4.5 flex items-center gap-2.5 text-label text-ink-soft" role="status">
+            <span class="icon size-4 animate-turn icon-refresh"></span>
+            Opening your trip.
+          </p>
+          <div class="animate-pulse" aria-hidden="true">
+            <span class="mb-5 block h-20 rounded-field rounded-panel bg-ground bg-surface"></span>
+            <div class="grid gap-6 card">
+              <div class="flex gap-3.5">
+                <span class="block h-5 w-12 rounded-field bg-ground"></span>
+                <span class="block size-7.5 rounded-field rounded-full bg-ground"></span>
+                <div class="grid flex-1 gap-2">
+                  <span class="block h-4 w-1/2 rounded-field bg-ground"></span>
+                  <span class="block h-3.5 w-3/4 rounded-field bg-ground"></span>
+                </div>
+              </div>
+              <div class="flex gap-3.5">
+                <span class="block h-5 w-12 rounded-field bg-ground"></span>
+                <span class="block size-7.5 rounded-field rounded-full bg-ground"></span>
+                <div class="grid flex-1 gap-2">
+                  <span class="block h-4 w-1/2 rounded-field bg-ground"></span>
+                  <span class="block h-3.5 w-3/4 rounded-field bg-ground"></span>
+                </div>
+              </div>
+              <div class="flex gap-3.5">
+                <span class="block h-5 w-12 rounded-field bg-ground"></span>
+                <span class="block size-7.5 rounded-field rounded-full bg-ground"></span>
+                <div class="grid flex-1 gap-2">
+                  <span class="block h-4 w-1/2 rounded-field bg-ground"></span>
+                  <span class="block h-3.5 w-3/4 rounded-field bg-ground"></span>
+                </div>
+              </div>
+              <div class="flex gap-3.5">
+                <span class="block h-5 w-12 rounded-field bg-ground"></span>
+                <span class="block size-7.5 rounded-field rounded-full bg-ground"></span>
+                <div class="grid flex-1 gap-2">
+                  <span class="block h-4 w-1/2 rounded-field bg-ground"></span>
+                  <span class="block h-3.5 w-3/4 rounded-field bg-ground"></span>
+                </div>
+              </div>
+              <div class="flex gap-3.5">
+                <span class="block h-5 w-12 rounded-field bg-ground"></span>
+                <span class="block size-7.5 rounded-field rounded-full bg-ground"></span>
+                <div class="grid flex-1 gap-2">
+                  <span class="block h-4 w-1/2 rounded-field bg-ground"></span>
+                  <span class="block h-3.5 w-3/4 rounded-field bg-ground"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Turned off -->
+      <section data-state="turned-off" data-label="Turned off" data-trip="clientOneWay" data-user="client" hidden>
+        <div class="mx-auto max-w-135 px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <div class="mb-4.5 tag tag-info">
+            <span>Preview · what <span data-text="client.first"></span> sees</span>
+          </div>
+          <div class="card">
+            <h1 class="text-title-small leading-headline font-semibold tracking-title desk:text-title">This link has been turned off.</h1>
+            <p class="mt-2.5 mb-4.5 text-muted">Ask <span data-text="booker.first"></span> for a new one.</p>
+            <a class="button button-small button-secondary" href="#upcoming">Turn it back on</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Error: approval came too late -->
+      <section data-state="error-price-ended" data-label="Error: approval came too late" data-trip="clientOneWay" data-user="client" hidden>
+        <div class="mx-auto max-w-135 px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <div class="mb-4.5 tag tag-info">
+            <span>Preview · what <span data-text="client.first"></span> sees</span>
+          </div>
+          <div class="mb-1.5 text-small text-muted">Arranged by <span data-text="booker.name"></span> · <span data-text="booker.org"></span></div>
+          <h1 class="text-title-small leading-headline font-semibold tracking-title desk:text-title"><span data-text="client.first"></span>, your trip to <span data-text="trip.destination"></span></h1>
+          <p class="mt-2 mb-5 text-muted"><span data-text="trip.when"></span> · door to door <span data-text="trip.doorToDoor"></span></p>
+          <div class="alert tone-warn" role="alert">
+            <span class="mt-0.5 alert-icon text-label"><span class="icon size-4.5 icon-clock"></span></span>
+            <div class="min-w-0 flex-1">
+              <b class="block text-lead font-semibold tracking-snug text-balance desk:text-subheading">The price for this trip ended at <span data-text="trip.heldUntil"></span>.</b>
+              <span class="mt-0.5 block text-label"><span data-text="booker.first"></span> is getting a new one and will send it to you. You don’t need to do anything.</span>
+              <div class="mt-4 flex flex-wrap items-center gap-x-4.5 gap-y-2.5">
+                <button class="button-primary button button-small" type="button" data-toast="Sarah knows you still want this trip">I still want this trip</button>
+                <button class="text-link" type="button" data-toast="Opens a WhatsApp chat with Sarah">Message <span data-text="booker.first"></span></button>
+              </div>
+            </div>
+          </div>
+          <div class="card px-5.5 pt-5.5 pb-1">
+            <template data-each="flight in trip.flights">
+              <div class="mb-4 flex items-center justify-between gap-3 border-b border-line pb-3.5" data-if="trip.severalFlights">
+                <div>
+                  <b class="block font-semibold"><span data-text="flight.label"></span> · <span data-text="flight.date"></span></b>
+                  <span class="block text-small text-muted" data-text="flight.route"></span>
+                </div>
+              </div>
+              <ol>
+                <template data-each="step in flight.steps">
+                  <li class="group relative grid grid-cols-timeline-phone gap-x-2.5 pb-6" data-attr="data-air:step.air data-mark:step.mark">
+                    <span class="pt-1 font-mono font-medium group-data-[mark=done]:text-muted" data-text="step.time"></span>
+                    <span class="relative flex justify-center">
+                      <span class="step-line-down top-8 -bottom-5.5"></span>
+                      <span class="step-dot"><span class="icon size-4" data-icon="step.icon"></span></span>
+                    </span>
+                    <span>
+                      <b class="block pt-0.75 font-semibold group-data-[mark=done]:text-muted" data-text="step.title"></b>
+                      <span class="block text-small text-muted" data-text="step.note"></span>
+                    </span>
+                  </li>
+                </template>
+              </ol>
+            </template>
+          </div>
+          <div class="mt-4 card p-5">
+            <div class="flex items-center gap-3">
+              <div class="avatar" data-text="booker.initials"></div>
+              <div>
+                <b class="block font-semibold">Questions? Message <span data-text="booker.first"></span></b>
+                <span class="block text-small text-muted"><span data-text="booker.name"></span> · <span data-text="booker.org"></span></span>
+              </div>
+            </div>
+            <div class="mt-4 flex gap-2">
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Opens a WhatsApp chat with Sarah">
+                <span class="icon size-4 icon-chat"></span>
+                Message
+              </button>
+              <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sarah">
+                <span class="icon size-4 icon-phone"></span>
+                Call
+              </button>
+            </div>
+          </div>
+          <p class="mt-4.5 text-center text-caption text-muted">This link is private to you. <span data-text="booker.first"></span> can turn it off at any time, and it stops working after the trip.</p>
+        </div>
+      </section>
+
+      <!-- State: Error: trip link has ended -->
+      <section data-state="error-link-ended" data-label="Error: trip link has ended" data-trip="clientOneWay" data-user="client" hidden>
+        <div class="mx-auto max-w-135 px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <div class="mb-4.5 tag tag-info">
+            <span>Preview · what <span data-text="client.first"></span> sees</span>
+          </div>
+          <div class="card" role="alert">
+            <h1 class="text-title-small leading-headline font-semibold tracking-title desk:text-title">This trip has finished.</h1>
+            <p class="mt-2.5 mb-4.5 text-muted">Trip links stop working after the last flight, to keep your details private. If you need a receipt or left something behind, ask <span data-text="booker.first"></span>.</p>
+            <button class="button-primary button button-small" type="button" data-toast="Opens a WhatsApp chat with Sarah">
+              <span class="icon size-4 icon-chat"></span>
+              <span>Message <span data-text="booker.first"></span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Panels and menus -->
+    <dialog id="chat" class="drawer" aria-label="Message Sofia">
+      <div class="flex items-center gap-3 border-b border-line px-5.5 py-4.5">
+        <div class="flex items-center gap-3">
+          <div class="avatar">SM<span class="online-dot"></span></div>
+          <div>
+            <b class="block font-semibold">Sofia Marin</b>
+            <span class="block text-small text-muted">Replies in about 5 min · also on WhatsApp</span>
+          </div>
+        </div>
+        <button class="ml-auto icon-button" type="button" data-close aria-label="Close">
+          <span class="icon size-4 icon-close"></span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5.5">
+        <div class="flex flex-col gap-2.5" data-messages aria-live="polite">
+          <div class="max-w-4/5 self-start rounded-panel rounded-bl-mark bg-ground px-3.5 py-2.5 text-label leading-copy">Hi <span data-text="user.first"></span>, I’m Sofia. <span data-if="trip">I own <span data-if="forClient"><span data-text="client.first"></span>’s trip</span><span data-if="forSelf">your trip</span> to <span data-text="trip.destination"></span>. </span>Ask me anything here, or on WhatsApp.<span class="mt-1 block font-mono text-micro opacity-60">10:31</span></div>
+        </div>
+        <template data-message="mine">
+          <div class="max-w-4/5 self-end rounded-panel rounded-br-mark bg-ink px-3.5 py-2.5 text-label leading-copy text-on-dark">
+            <span data-message-text></span>
+            <span class="mt-1 block font-mono text-micro opacity-60">10:44</span>
+          </div>
+        </template>
+        <template data-message="reply">
+          <div class="max-w-4/5 self-start rounded-panel rounded-bl-mark bg-ground px-3.5 py-2.5 text-label leading-copy">On it. I’ll come back to you by 10:55, here and on WhatsApp.<span class="mt-1 block font-mono text-micro opacity-60">10:45</span></div>
+        </template>
+      </div>
+      <form class="flex gap-2 border-t border-line px-5.5 pt-3.5 pb-5.5" data-chat>
+        <input class="h-11.5 min-w-0 flex-1 rounded-full border border-line-strong px-4" placeholder="Message Sofia" autocomplete="off" aria-label="Message">
+        <button class="grid size-11.5 flex-none place-items-center rounded-full bg-ink text-on-dark" type="submit" aria-label="Send">
+          <span class="icon size-4.5 icon-send"></span>
+        </button>
+      </form>
+    </dialog>
+
+    <!-- Short messages -->
+    <div id="toast" class="fixed inset-x-4 bottom-22 z-50 mx-auto w-fit animate-rise rounded-button bg-ink px-4.5 py-3 text-label text-on-dark shadow-popover desk:bottom-7" role="status" hidden></div>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/bind.js"></script>
+    <script src="scripts/app.js"></script>
+    <script src="scripts/prototype.js"></script>
+  </body>
+</html>
