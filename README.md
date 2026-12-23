@@ -6,20 +6,26 @@ A clickable prototype of the FBW website and booking flow, by Chromatic.
 
 Open `index.html` in any modern browser (Chrome, Safari, Edge or Firefox). No install or server is needed. An internet connection loads the typeface; without one it falls back to the system font.
 
-Use the **Prototype** panel at the bottom left to switch:
+- **`states.html`** lists every screen and every state, with a desktop and phone preview.
+- The **States** button at the bottom left of each screen lists the states of that screen.
+- Every state has its own address, such as `quote.html#error-no-price`.
+- `quote.html?all` shows all the states of a screen, one under the other.
 
-- **Who is booking:** concierge or executive assistant, travel adviser, traveller, fractional owner
-- **Traveller account** (when a traveller is booking): signed out or signed in
-- **View:** desktop or phone
-- **Sample trip:** one way, return or multi-leg
-- **Price:** instant, or needs a person (the human check)
-- **Trip status after booking:** being confirmed, confirmed, something changed
-- **Currency:** GBP, EUR, USD
-- **Client trip link** (on that screen): waiting for approval, upcoming or on the day, and who the client's questions go to
+## How it is built
 
-- **Error states:** the ones for the screen you're on, plus a link to all of them
+| Where | What is in it |
+| --- | --- |
+| `request.html`, `quote.html`, … | One plain HTML file per screen, with each state written out as its own section |
+| `styles/theme.css` | Every colour, font, text size, corner radius and shadow, named in one Tailwind v4 theme block |
+| `styles/components.css`, `styles/icons.css` | Repeated pieces, such as buttons, cards and tags, and the icons |
+| `scripts/data.js` | Sample places, prices, times, aircraft and people |
+| `scripts/bind.js` | Puts the sample data into the screens |
+| `scripts/app.js` | Interaction only: panels, counters, filters, switching states |
+| `states.html`, `scripts/states.js`, `scripts/prototype.js` | Tools for looking around. Leave these out of the app |
 
-The panel also lists every screen, and a "Why this screen" note links each one to the research.
+To change the styles, run `npm install` once, then `npm run watch` while you work or `npm run build` when you finish. Both write `styles/site.css`.
+
+`CLAUDE.md` has the working rules for people and AI agents.
 
 ## The flow
 
@@ -44,11 +50,7 @@ Anyone can get a quote. To book, a traveller signs in or creates an account, the
 
 ### Error states
 
-Open `#errors` for the full list, grouped by step, with a "See it" button for each. Every message says what happened, whether money and the trip are safe, and what to do next.
-
-- **Request** checks itself as you type or tap: missing fields, same start and end, too far, too soon, past dates, overlapping legs, legs that don't join up, too many people.
-- **Account** errors also work for real: a badly typed email, `alex.morgan@email.com` when creating an account (already exists), and `000000` as the code (wrong code, then locked after three tries).
-- The others, such as a declined card or a weather delay, are shown from the panel.
+Every error is a state of its screen, listed in `states.html`. Every message says what happened, whether money and the trip are safe, and what to do next.
 
 ### Website pages
 
@@ -68,4 +70,5 @@ Every public page shares the header, a phone menu and a full footer. They follow
 
 - All trips, names, prices and times are sample data.
 - Square brackets, such as [Operator Ltd], mark facts FBW still has to confirm.
+- The trips are fixed samples. Fields and menus respond, but the price does not change with the address you pick.
 - Messages, payments and sharing are simulated.
