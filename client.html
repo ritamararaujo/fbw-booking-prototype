@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Client record · FBW</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles/site.css">
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="sticky top-0 z-30 border-b border-line bg-ground/88 backdrop-blur-md" data-shared>
+      <div class="mx-auto flex h-14.5 max-w-page items-center gap-3.5 px-4.5 desk:h-16 desk:gap-7.5 desk:px-7">
+        <a class="flex items-center gap-2.5 font-mono text-label font-medium tracking-logo" href="index.html">
+          <span class="icon size-5.5 icon-logo"></span>
+          FBW
+        </a>
+        <nav class="flex gap-5.5 max-desk:hidden" aria-label="Main" data-for="guest traveller client">
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="aircraft.html">Aircraft</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="routes.html">Routes</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="promise.html">The promise</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="advisers.html">For advisers</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="about.html">About</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="help.html">Help</a>
+        </nav>
+        <nav class="flex gap-5.5 max-desk:hidden" aria-label="Main" data-for="concierge adviser" hidden>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="workspace.html#concierge" data-attr="href:user.home">Trips</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="client.html#record" aria-current="page">Clients</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="request.html#booker">New trip</a>
+        </nav>
+        <div class="ml-auto flex items-center gap-2.5">
+          <select class="h-9.5 rounded-full border border-line-strong bg-surface px-2.5 font-mono text-small max-desk:hidden" data-currency aria-label="Currency">
+            <option>GBP</option>
+            <option>EUR</option>
+            <option>USD</option>
+          </select>
+          <button class="pill" type="button" data-open="chat" aria-haspopup="dialog">
+            <span class="size-2 animate-live rounded-full bg-live"></span>
+            Sofia
+            <span class="text-muted max-desk:hidden">· replies in about 5 min</span>
+          </button>
+          <a class="pill" href="sign-in.html#sign-in" data-for="guest">Sign in</a>
+          <a class="grid size-9.5 flex-none place-items-center rounded-full bg-avatar-soft text-small font-semibold text-info" href="trip.html#confirmed" data-for="traveller concierge adviser owner" hidden data-attr="href:user.home aria-label:user.name" data-text="user.initials"></a>
+          <button class="grid size-10 flex-none place-items-center rounded-field border border-line-strong bg-surface desk:hidden" type="button" data-open="menu" aria-haspopup="dialog" aria-label="Menu">
+            <span class="icon size-4.5 icon-menu"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- State: Client record -->
+      <section data-state="record" data-label="Client record" data-user="concierge">
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <div class="mb-2 text-small text-muted"><a href="workspace.html#concierge">Clients</a> › <span data-text="client.name"></span></div>
+          <div class="mb-6 flex flex-wrap items-end gap-3">
+            <h1 class="text-title leading-headline font-semibold tracking-title desk:text-headline" data-text="client.name"></h1>
+            <a class="button-primary ml-auto button" href="request.html#booker">
+              <span>Book for <span data-text="client.first"></span></span>
+            </a>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="mt-1.5 flex items-start gap-3.5 rounded-panel border border-dashed border-line-strong bg-surface px-4.5 py-4" data-dismissible>
+                <span class="icon size-5 icon-saving"></span>
+                <div class="flex-1">
+                  <b class="font-semibold">Save to <span data-text="client.first"></span>’s record?</b>
+                  <div class="text-small text-muted">New from the Cap Ferrat trip: villa address · <span data-text="client.people.2.name"></span> (dog) · arrival car preference.</div>
+                  <div class="mt-3 flex flex-wrap items-center gap-3">
+                    <button class="button-primary button button-small" type="button" data-dismiss data-toast="Saved to James’s record">Save</button>
+                    <button class="text-link" type="button" data-dismiss data-toast="Saved to James’s record">Not now</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">People</h3>
+                <template data-each="person in client.people">
+                  <div class="flex items-center gap-3.5 border-t border-line py-3.5 first-of-type:border-t-0">
+                    <span class="avatar size-9.5 bg-avatar-soft text-small text-info" data-if="person.initials" data-text="person.initials"></span>
+                    <span class="avatar size-9.5 bg-ground text-ink" data-if="person.pet">
+                      <span class="icon size-4 icon-paw"></span>
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <b class="block font-semibold" data-text="person.name"></b>
+                      <span class="block text-small text-muted"><span data-text="person.role"></span> · <span data-text="person.papers"></span></span>
+                    </span>
+                    <span class="tag tag-warn" data-if="person.warning">Expires in 12 weeks</span>
+                  </div>
+                </template>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Places</h3>
+                <div class="flex flex-wrap gap-2.5">
+                  <template data-each="place in client.places">
+                    <span class="chip">
+                      <span class="icon size-4" data-icon="place.icon"></span>
+                      <span data-text="place.name"></span>
+                    </span>
+                  </template>
+                </div>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Preferences</h3>
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="tag h-7.5 px-3 text-small">Greet as Mr Harlow</span>
+                  <span class="tag h-7.5 px-3 text-small">No name boards</span>
+                  <span class="tag h-7.5 px-3 text-small">Still water</span>
+                  <span class="tag h-7.5 px-3 text-small">S-Class or similar</span>
+                  <span class="tag h-7.5 px-3 text-small">
+                    <span><span data-text="client.people.2.name"></span> sits with <span data-text="client.people.1.first"></span></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card p-5">
+                <h3 class="mb-3.5 font-semibold">Updates go to</h3>
+                <p class="text-small">You only · WhatsApp</p>
+                <hr class="my-4 border-line">
+                <h3 class="mb-3.5 font-semibold">Shared with</h3>
+                <p class="text-small"><span data-text="user.org"></span> · 3 bookers</p>
+              </div>
+              <div class="card bg-hover p-5">
+                <div class="mb-2 eyebrow">Only you see this</div>
+                <p class="text-small">Booker notes: prefers morning departures; <span data-text="client.people.1.first"></span> books her own returns.</p>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin</b>
+                    <span class="block text-small text-muted">Looks after all of <span data-text="client.first"></span>’s trips</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Empty: new client -->
+      <section data-state="empty" data-label="Empty: new client" data-user="concierge" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <div class="mb-2 text-small text-muted"><a href="workspace.html#concierge">Clients</a> › New client</div>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">New client</h1>
+          <div class="card py-12 text-center">
+            <span class="mx-auto grid size-13 place-items-center rounded-full bg-ground">
+              <span class="icon size-5.5 icon-users"></span>
+            </span>
+            <h2 class="mt-4.5 text-heading font-semibold tracking-heading">Nothing saved yet</h2>
+            <p class="mx-auto mt-2 max-w-115 text-muted">Add who travels, where they live and how they like things. You enter it once, and every trip after that starts filled in.</p>
+            <div class="mt-5.5 flex flex-wrap items-center justify-center gap-x-4.5 gap-y-2.5">
+              <button class="button-primary button" type="button" data-toast="Add a client: name, home address and who hears about changes">Add the first person</button>
+              <a class="text-link" href="request.html#booker">Skip this and price a trip</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sofia, always in reach on a phone -->
+    <aside class="fixed inset-x-2.5 bottom-2.5 z-20 flex items-center gap-2.5 rounded-card border border-line bg-surface/96 p-2.5 shadow-bar backdrop-blur-md desk:hidden" aria-label="Sofia, here for you">
+      <div class="avatar size-9.5 text-small">SM<span class="online-dot"></span></div>
+      <div class="min-w-0 flex-1 text-small leading-compact">
+        <b class="block text-label font-semibold">Sofia, here for you</b>
+        Replies in about 5 min
+      </div>
+      <button class="button button-small button-secondary px-3" type="button" data-open="chat" aria-haspopup="dialog">
+        <span class="icon size-4 icon-chat"></span>
+        Message
+      </button>
+      <button class="button-primary button button-small px-3" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]" aria-label="Call Sofia">
+        <span class="icon size-4 icon-phone"></span>
+      </button>
+    </aside>
+
+    <!-- Panels and menus -->
+    <dialog id="menu" class="drawer" aria-label="Menu">
+      <div class="flex items-center gap-3 border-b border-line px-5.5 py-4.5">
+        <span class="flex items-center gap-2.5 font-mono text-label font-medium tracking-logo">
+          <span class="icon size-5.5 icon-logo"></span>
+          FBW
+        </span>
+        <button class="ml-auto icon-button" type="button" data-close aria-label="Close">
+          <span class="icon size-4 icon-close"></span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5.5">
+        <nav aria-label="Your trips" data-for="concierge adviser" hidden>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="workspace.html#concierge" data-attr="href:user.home">
+            Trips
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="client.html#record" aria-current="page">
+            Clients
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="request.html#booker">
+            New trip
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+        </nav>
+        <nav aria-label="Menu">
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="index.html">
+            Home
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="aircraft.html">
+            Aircraft
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="routes.html">
+            Routes
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="promise.html">
+            The promise
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="advisers.html">
+            For advisers
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="about.html">
+            About
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="help.html">
+            Help
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+        </nav>
+        <div class="mt-5.5 grid gap-2.5">
+          <a class="button-primary button" href="request.html#empty">Get a fixed price</a>
+          <a class="button button-secondary" href="sign-in.html#sign-in" data-for="guest">Sign in</a>
+        </div>
+        <div class="mt-5.5 flex items-center gap-3">
+          <span class="text-small text-muted">Prices in</span>
+          <div class="segmented" role="group" aria-label="Currency">
+            <button class="segment" type="button" data-set-currency="GBP" aria-pressed="true">GBP</button>
+            <button class="segment" type="button" data-set-currency="EUR" aria-pressed="false">EUR</button>
+            <button class="segment" type="button" data-set-currency="USD" aria-pressed="false">USD</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="chat" class="drawer" aria-label="Message Sofia">
+      <div class="flex items-center gap-3 border-b border-line px-5.5 py-4.5">
+        <div class="flex items-center gap-3">
+          <div class="avatar">SM<span class="online-dot"></span></div>
+          <div>
+            <b class="block font-semibold">Sofia Marin</b>
+            <span class="block text-small text-muted">Replies in about 5 min · also on WhatsApp</span>
+          </div>
+        </div>
+        <button class="ml-auto icon-button" type="button" data-close aria-label="Close">
+          <span class="icon size-4 icon-close"></span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5.5">
+        <div class="flex flex-col gap-2.5" data-messages aria-live="polite">
+          <div class="max-w-4/5 self-start rounded-panel rounded-bl-mark bg-ground px-3.5 py-2.5 text-label leading-copy">Hi <span data-text="user.first"></span>, I’m Sofia. <span data-if="trip">I own <span data-if="forClient"><span data-text="client.first"></span>’s trip</span><span data-if="forSelf">your trip</span> to <span data-text="trip.destination"></span>. </span>Ask me anything here, or on WhatsApp.<span class="mt-1 block font-mono text-micro opacity-60">10:31</span></div>
+        </div>
+        <template data-message="mine">
+          <div class="max-w-4/5 self-end rounded-panel rounded-br-mark bg-ink px-3.5 py-2.5 text-label leading-copy text-on-dark">
+            <span data-message-text></span>
+            <span class="mt-1 block font-mono text-micro opacity-60">10:44</span>
+          </div>
+        </template>
+        <template data-message="reply">
+          <div class="max-w-4/5 self-start rounded-panel rounded-bl-mark bg-ground px-3.5 py-2.5 text-label leading-copy">On it. I’ll come back to you by 10:55, here and on WhatsApp.<span class="mt-1 block font-mono text-micro opacity-60">10:45</span></div>
+        </template>
+      </div>
+      <form class="flex gap-2 border-t border-line px-5.5 pt-3.5 pb-5.5" data-chat>
+        <input class="h-11.5 min-w-0 flex-1 rounded-full border border-line-strong px-4" placeholder="Message Sofia" autocomplete="off" aria-label="Message">
+        <button class="grid size-11.5 flex-none place-items-center rounded-full bg-ink text-on-dark" type="submit" aria-label="Send">
+          <span class="icon size-4.5 icon-send"></span>
+        </button>
+      </form>
+    </dialog>
+
+    <!-- Short messages -->
+    <div id="toast" class="fixed inset-x-4 bottom-22 z-50 mx-auto w-fit animate-rise rounded-button bg-ink px-4.5 py-3 text-label text-on-dark shadow-popover desk:bottom-7" role="status" hidden></div>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/bind.js"></script>
+    <script src="scripts/app.js"></script>
+    <script src="scripts/prototype.js"></script>
+  </body>
+</html>
