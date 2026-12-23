@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Confirm your trip · FBW</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles/site.css">
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="sticky top-0 z-30 border-b border-line bg-ground/88 backdrop-blur-md" data-shared>
+      <div class="mx-auto flex h-14.5 max-w-page items-center gap-3.5 px-4.5 desk:h-16 desk:gap-7.5 desk:px-7">
+        <a class="flex items-center gap-2.5 font-mono text-label font-medium tracking-logo" href="index.html">
+          <span class="icon size-5.5 icon-logo"></span>
+          FBW
+        </a>
+        <nav class="flex gap-5.5 max-desk:hidden" aria-label="Main" data-for="guest traveller client">
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="aircraft.html">Aircraft</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="routes.html">Routes</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="promise.html">The promise</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="advisers.html">For advisers</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="about.html">About</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="help.html">Help</a>
+        </nav>
+        <nav class="flex gap-5.5 max-desk:hidden" aria-label="Main" data-for="concierge adviser" hidden>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="workspace.html#concierge" data-attr="href:user.home">Trips</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="client.html#record">Clients</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="request.html#booker">New trip</a>
+        </nav>
+        <nav class="flex gap-5.5 max-desk:hidden" aria-label="Main" data-for="owner" hidden>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="trip.html?trip=ownerOneWay&amp;user=owner#confirmed">Trips</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="request.html#empty">New trip</a>
+          <a class="text-label text-ink-soft hover:text-ink aria-[current=page]:text-ink" href="confirm.html#route-credit" aria-current="page">Route credit</a>
+        </nav>
+        <div class="ml-auto flex items-center gap-2.5">
+          <select class="h-9.5 rounded-full border border-line-strong bg-surface px-2.5 font-mono text-small max-desk:hidden" data-currency aria-label="Currency">
+            <option>GBP</option>
+            <option>EUR</option>
+            <option>USD</option>
+          </select>
+          <button class="pill" type="button" data-open="chat" aria-haspopup="dialog">
+            <span class="size-2 animate-live rounded-full bg-live"></span>
+            Sofia
+            <span class="text-muted max-desk:hidden">· replies in about 5 min</span>
+          </button>
+          <a class="pill" href="sign-in.html#sign-in" data-for="guest">Sign in</a>
+          <a class="grid size-9.5 flex-none place-items-center rounded-full bg-avatar-soft text-small font-semibold text-info" href="trip.html#confirmed" data-for="traveller concierge adviser owner" hidden data-attr="href:user.home aria-label:user.name" data-text="user.initials"></a>
+          <button class="grid size-10 flex-none place-items-center rounded-field border border-line-strong bg-surface desk:hidden" type="button" data-open="menu" aria-haspopup="dialog" aria-label="Menu">
+            <span class="icon size-4.5 icon-menu"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- State: Traveller -->
+      <section data-state="traveller" data-label="Traveller" data-trip="travellerOneWay" data-user="traveller" data-several-flights="multi-leg">
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#filled">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#one-way" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm your trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <div class="grid grid-cols-1 gap-3 desk:grid-cols-2">
+                  <label class="field">
+                    Lead passenger, as on passport
+                    <input class="input" data-value="user.name" placeholder="Full name" autocomplete="name">
+                  </label>
+                  <label class="field">
+                    Mobile, for WhatsApp updates
+                    <input class="input" type="tel" value="+44 7700 900 123" placeholder="+44" autocomplete="tel">
+                  </label>
+                </div>
+                <p class="mt-3.5 text-small text-muted">Filled in from your account. <span data-text="trip.party"></span>. Other names can follow later: Sofia will ask on WhatsApp.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Saved to your account · charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html#confirming" data-loading="loading" data-keep-trip>Confirm and hold card</a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Free changes until 48 h before departure. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Multi-leg -->
+      <section data-state="multi-leg" data-label="Multi-leg" data-trip="travellerMultiLeg" data-user="traveller" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#multi-leg">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#multi-leg" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm your trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying <span class="text-small font-normal text-muted">· on every flight</span></h3>
+                <div class="grid grid-cols-1 gap-3 desk:grid-cols-2">
+                  <label class="field">
+                    Lead passenger, as on passport
+                    <input class="input" data-value="user.name" placeholder="Full name" autocomplete="name">
+                  </label>
+                  <label class="field">
+                    Mobile, for WhatsApp updates
+                    <input class="input" type="tel" value="+44 7700 900 123" placeholder="+44" autocomplete="tel">
+                  </label>
+                </div>
+                <p class="mt-3.5 text-small text-muted">Filled in from your account. <span data-text="trip.party"></span>. Other names can follow later: Sofia will ask on WhatsApp.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Saved to your account · charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow" data-text="trip.when"></div>
+                <div class="mt-1.5 text-label" data-text="trip.aircraft"></div>
+                <ul class="mt-3.5 border-t border-line text-small" data-if="trip.severalFlights">
+                  <template data-each="flight in trip.flights">
+                    <li class="grid grid-cols-flight-list gap-2.5 border-b border-line py-2.5">
+                      <span class="font-mono text-caption text-muted" data-text="flight.day"></span>
+                      <span data-text="flight.route"></span>
+                      <span class="font-mono text-caption text-muted" data-text="flight.time"></span>
+                    </li>
+                  </template>
+                </ul>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html#multi-leg" data-loading="loading" data-keep-trip>Confirm and hold card</a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Free changes until 48 h before departure. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: For a client -->
+      <section data-state="client" data-label="For a client" data-trip="clientOneWay" data-user="concierge" data-case="confirm" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#booker">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#client" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm <span data-text="client.first"></span>’s trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <template data-each="person in client.people">
+                  <label class="flex items-center gap-3.5 border-t border-line py-3.5 first-of-type:border-t-0">
+                    <input class="size-5" type="checkbox" checked>
+                    <span class="avatar size-9.5 bg-avatar-soft text-small text-info" data-if="person.initials" data-text="person.initials"></span>
+                    <span class="avatar size-9.5 bg-ground text-ink" data-if="person.pet">
+                      <span class="icon size-4 icon-paw"></span>
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <b class="block font-semibold" data-text="person.name"></b>
+                      <span class="block text-small text-muted"><span data-text="person.role"></span> · <span data-text="person.papers"></span></span>
+                    </span>
+                    <span class="tag tag-warn" data-if="person.warning" data-text="person.warning"></span>
+                  </label>
+                </template>
+                <button class="mt-3 block text-link" type="button" data-toast="Add a traveller: name as on passport. Saved to James’s record.">+ Add someone</button>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who hears about changes</h3>
+                <div class="segmented" role="group" aria-label="Updates go to">
+                  <button class="segment" type="button" aria-pressed="true" data-choose>You only</button>
+                  <button class="segment" type="button" aria-pressed="false" data-choose>
+                    <span>You and <span data-text="client.first"></span></span>
+                  </button>
+                  <button class="segment" type="button" aria-pressed="false" data-choose>
+                    <span><span data-text="client.first"></span> only</span>
+                  </button>
+                </div>
+                <p class="mt-3 text-small text-muted">By WhatsApp, as saved in <span data-text="client.first"></span>’s record. Confirmed within minutes · trip brief 48 h before · driver details the day before · on the day, only if something changes.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+                <button class="group choice" type="button" role="radio" aria-checked="false" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-invoice"></span>
+                  <span>
+                    <b class="block font-semibold">Invoice to <span data-text="user.org"></span></b>
+                    <span class="block text-small text-muted">Approved account · one invoice for the whole trip · 30 days</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html#client" data-loading="loading" data-keep-trip>Confirm and hold card</a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Recorded in <span data-text="client.first"></span>’s trip file: confirmed by <span data-text="user.name"></span>, <span data-text="case.recordedAt"></span>. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Paying with route credit -->
+      <section data-state="route-credit" data-label="Paying with route credit" data-trip="ownerOneWay" data-user="owner" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html?user=owner#empty">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html?trip=ownerOneWay&amp;user=owner#one-way" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm your trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <div class="grid grid-cols-1 gap-3 desk:grid-cols-2">
+                  <label class="field">
+                    Lead passenger, as on passport
+                    <input class="input" data-value="user.name" placeholder="Full name" autocomplete="name">
+                  </label>
+                  <label class="field">
+                    Mobile, for WhatsApp updates
+                    <input class="input" type="tel" value="+44 7700 900 123" placeholder="+44" autocomplete="tel">
+                  </label>
+                </div>
+                <p class="mt-3.5 text-small text-muted"><span data-text="trip.party"></span>. Other names can follow later: Sofia will ask on WhatsApp.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-coin"></span>
+                  <span>
+                    <b class="block font-semibold">Use route credit</b>
+                    <span class="block text-small text-muted"><span data-text="user.credit"></span> left on your share · this trip uses 2.1 h</span>
+                  </span>
+                </button>
+                <button class="group choice" type="button" role="radio" aria-checked="false" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html?trip=ownerOneWay&amp;user=owner#confirmed" data-loading="loading" data-keep-trip>Confirm · use 2.1 h credit</a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Credit is reserved, used only once the whole trip is confirmed.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Free changes until 48 h before departure. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Loading: holding the card -->
+      <section data-state="loading" data-label="Loading: holding the card" data-trip="travellerOneWay" data-user="traveller" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#filled">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#one-way" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm your trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <div class="grid grid-cols-1 gap-3 desk:grid-cols-2">
+                  <label class="field">
+                    Lead passenger, as on passport
+                    <input class="input" data-value="user.name" placeholder="Full name" autocomplete="name">
+                  </label>
+                  <label class="field">
+                    Mobile, for WhatsApp updates
+                    <input class="input" type="tel" value="+44 7700 900 123" placeholder="+44" autocomplete="tel">
+                  </label>
+                </div>
+                <p class="mt-3.5 text-small text-muted">Filled in from your account. <span data-text="trip.party"></span>. Other names can follow later: Sofia will ask on WhatsApp.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Saved to your account · charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <button class="button-primary mt-5 button w-full" type="button" disabled aria-live="polite">
+                  <span class="icon size-4 animate-turn icon-refresh"></span>
+                  Holding your card
+                </button>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Free changes until 48 h before departure. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Error: no one is flying -->
+      <section data-state="error-no-traveller" data-label="Error: no one is flying" data-trip="clientOneWay" data-user="concierge" data-case="confirm" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#booker">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#client" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm <span data-text="client.first"></span>’s trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <template data-each="person in client.people">
+                  <label class="flex items-center gap-3.5 border-t border-line py-3.5 first-of-type:border-t-0">
+                    <input class="size-5" type="checkbox" data-attr="checked:person.pet">
+                    <span class="avatar size-9.5 bg-avatar-soft text-small text-info" data-if="person.initials" data-text="person.initials"></span>
+                    <span class="avatar size-9.5 bg-ground text-ink" data-if="person.pet">
+                      <span class="icon size-4 icon-paw"></span>
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <b class="block font-semibold" data-text="person.name"></b>
+                      <span class="block text-small text-muted"><span data-text="person.role"></span> · <span data-text="person.papers"></span></span>
+                    </span>
+                    <span class="tag tag-warn" data-if="person.warning" data-text="person.warning"></span>
+                  </label>
+                </template>
+                <span id="error-no-traveller-err-trav" class="flex items-start gap-1.5 text-small leading-copy font-medium text-bad" role="alert">
+                  <span class="mt-0.5 icon size-3.5 icon-alert"></span>
+                  <span>Choose at least one person. <span data-text="client.people.2.name"></span> can’t fly alone.</span>
+                </span>
+                <button class="mt-3 block text-link" type="button" data-toast="Add a traveller: name as on passport. Saved to James’s record.">+ Add someone</button>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who hears about changes</h3>
+                <div class="segmented" role="group" aria-label="Updates go to">
+                  <button class="segment" type="button" aria-pressed="true" data-choose>You only</button>
+                  <button class="segment" type="button" aria-pressed="false" data-choose>
+                    <span>You and <span data-text="client.first"></span></span>
+                  </button>
+                  <button class="segment" type="button" aria-pressed="false" data-choose>
+                    <span><span data-text="client.first"></span> only</span>
+                  </button>
+                </div>
+                <p class="mt-3 text-small text-muted">By WhatsApp, as saved in <span data-text="client.first"></span>’s record. Confirmed within minutes · trip brief 48 h before · driver details the day before · on the day, only if something changes.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+                <button class="group choice" type="button" role="radio" aria-checked="false" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-invoice"></span>
+                  <span>
+                    <b class="block font-semibold">Invoice to <span data-text="user.org"></span></b>
+                    <span class="block text-small text-muted">Approved account · one invoice for the whole trip · 30 days</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html#client" data-loading="loading" data-keep-trip>Confirm and hold card</a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Recorded in <span data-text="client.first"></span>’s trip file: confirmed by <span data-text="user.name"></span>, <span data-text="case.recordedAt"></span>. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Error: name or mobile missing -->
+      <section data-state="error-no-name" data-label="Error: name or mobile missing" data-trip="travellerOneWay" data-user="traveller" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#filled">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#one-way" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm your trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <div class="grid grid-cols-1 gap-3 desk:grid-cols-2">
+                  <label class="field">
+                    Lead passenger, as on passport
+                    <input class="input" value="" placeholder="Full name" autocomplete="name" aria-invalid="true" aria-describedby="error-no-name-err-lead">
+                    <span id="error-no-name-err-lead" class="flex items-start gap-1.5 text-small leading-copy font-medium text-bad" role="alert">
+                      <span class="mt-0.5 icon size-3.5 icon-alert"></span>
+                      Enter the first and last name on the passport
+                    </span>
+                  </label>
+                  <label class="field">
+                    Mobile, for WhatsApp updates
+                    <input class="input" type="tel" value="" placeholder="+44" autocomplete="tel" aria-invalid="true" aria-describedby="error-no-name-err-leadm">
+                    <span id="error-no-name-err-leadm" class="flex items-start gap-1.5 text-small leading-copy font-medium text-bad" role="alert">
+                      <span class="mt-0.5 icon size-3.5 icon-alert"></span>
+                      Enter a mobile number, so we can reach you on the day
+                    </span>
+                  </label>
+                </div>
+                <p class="mt-3.5 text-small text-muted">Filled in from your account. <span data-text="trip.party"></span>. Other names can follow later: Sofia will ask on WhatsApp.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Saved to your account · charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html#confirming" data-loading="loading" data-keep-trip>Confirm and hold card</a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Free changes until 48 h before departure. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Error: passport runs out too soon -->
+      <section data-state="error-passport" data-label="Error: passport runs out too soon" data-trip="clientOneWay" data-user="concierge" data-case="confirm" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#booker">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#client" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm <span data-text="client.first"></span>’s trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <template data-each="person in client.people">
+                  <label class="flex items-center gap-3.5 border-t border-line py-3.5 first-of-type:border-t-0">
+                    <input class="size-5" type="checkbox" checked>
+                    <span class="avatar size-9.5 bg-avatar-soft text-small text-info" data-if="person.initials" data-text="person.initials"></span>
+                    <span class="avatar size-9.5 bg-ground text-ink" data-if="person.pet">
+                      <span class="icon size-4 icon-paw"></span>
+                    </span>
+                    <span class="min-w-0 flex-1">
+                      <b class="block font-semibold" data-text="person.name"></b>
+                      <span class="block text-small text-muted"><span data-text="person.role"></span> · <span data-text="person.papers"></span></span>
+                    </span>
+                    <span class="tag tag-bad" data-if="person.warning">Runs out too soon</span>
+                  </label>
+                </template>
+                <div class="note mt-1 mb-3.5 tone-bad" role="alert">
+                  <span class="icon size-4.5 text-tone icon-alert"></span>
+                  <div>
+                    <b class="block font-semibold"><span data-text="client.people.1.first"></span> can’t travel on this passport.</b>
+                    <span class="mt-0.5 block">It needs at least 3 months left after the trip, and it doesn’t have that. <span class="to-confirm">[Rules by nationality and country]</span> You can still book now and add the new passport by <span data-text="trip.freeChangesUntil"></span>.</span>
+                    <div class="mt-2.5 flex flex-wrap items-center gap-x-4.5 gap-y-2">
+                      <a class="text-link" href="#client" data-toast-next="Sofia will ask you for Anna’s new passport on Sun 10 Jan">Book now, add it later</a>
+                      <a class="text-link" href="#client" data-toast-next="Anna is no longer on this trip">Travel without <span data-text="client.people.1.first"></span></a>
+                    </div>
+                  </div>
+                </div>
+                <button class="mt-3 block text-link" type="button" data-toast="Add a traveller: name as on passport. Saved to James’s record.">+ Add someone</button>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who hears about changes</h3>
+                <div class="segmented" role="group" aria-label="Updates go to">
+                  <button class="segment" type="button" aria-pressed="true" data-choose>You only</button>
+                  <button class="segment" type="button" aria-pressed="false" data-choose>
+                    <span>You and <span data-text="client.first"></span></span>
+                  </button>
+                  <button class="segment" type="button" aria-pressed="false" data-choose>
+                    <span><span data-text="client.first"></span> only</span>
+                  </button>
+                </div>
+                <p class="mt-3 text-small text-muted">By WhatsApp, as saved in <span data-text="client.first"></span>’s record. Confirmed within minutes · trip brief 48 h before · driver details the day before · on the day, only if something changes.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+                <button class="group choice" type="button" role="radio" aria-checked="false" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-invoice"></span>
+                  <span>
+                    <b class="block font-semibold">Invoice to <span data-text="user.org"></span></b>
+                    <span class="block text-small text-muted">Approved account · one invoice for the whole trip · 30 days</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html#client" data-loading="loading" data-keep-trip>Confirm and hold card</a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Recorded in <span data-text="client.first"></span>’s trip file: confirmed by <span data-text="user.name"></span>, <span data-text="case.recordedAt"></span>. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Error: card declined -->
+      <section data-state="error-card-declined" data-label="Error: card declined" data-trip="travellerOneWay" data-user="traveller" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#filled">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#one-way" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm your trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <div class="grid grid-cols-1 gap-3 desk:grid-cols-2">
+                  <label class="field">
+                    Lead passenger, as on passport
+                    <input class="input" data-value="user.name" placeholder="Full name" autocomplete="name">
+                  </label>
+                  <label class="field">
+                    Mobile, for WhatsApp updates
+                    <input class="input" type="tel" value="+44 7700 900 123" placeholder="+44" autocomplete="tel">
+                  </label>
+                </div>
+                <p class="mt-3.5 text-small text-muted">Filled in from your account. <span data-text="trip.party"></span>. Other names can follow later: Sofia will ask on WhatsApp.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <div class="alert tone-bad" role="alert">
+                  <span class="mt-0.5 alert-icon text-label"><span class="icon size-4.5 icon-alert"></span></span>
+                  <div class="min-w-0 flex-1">
+                    <b class="block text-lead font-semibold tracking-snug text-balance desk:text-subheading">Your bank declined the hold.</b>
+                    <span class="mt-0.5 block text-label">Nothing was taken, and your trip is held at <span data-money="trip.price"></span> until <span data-text="trip.heldUntil"></span>. Banks often stop large amounts, so a quick call to them usually fixes it.</span>
+                    <div class="mt-4 flex flex-wrap items-center gap-x-4.5 gap-y-2.5">
+                      <a class="button-primary button button-small" href="#traveller" data-toast-next="Hold accepted">Try this card again</a>
+                      <button class="text-link" type="button" data-toast="Add another card or use Apple Pay">Use another card</button>
+                      <button class="text-link" type="button" data-open="chat" aria-haspopup="dialog">Ask Sofia for other ways to pay</button>
+                    </div>
+                  </div>
+                </div>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Saved to your account · charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html#confirming" data-loading="loading" data-keep-trip>Confirm and hold card</a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Free changes until 48 h before departure. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Error: bank check not finished -->
+      <section data-state="error-bank-check" data-label="Error: bank check not finished" data-trip="travellerOneWay" data-user="traveller" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#filled">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#one-way" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm your trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <div class="grid grid-cols-1 gap-3 desk:grid-cols-2">
+                  <label class="field">
+                    Lead passenger, as on passport
+                    <input class="input" data-value="user.name" placeholder="Full name" autocomplete="name">
+                  </label>
+                  <label class="field">
+                    Mobile, for WhatsApp updates
+                    <input class="input" type="tel" value="+44 7700 900 123" placeholder="+44" autocomplete="tel">
+                  </label>
+                </div>
+                <p class="mt-3.5 text-small text-muted">Filled in from your account. <span data-text="trip.party"></span>. Other names can follow later: Sofia will ask on WhatsApp.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <div class="alert tone-bad" role="alert">
+                  <span class="mt-0.5 alert-icon text-label"><span class="icon size-4.5 icon-alert"></span></span>
+                  <div class="min-w-0 flex-1">
+                    <b class="block text-lead font-semibold tracking-snug text-balance desk:text-subheading">Your bank’s check wasn’t finished.</b>
+                    <span class="mt-0.5 block text-label">The approval screen closed or timed out, so the card isn’t held yet. Nothing was taken.</span>
+                    <div class="mt-4 flex flex-wrap items-center gap-x-4.5 gap-y-2.5">
+                      <a class="button-primary button button-small" href="#traveller" data-toast-next="Opening your bank’s check again">Try the check again</a>
+                      <button class="text-link" type="button" data-toast="Add another card or use Apple Pay">Use another card</button>
+                    </div>
+                  </div>
+                </div>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Saved to your account · charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html#confirming" data-loading="loading" data-keep-trip>Confirm and hold card</a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Free changes until 48 h before departure. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Error: not enough route credit -->
+      <section data-state="error-credit" data-label="Error: not enough route credit" data-trip="ownerMultiLeg" data-user="owner" data-case="confirm" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html?user=owner#empty">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html?trip=ownerMultiLeg&amp;user=owner#multi-leg" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm your trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying <span class="text-small font-normal text-muted">· on every flight</span></h3>
+                <div class="grid grid-cols-1 gap-3 desk:grid-cols-2">
+                  <label class="field">
+                    Lead passenger, as on passport
+                    <input class="input" data-value="user.name" placeholder="Full name" autocomplete="name">
+                  </label>
+                  <label class="field">
+                    Mobile, for WhatsApp updates
+                    <input class="input" type="tel" value="+44 7700 900 123" placeholder="+44" autocomplete="tel">
+                  </label>
+                </div>
+                <p class="mt-3.5 text-small text-muted"><span data-text="trip.party"></span>. Other names can follow later: Sofia will ask on WhatsApp.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <div class="note tone-warn" role="alert">
+                  <span class="icon size-4.5 text-tone icon-coin"></span>
+                  <div>
+                    <b class="block font-semibold">This trip needs <span data-text="case.creditNeeded"></span>, and you have <span data-text="case.creditLeft"></span> left.</b>
+                    <span class="mt-0.5 block">Use what you have and pay the rest by card, or hold the whole trip on your card and keep your credit.</span>
+                  </div>
+                </div>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-coin"></span>
+                  <span>
+                    <b class="block font-semibold">Route credit, and the rest by card</b>
+                    <span class="block text-small text-muted">Uses your last <span data-text="case.creditLeft"></span>, then holds <span data-money="case.restOnCard"></span> on <span data-text="user.card"></span></span>
+                  </span>
+                </button>
+                <button class="group choice" type="button" role="radio" aria-checked="false" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow" data-text="trip.when"></div>
+                <div class="mt-1.5 text-label" data-text="trip.aircraft"></div>
+                <ul class="mt-3.5 border-t border-line text-small" data-if="trip.severalFlights">
+                  <template data-each="flight in trip.flights">
+                    <li class="grid grid-cols-flight-list gap-2.5 border-b border-line py-2.5">
+                      <span class="font-mono text-caption text-muted" data-text="flight.day"></span>
+                      <span data-text="flight.route"></span>
+                      <span class="font-mono text-caption text-muted" data-text="flight.time"></span>
+                    </li>
+                  </template>
+                </ul>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html?trip=ownerMultiLeg&amp;user=owner#confirmed" data-loading="loading" data-keep-trip>
+                  <span>Confirm · credit and <span data-money="case.restOnCard"></span></span>
+                </a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Free changes until 48 h before departure. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Error: aircraft just taken -->
+      <section data-state="error-aircraft-taken" data-label="Error: aircraft just taken" data-trip="travellerOneWay" data-user="traveller" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#filled">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#one-way" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm your trip</h1>
+          <div class="alert tone-warn" role="alert">
+            <span class="mt-0.5 alert-icon text-label"><span class="icon size-4.5 icon-jet"></span></span>
+            <div class="min-w-0 flex-1">
+              <b class="block text-lead font-semibold tracking-snug text-balance desk:text-subheading">That aircraft was booked a moment ago.</b>
+              <span class="mt-0.5 block text-label">We’ve found another of the same type, with the same times and the same price. Nothing has been charged.</span>
+              <div class="mt-4 flex flex-wrap items-center gap-x-4.5 gap-y-2.5">
+                <a class="button-primary button button-small" href="#traveller" data-toast-next="Aircraft replaced. Same times, same price.">Carry on with this one</a>
+                <a class="text-link" href="quote.html#one-way">See other options</a>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <div class="grid grid-cols-1 gap-3 desk:grid-cols-2">
+                  <label class="field">
+                    Lead passenger, as on passport
+                    <input class="input" data-value="user.name" placeholder="Full name" autocomplete="name">
+                  </label>
+                  <label class="field">
+                    Mobile, for WhatsApp updates
+                    <input class="input" type="tel" value="+44 7700 900 123" placeholder="+44" autocomplete="tel">
+                  </label>
+                </div>
+                <p class="mt-3.5 text-small text-muted">Filled in from your account. <span data-text="trip.party"></span>. Other names can follow later: Sofia will ask on WhatsApp.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Saved to your account · charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <a class="button-primary mt-5 button w-full" href="trip.html#confirming" data-loading="loading" data-keep-trip>Confirm and hold card</a>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Free changes until 48 h before departure. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- State: Error: connection lost while booking -->
+      <section data-state="error-connection" data-label="Error: connection lost while booking" data-trip="travellerOneWay" data-user="traveller" hidden>
+        <div class="mx-auto max-w-page px-4.5 pt-5.5 pb-30 desk:px-7 desk:pt-9 desk:pb-24">
+          <ol class="mt-4 mb-4.5 flex gap-1.5 desk:mb-7" aria-label="Booking steps">
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="request.html#filled">
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Request</span>
+              </a>
+            </li>
+            <li class="progress-step" data-done>
+              <a class="flex items-center gap-2" href="quote.html#one-way" data-keep-trip>
+                <span class="progress-number"><span class="icon size-3 icon-check"></span></span>
+                <span class="max-desk:hidden">Quote</span>
+              </a>
+            </li>
+            <li class="progress-step" aria-current="step"><span class="progress-number">3</span><span>Confirm</span></li>
+            <li class="progress-step"><span class="progress-number">4</span><span class="max-desk:hidden">Travel</span></li>
+          </ol>
+          <h1 class="mb-6 text-title leading-headline font-semibold tracking-title desk:text-headline">Confirm your trip</h1>
+          <div class="grid grid-cols-1 items-start gap-6 desk:grid-cols-rail">
+            <div class="flex flex-col gap-4">
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">Who’s flying</h3>
+                <div class="grid grid-cols-1 gap-3 desk:grid-cols-2">
+                  <label class="field">
+                    Lead passenger, as on passport
+                    <input class="input" data-value="user.name" placeholder="Full name" autocomplete="name">
+                  </label>
+                  <label class="field">
+                    Mobile, for WhatsApp updates
+                    <input class="input" type="tel" value="+44 7700 900 123" placeholder="+44" autocomplete="tel">
+                  </label>
+                </div>
+                <p class="mt-3.5 text-small text-muted">Filled in from your account. <span data-text="trip.party"></span>. Other names can follow later: Sofia will ask on WhatsApp.</p>
+              </div>
+              <div class="card">
+                <h3 class="mb-3.5 font-semibold">How to pay</h3>
+                <button class="group choice" type="button" role="radio" aria-checked="true" data-choose>
+                  <span class="choice-dot"></span>
+                  <span class="icon size-5 icon-card"></span>
+                  <span>
+                    <b class="block font-semibold">Hold card · <span data-text="user.card"></span></b>
+                    <span class="block text-small text-muted">Saved to your account · charged only once the whole trip is confirmed</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <aside class="flex flex-col gap-4 desk:sticky desk:top-22">
+              <div class="card">
+                <div class="eyebrow"><span data-text="trip.when"></span> · <span data-text="trip.title"></span></div>
+                <div class="mt-1.5 text-label"><span data-text="trip.aircraft"></span> · <span data-text="trip.doorToDoor"></span> door to door</div>
+                <div class="mt-4.5 text-headline leading-none font-semibold tracking-display tabular-nums" data-money="trip.price"></div>
+                <div class="text-small text-muted">Fixed, all in. It won’t change after you confirm.</div>
+                <div class="mt-4.5">
+                  <div class="alert flex-col tone-warn p-4.5" role="alert">
+                    <span class="mt-0.5 alert-icon text-label"><span class="icon size-4.5 icon-alert"></span></span>
+                    <div class="min-w-0 flex-1">
+                      <b class="block text-lead font-semibold tracking-snug text-balance desk:text-subheading">Connection lost. Don’t confirm again yet.</b>
+                      <span class="mt-0.5 block text-label">Your booking may already have gone through. Check first: we’ll never hold your card twice for the same trip.</span>
+                      <div class="mt-4 flex flex-wrap items-center gap-x-4.5 gap-y-2.5">
+                        <a class="button-primary button button-small" href="trip.html#confirming" data-toast-next="It went through. Your card is held once.">Check my booking</a>
+                        <button class="text-link" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">Call Sofia</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-3 flex items-center gap-2 text-small text-muted">
+                  <span class="icon size-4 icon-lock"></span>
+                  Held now, charged only once the whole trip is confirmed. Usually within 15 minutes.
+                </div>
+                <div class="mt-3.5 flex items-start gap-2 text-caption text-muted">
+                  <span class="icon size-3.5 icon-document"></span>
+                  <span>Free changes until 48 h before departure. <button class="text-link" type="button" data-open="terms" aria-haspopup="dialog">Terms</button></span>
+                </div>
+              </div>
+              <div class="card p-5">
+                <div class="flex items-center gap-3">
+                  <div class="avatar">SM<span class="online-dot"></span></div>
+                  <div>
+                    <b class="block font-semibold">Sofia Marin owns this trip</b>
+                    <span class="block text-small text-muted">Replies in about 5 min · 24/7</span>
+                  </div>
+                </div>
+                <div class="mt-4 flex gap-2">
+                  <button class="button button-small flex-1 button-secondary" type="button" data-open="chat" aria-haspopup="dialog">
+                    <span class="icon size-4 icon-chat"></span>
+                    WhatsApp
+                  </button>
+                  <button class="button button-small flex-1 button-secondary" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]">
+                    <span class="icon size-4 icon-phone"></span>
+                    Call
+                  </button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sofia, always in reach on a phone -->
+    <aside class="fixed inset-x-2.5 bottom-2.5 z-20 flex items-center gap-2.5 rounded-card border border-line bg-surface/96 p-2.5 shadow-bar backdrop-blur-md desk:hidden" aria-label="Sofia, here for you">
+      <div class="avatar size-9.5 text-small">SM<span class="online-dot"></span></div>
+      <div class="min-w-0 flex-1 text-small leading-compact">
+        <b class="block text-label font-semibold">Sofia, here for you</b>
+        Replies in about 5 min
+      </div>
+      <button class="button button-small button-secondary px-3" type="button" data-open="chat" aria-haspopup="dialog">
+        <span class="icon size-4 icon-chat"></span>
+        Message
+      </button>
+      <button class="button-primary button button-small px-3" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]" aria-label="Call Sofia">
+        <span class="icon size-4 icon-phone"></span>
+      </button>
+    </aside>
+
+    <!-- Panels and menus -->
+    <dialog id="menu" class="drawer" aria-label="Menu">
+      <div class="flex items-center gap-3 border-b border-line px-5.5 py-4.5">
+        <span class="flex items-center gap-2.5 font-mono text-label font-medium tracking-logo">
+          <span class="icon size-5.5 icon-logo"></span>
+          FBW
+        </span>
+        <button class="ml-auto icon-button" type="button" data-close aria-label="Close">
+          <span class="icon size-4 icon-close"></span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5.5">
+        <nav aria-label="Your trips" data-for="concierge adviser" hidden>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="workspace.html#concierge" data-attr="href:user.home">
+            Trips
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="client.html#record">
+            Clients
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="request.html#booker">
+            New trip
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+        </nav>
+        <nav aria-label="Menu">
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="index.html">
+            Home
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="aircraft.html">
+            Aircraft
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="routes.html">
+            Routes
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="promise.html">
+            The promise
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="advisers.html">
+            For advisers
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="about.html">
+            About
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="help.html">
+            Help
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+        </nav>
+        <div class="mt-5.5 grid gap-2.5">
+          <a class="button-primary button" href="request.html#empty">Get a fixed price</a>
+          <a class="button button-secondary" href="sign-in.html#sign-in" data-for="guest">Sign in</a>
+        </div>
+        <div class="mt-5.5 flex items-center gap-3">
+          <span class="text-small text-muted">Prices in</span>
+          <div class="segmented" role="group" aria-label="Currency">
+            <button class="segment" type="button" data-set-currency="GBP" aria-pressed="true">GBP</button>
+            <button class="segment" type="button" data-set-currency="EUR" aria-pressed="false">EUR</button>
+            <button class="segment" type="button" data-set-currency="USD" aria-pressed="false">USD</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="chat" class="drawer" aria-label="Message Sofia">
+      <div class="flex items-center gap-3 border-b border-line px-5.5 py-4.5">
+        <div class="flex items-center gap-3">
+          <div class="avatar">SM<span class="online-dot"></span></div>
+          <div>
+            <b class="block font-semibold">Sofia Marin</b>
+            <span class="block text-small text-muted">Replies in about 5 min · also on WhatsApp</span>
+          </div>
+        </div>
+        <button class="ml-auto icon-button" type="button" data-close aria-label="Close">
+          <span class="icon size-4 icon-close"></span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5.5">
+        <div class="flex flex-col gap-2.5" data-messages aria-live="polite">
+          <div class="max-w-4/5 self-start rounded-panel rounded-bl-mark bg-ground px-3.5 py-2.5 text-label leading-copy">Hi <span data-text="user.first"></span>, I’m Sofia. <span data-if="trip">I own <span data-if="forClient"><span data-text="client.first"></span>’s trip</span><span data-if="forSelf">your trip</span> to <span data-text="trip.destination"></span>. </span>Ask me anything here, or on WhatsApp.<span class="mt-1 block font-mono text-micro opacity-60">10:31</span></div>
+        </div>
+        <template data-message="mine">
+          <div class="max-w-4/5 self-end rounded-panel rounded-br-mark bg-ink px-3.5 py-2.5 text-label leading-copy text-on-dark">
+            <span data-message-text></span>
+            <span class="mt-1 block font-mono text-micro opacity-60">10:44</span>
+          </div>
+        </template>
+        <template data-message="reply">
+          <div class="max-w-4/5 self-start rounded-panel rounded-bl-mark bg-ground px-3.5 py-2.5 text-label leading-copy">On it. I’ll come back to you by 10:55, here and on WhatsApp.<span class="mt-1 block font-mono text-micro opacity-60">10:45</span></div>
+        </template>
+      </div>
+      <form class="flex gap-2 border-t border-line px-5.5 pt-3.5 pb-5.5" data-chat>
+        <input class="h-11.5 min-w-0 flex-1 rounded-full border border-line-strong px-4" placeholder="Message Sofia" autocomplete="off" aria-label="Message">
+        <button class="grid size-11.5 flex-none place-items-center rounded-full bg-ink text-on-dark" type="submit" aria-label="Send">
+          <span class="icon size-4.5 icon-send"></span>
+        </button>
+      </form>
+    </dialog>
+    <dialog id="terms" class="drawer" aria-label="Terms">
+      <div class="flex items-center gap-3 border-b border-line px-5.5 py-4.5">
+        <b class="font-semibold">The short version</b>
+        <button class="ml-auto icon-button" type="button" aria-label="Close" data-close>
+          <span class="icon size-4 icon-close"></span>
+        </button>
+      </div>
+      <div class="flex-1 p-5.5">
+        <div class="flex gap-3.5 py-4">
+          <span class="mt-0.5 icon size-4.5 text-ink-soft icon-check"></span>
+          <div>
+            <b class="block font-semibold">Fixed price</b>
+            <span class="block text-small text-muted">Once confirmed, the price does not change.</span>
+          </div>
+        </div>
+        <div class="flex gap-3.5 border-t border-line py-4">
+          <span class="mt-0.5 icon size-4.5 text-ink-soft icon-check"></span>
+          <div>
+            <b class="block font-semibold">Changes</b>
+            <span class="block text-small text-muted">Free until 48 h before departure. After that, Sofia tells you the cost before anything changes.</span>
+          </div>
+        </div>
+        <div class="flex gap-3.5 border-t border-line py-4">
+          <span class="mt-0.5 icon size-4.5 text-ink-soft icon-check"></span>
+          <div>
+            <b class="block font-semibold">Cancelling</b>
+            <span class="block text-small text-muted">Full refund until 48 h before. <span class="to-confirm">[Later cancellation terms]</span>.</span>
+          </div>
+        </div>
+        <div class="flex gap-3.5 border-t border-line py-4">
+          <span class="mt-0.5 icon size-4.5 text-ink-soft icon-check"></span>
+          <div>
+            <b class="block font-semibold">If we can’t fly</b>
+            <span class="block text-small text-muted">You get a proposed fix first, and a full refund if you don’t want it.</span>
+          </div>
+        </div>
+        <button class="mt-3.5 inline-block text-link" type="button" data-toast="Opens the full booking terms">Read the full terms</button>
+      </div>
+    </dialog>
+
+    <!-- Short messages -->
+    <div id="toast" class="fixed inset-x-4 bottom-22 z-50 mx-auto w-fit animate-rise rounded-button bg-ink px-4.5 py-3 text-label text-on-dark shadow-popover desk:bottom-7" role="status" hidden></div>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/bind.js"></script>
+    <script src="scripts/app.js"></script>
+    <script src="scripts/prototype.js"></script>
+  </body>
+</html>
