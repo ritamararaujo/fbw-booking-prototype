@@ -1,0 +1,38 @@
+/* Entry file. Build it with: npm run build  (writes styles/site.css) */
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@import "./icons.css";
+@import "./components.css";
+
+@source "../*.html";
+@source "../scripts/*.js";
+/* Icon names that only appear in data.js */
+@source inline("icon-{car,clock,document,door,heli,home,jet,land,pin,refresh,terminal}");
+
+@layer base {
+  body {
+    @apply bg-ground font-sans text-body text-ink antialiased;
+  }
+  button,
+  summary,
+  select,
+  label:has(input[type="checkbox"]) {
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  input[type="checkbox"] {
+    accent-color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
