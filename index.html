@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FBW: private flights, door to door</title>
+    <meta name="description" content="One fixed price for the flight and both cars, and a named person behind every trip.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles/site.css">
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="sticky top-0 z-30 border-b border-night-line bg-night/90 text-on-dark backdrop-blur-md" data-shared>
+      <div class="mx-auto flex h-14.5 max-w-page items-center gap-3.5 px-4.5 desk:h-16 desk:gap-7.5 desk:px-7">
+        <a class="flex items-center gap-2.5 font-mono text-label font-medium tracking-logo" href="index.html">
+          <span class="icon size-5.5 icon-logo"></span>
+          FBW
+        </a>
+        <nav class="flex gap-5.5 max-desk:hidden" aria-label="Main" data-for="guest traveller client">
+          <a class="text-label text-on-dark-soft hover:text-on-dark" href="aircraft.html">Aircraft</a>
+          <a class="text-label text-on-dark-soft hover:text-on-dark" href="routes.html">Routes</a>
+          <a class="text-label text-on-dark-soft hover:text-on-dark" href="promise.html">The promise</a>
+          <a class="text-label text-on-dark-soft hover:text-on-dark" href="advisers.html">For advisers</a>
+          <a class="text-label text-on-dark-soft hover:text-on-dark" href="about.html">About</a>
+          <a class="text-label text-on-dark-soft hover:text-on-dark" href="help.html">Help</a>
+        </nav>
+        <nav class="flex gap-5.5 max-desk:hidden" aria-label="Main" data-for="concierge adviser" hidden>
+          <a class="text-label text-on-dark-soft hover:text-on-dark" href="workspace.html#concierge" data-attr="href:user.home">Trips</a>
+          <a class="text-label text-on-dark-soft hover:text-on-dark" href="client.html#record">Clients</a>
+          <a class="text-label text-on-dark-soft hover:text-on-dark" href="request.html#booker">New trip</a>
+        </nav>
+        <div class="ml-auto flex items-center gap-2.5">
+          <select class="h-9.5 rounded-full border border-night-line-strong bg-transparent px-2.5 font-mono text-small max-desk:hidden" data-currency aria-label="Currency">
+            <option>GBP</option>
+            <option>EUR</option>
+            <option>USD</option>
+          </select>
+          <button class="pill border-night-line-strong bg-transparent text-on-dark" type="button" data-open="chat" aria-haspopup="dialog">
+            <span class="size-2 animate-live rounded-full bg-live"></span>
+            Sofia
+            <span class="text-on-dark-muted max-desk:hidden">· replies in about 5 min</span>
+          </button>
+          <a class="pill border-night-line-strong bg-transparent text-on-dark" href="sign-in.html#sign-in" data-for="guest">Sign in</a>
+          <a class="grid size-9.5 flex-none place-items-center rounded-full bg-avatar-soft text-small font-semibold text-info" href="trip.html#confirmed" data-for="traveller concierge adviser owner" hidden data-attr="href:user.home aria-label:user.name" data-text="user.initials"></a>
+          <button class="grid size-10 flex-none place-items-center rounded-field border border-night-line-strong desk:hidden" type="button" data-open="menu" aria-haspopup="dialog" aria-label="Menu">
+            <span class="icon size-4.5 icon-menu"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- State: Home -->
+      <section data-state="home" data-label="Home" data-user="guest">
+        <section class="relative overflow-hidden bg-night text-on-dark">
+          <div class="absolute inset-0 bg-dots mask-b-from-0% mask-b-to-85%" aria-hidden="true"></div>
+          <div class="relative mx-auto grid max-w-page grid-cols-1 items-center gap-6 px-4.5 pt-9 desk:grid-cols-hero desk:px-7 desk:pt-16">
+            <div>
+              <div class="eyebrow text-on-dark-muted">Private flights · door to door · one fixed price</div>
+              <h1 class="mt-4 text-display leading-none font-semibold tracking-display">One booking.<br>Everything confirmed.<br><span class="text-on-dark-muted">Nothing to coordinate.</span></h1>
+              <p class="mt-5.5 max-w-130 text-body leading-roomy text-on-dark-soft desk:text-lead">Light jets, midsize jets and helicopters on short routes. Give us two addresses and get one fixed, all-in price, with both cars included and a named person behind the trip.</p>
+            </div>
+            <svg class="w-full max-desk:hidden" viewBox="0 0 520 320" aria-hidden="true">
+              <path id="route" class="fill-none stroke-on-dark/70" d="M70 250 C 170 40, 360 30, 450 210" stroke-width="1.4" stroke-dasharray="4 7">
+                <animate attributeName="stroke-dashoffset" from="0" to="-110" dur="6s" repeatCount="indefinite" />
+              </path>
+              <circle class="fill-on-dark" cx="70" cy="250" r="5" />
+              <circle class="fill-none stroke-on-dark/25" cx="70" cy="250" r="14" />
+              <circle class="fill-mint" cx="450" cy="210" r="5" />
+              <circle class="fill-none stroke-mint/35" cx="450" cy="210" r="14">
+                <animate attributeName="r" values="8;20;8" dur="3s" repeatCount="indefinite" />
+              </circle>
+              <path class="fill-none stroke-on-dark" d="M-7 0 L7 0 M0 -5 L4 0 L0 5" stroke-width="1.6" stroke-linecap="round">
+                <animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#route" /></animateMotion>
+              </path>
+              <g class="fill-on-dark-muted font-mono text-micro tracking-caps uppercase">
+                <text x="40" y="285"><tspan data-text="heroTrip.from"></tspan> · <tspan data-text="heroTrip.leave"></tspan></text>
+                <text x="505" y="250" text-anchor="end"><tspan data-text="heroTrip.to"></tspan> · <tspan data-text="heroTrip.arrive"></tspan></text>
+                <text class="fill-on-dark-faint" x="215" y="70"><tspan data-text="heroTrip.doorToDoor"></tspan> door to door</text>
+              </g>
+            </svg>
+          </div>
+          <div class="relative mx-auto max-w-page px-3 pt-6.5 desk:px-7 desk:pt-10">
+            <div class="rounded-card border border-line bg-surface p-3.5 text-ink shadow-search desk:p-5.5">
+              <div class="mb-3.5 flex flex-wrap items-center gap-2.5">
+                <div class="segmented" role="group" aria-label="Trip type">
+                  <a class="segment" aria-current="true" href="request.html#empty">One way</a>
+                  <a class="segment" href="request.html#return">Return</a>
+                  <a class="segment" href="request.html#multi-leg">Multi-leg</a>
+                </div>
+              </div>
+              <div class="relative grid grid-cols-2 rounded-panel border border-line-strong desk:grid-cols-trip">
+                <div class="relative min-w-0">
+                  <button class="trip-field rounded-tl-panel border-b border-line desk:rounded-bl-panel desk:border-b-0" type="button" data-open="from-menu" aria-haspopup="dialog">
+                    <span class="flex items-center gap-1.5 font-mono text-micro tracking-caps text-muted uppercase">
+                      <span class="icon size-3.5 icon-pin"></span>
+                      From
+                    </span>
+                    <span class="mt-1.5 block truncate text-body font-medium tracking-snug data-empty:font-medium data-empty:text-placeholder desk:text-lead" data-field-value data-empty>Address, airport or helipad</span>
+                    <span class="block truncate text-small text-muted" data-field-note></span>
+                  </button>
+                </div>
+                <div class="relative min-w-0">
+                  <button class="trip-field rounded-tr-panel border-b border-l border-line desk:border-b-0" type="button" data-open="to-menu" aria-haspopup="dialog">
+                    <span class="flex items-center gap-1.5 font-mono text-micro tracking-caps text-muted uppercase">
+                      <span class="icon size-3.5 icon-pin"></span>
+                      To
+                    </span>
+                    <span class="mt-1.5 block truncate text-body font-medium tracking-snug data-empty:font-medium data-empty:text-placeholder desk:text-lead" data-field-value data-empty>Where to?</span>
+                    <span class="block truncate text-small text-muted" data-field-note></span>
+                  </button>
+                </div>
+                <div class="relative min-w-0">
+                  <button class="trip-field rounded-bl-panel desk:border-l desk:border-line" type="button" data-open="when-menu" aria-haspopup="dialog">
+                    <span class="flex items-center gap-1.5 font-mono text-micro tracking-caps text-muted uppercase">
+                      <span class="icon size-3.5 icon-clock"></span>
+                      When
+                    </span>
+                    <span class="mt-1.5 block truncate text-body font-medium tracking-snug data-empty:font-medium data-empty:text-placeholder desk:text-lead" data-field-value data-empty>Add a date</span>
+                    <span class="block truncate text-small text-muted" data-field-note>Leave or arrive by</span>
+                  </button>
+                </div>
+                <div class="relative min-w-0">
+                  <button class="trip-field rounded-br-panel border-l border-line desk:rounded-tr-panel" type="button" data-open="who-menu" aria-haspopup="dialog">
+                    <span class="flex items-center gap-1.5 font-mono text-micro tracking-caps text-muted uppercase">
+                      <span class="icon size-3.5 icon-users"></span>
+                      Who
+                    </span>
+                    <span class="mt-1.5 block truncate text-body font-semibold tracking-snug desk:text-lead" data-field-value>1 adult</span>
+                    <span class="block truncate text-small text-muted" data-field-note>1 bag</span>
+                  </button>
+                </div>
+              </div>
+              <div class="mt-4 flex flex-wrap items-center gap-4.5">
+                <a class="button-primary button max-desk:w-full" href="request.html#error-missing">Get fixed price</a>
+                <span class="text-small text-muted">Two addresses, not two airports. We choose the airports and include both cars.</span>
+              </div>
+            </div>
+          </div>
+          <div class="relative mx-auto grid max-w-page grid-cols-2 items-start gap-4.5 px-4.5 pt-6 pb-9 desk:grid-cols-proof desk:gap-5.5 desk:px-7 desk:pt-7 desk:pb-11">
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 icon size-5 text-on-dark-muted icon-shield"></span>
+              <div>
+                <b class="block text-label font-semibold">Flown by <span class="to-confirm">[Operator Ltd]</span></b>
+                <span class="block text-caption leading-copy text-on-dark-muted">UK CAA licensed · AOC <span class="to-confirm">[no.]</span></span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 icon size-5 text-on-dark-muted icon-jet"></span>
+              <div>
+                <b class="block text-label font-semibold"><span class="to-confirm">[n,nnn]</span> flights flown</b>
+                <span class="block text-caption leading-copy text-on-dark-muted">by our operator’s crews since <span class="to-confirm">[year]</span></span>
+              </div>
+            </div>
+            <div class="hidden items-start gap-3 desk:flex">
+              <span class="mt-0.5 icon size-5 text-on-dark-muted icon-users"></span>
+              <div>
+                <b class="block text-label font-semibold">Two pilots, every flight</b>
+                <span class="block text-caption leading-copy text-on-dark-muted"><span class="to-confirm">[Audit body]</span> audited · records on request</span>
+              </div>
+            </div>
+            <div class="hidden items-start gap-3 desk:flex">
+              <span class="mt-0.5 icon size-5 text-on-dark-muted icon-document"></span>
+              <div>
+                <b class="block text-label font-semibold">Founded by <span class="to-confirm">[names]</span></b>
+                <span class="block text-caption leading-copy text-on-dark-muted">
+                  <span class="to-confirm">[One-line background]</span>
+                </span>
+              </div>
+            </div>
+            <button class="button button-small border border-night-line-strong bg-transparent text-on-dark max-desk:col-span-full" type="button" data-open="trust" aria-haspopup="dialog">
+              See the evidence
+              <span class="icon size-3.5 icon-chevron-right"></span>
+            </button>
+          </div>
+        </section>
+        <section class="mx-auto max-w-page px-4.5 pt-14 desk:px-7 desk:pt-21">
+          <div class="eyebrow">A person, not a process</div>
+          <h2 class="mt-3 text-title leading-headline font-semibold tracking-display desk:text-headline">Every trip has a named owner.<br>You’ll know their name before you pay.</h2>
+          <div class="mt-9 grid grid-cols-1 items-center gap-6 desk:grid-cols-2">
+            <div class="card">
+              <div class="flex items-center gap-3">
+                <div class="avatar size-16 text-subheading">SM<span class="online-dot"></span></div>
+                <div>
+                  <b class="block text-subheading font-semibold">Sofia Marin</b>
+                  <span class="block text-small text-muted">Trip owner · <span class="to-confirm">[n]</span> years in flight operations</span>
+                </div>
+              </div>
+              <p class="mt-5 text-lead">“If something moves, I’ll tell you what I’ve already done about it, and whether you need to do anything. Usually you won’t.”</p>
+              <div class="mt-5.5 flex flex-wrap items-center gap-3">
+                <button class="button-primary button button-small" type="button" data-open="chat" aria-haspopup="dialog">
+                  <span class="icon size-4 icon-chat"></span>
+                  Message Sofia
+                </button>
+                <button class="button button-small button-secondary" type="button" data-toast="Calling +44 20 [0000 0000]">
+                  <span class="icon size-4 icon-phone"></span>
+                  +44 20
+                  <span class="to-confirm">[0000 0000]</span>
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line">
+              <div class="bg-surface p-5">
+                <b class="block text-heading font-semibold tracking-heading">~5 min</b>
+                <span class="text-small text-muted">First reply, day or night</span>
+              </div>
+              <div class="bg-surface p-5">
+                <b class="block text-heading font-semibold tracking-heading">Your channel</b>
+                <span class="text-small text-muted">WhatsApp, Signal, email or phone</span>
+              </div>
+              <div class="bg-surface p-5">
+                <b class="block text-heading font-semibold tracking-heading">One person</b>
+                <span class="text-small text-muted">Same owner from quote to landing</span>
+              </div>
+              <div class="bg-surface p-5">
+                <b class="block text-heading font-semibold tracking-heading">On every page</b>
+                <span class="text-small text-muted">Never more than one tap away</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="mx-auto max-w-page px-4.5 pt-14 desk:px-7 desk:pt-21">
+          <div class="eyebrow">How it works</div>
+          <h2 class="mt-3 text-title leading-headline font-semibold tracking-display desk:text-headline">Four steps. One price. One person.</h2>
+          <div class="mt-9 grid grid-cols-1 gap-3.5 desk:grid-cols-4">
+            <div class="card p-5.5">
+              <span class="font-mono text-caption text-muted">01</span>
+              <b class="mt-3 mb-1.5 block text-subheading font-semibold tracking-heading desk:mt-6.5">Request</b>
+              <p class="text-label text-ink-soft">Two addresses, a time and who is travelling. One way, return or several stops.</p>
+            </div>
+            <div class="card p-5.5">
+              <span class="font-mono text-caption text-muted">02</span>
+              <b class="mt-3 mb-1.5 block text-subheading font-semibold tracking-heading desk:mt-6.5">Quote</b>
+              <p class="text-label text-ink-soft">One fixed, all-in price and the door-to-door time. Instant, or from a person in about 10 minutes.</p>
+            </div>
+            <div class="card p-5.5">
+              <span class="font-mono text-caption text-muted">03</span>
+              <b class="mt-3 mb-1.5 block text-subheading font-semibold tracking-heading desk:mt-6.5">Confirm</b>
+              <p class="text-label text-ink-soft">Your card is held, not charged, until the whole trip is confirmed.</p>
+            </div>
+            <div class="card p-5.5">
+              <span class="font-mono text-caption text-muted">04</span>
+              <b class="mt-3 mb-1.5 block text-subheading font-semibold tracking-heading desk:mt-6.5">Travel</b>
+              <p class="text-label text-ink-soft">One status line. You hear from us only when something changes.</p>
+            </div>
+          </div>
+          <p class="mt-3.5 text-small text-muted">
+            <a class="text-link" href="promise.html">What we promise at every step, and what happens when something goes wrong</a>
+          </p>
+        </section>
+        <section class="mx-auto max-w-page px-4.5 pt-14 desk:px-7 desk:pt-21">
+          <div class="eyebrow">Aircraft, by what you need</div>
+          <h2 class="mt-3 text-title leading-headline font-semibold tracking-display desk:text-headline">We recommend one. You can always see the others.</h2>
+          <div class="mt-9 grid grid-cols-1 gap-3.5 desk:grid-cols-3">
+            <div class="card p-6">
+              <span class="font-mono text-caption tracking-caps text-muted uppercase">Up to 6 seats</span>
+              <b class="mt-3.5 mb-1.5 block text-heading font-semibold tracking-heading">Light jet</b>
+              <p class="text-label text-ink-soft">The usual choice for one to six people and a dog. London to Nice in about 1 h 45.</p>
+            </div>
+            <div class="card p-6">
+              <span class="font-mono text-caption tracking-caps text-muted uppercase">Up to 8 seats</span>
+              <b class="mt-3.5 mb-1.5 block text-heading font-semibold tracking-heading">Midsize jet</b>
+              <p class="text-label text-ink-soft">More cabin and a bigger hold for skis, golf bags or a stroller.</p>
+            </div>
+            <div class="card p-6">
+              <span class="font-mono text-caption tracking-caps text-muted uppercase">Up to 5 seats</span>
+              <b class="mt-3.5 mb-1.5 block text-heading font-semibold tracking-heading">Helicopter</b>
+              <p class="text-label text-ink-soft">Short hops to a helipad near the door. A person confirms the landing site, usually within 10 minutes.</p>
+            </div>
+          </div>
+          <p class="mt-3.5 text-small text-muted">
+            <a class="text-link" href="aircraft.html">Compare the aircraft</a>
+          </p>
+        </section>
+        <section class="mx-auto max-w-page px-4.5 pt-14 desk:px-7 desk:pt-21">
+          <div class="eyebrow">Popular routes</div>
+          <h2 class="mt-3 text-title leading-headline font-semibold tracking-display desk:text-headline">Priced before you ask.</h2>
+          <div class="mt-9 grid grid-cols-1 gap-3.5 desk:grid-cols-4">
+            <template data-each="route in routes | first 4">
+              <a class="flex flex-col gap-1.5 card p-5.5 transition hover:border-ink" data-attr="href:route.link">
+                <span class="flex flex-wrap items-center gap-2">
+                  <span class="eyebrow"><span data-text="route.from"></span> → <span data-text="route.name"></span></span>
+                  <span class="ml-auto tag tag-info" data-if="route.needsPerson">A person confirms</span>
+                </span>
+                <b class="mt-1.5 block text-title-small font-semibold tracking-title" data-text="route.name"></b>
+                <span class="text-small text-muted"><span data-text="route.flightTime"></span> in the air · <span data-text="route.doorToDoor"></span> door to door</span>
+                <span class="mt-3.5 flex items-baseline gap-2 border-t border-line pt-3.5">
+                  <span class="text-small text-muted">From</span>
+                  <b class="text-subheading font-semibold" data-money="route.price"></b>
+                  <span class="text-small text-muted">all in</span>
+                  <span class="ml-auto icon size-4 icon-chevron-right"></span>
+                </span>
+              </a>
+            </template>
+          </div>
+          <p class="mt-3.5 text-small text-muted"><a class="text-link" href="routes.html">All routes</a> · or enter any two addresses above.</p>
+        </section>
+        <section class="mx-auto max-w-page px-4.5 pt-14 desk:px-7 desk:pt-21">
+          <div class="mt-9 grid grid-cols-1 gap-9 rounded-card bg-night p-7 text-on-dark desk:grid-cols-2 desk:rounded-band desk:p-11">
+            <div>
+              <div class="eyebrow text-on-dark-muted">For people who book for others</div>
+              <h2 class="mt-3 text-title leading-headline font-semibold tracking-display desk:text-title-large">Your clients, their trips and your commission in one place.</h2>
+              <p class="mt-4 mb-6 text-on-dark-soft">For travel advisers, concierges and executive assistants.</p>
+              <div class="flex flex-wrap items-center gap-3">
+                <a class="button button-light" href="workspace.html#concierge">Sign in with Google or Apple</a>
+                <a class="text-link text-on-dark" href="advisers.html">How it works for advisers</a>
+              </div>
+            </div>
+            <ul class="flex flex-col gap-3.5">
+              <li class="flex gap-3 text-on-dark-soft">
+                <span class="mt-1 icon size-4.5 text-mint icon-check"></span>
+                <div><b class="font-semibold text-on-dark">Commission before you book.</b> Shown on every quote, only to you, with payout dates.</div>
+              </li>
+              <li class="flex gap-3 text-on-dark-soft">
+                <span class="mt-1 icon size-4.5 text-mint icon-check"></span>
+                <div><b class="font-semibold text-on-dark">A playbook per client.</b> Addresses, pets, passports and preferences. Nothing re-entered.</div>
+              </li>
+              <li class="flex gap-3 text-on-dark-soft">
+                <span class="mt-1 icon size-4.5 text-mint icon-check"></span>
+                <div><b class="font-semibold text-on-dark">A live itinerary to forward.</b> One link for the principal, family or staff. Always current.</div>
+              </li>
+              <li class="flex gap-3 text-on-dark-soft">
+                <span class="mt-1 icon size-4.5 text-mint icon-check"></span>
+                <div><b class="font-semibold text-on-dark">A record of who approved what.</b> Exportable for the client’s file.</div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 bg-night text-on-dark-soft desk:mt-24">
+      <div class="mx-auto grid max-w-page grid-cols-2 gap-7 px-4.5 pt-10 pb-7 desk:grid-cols-footer desk:px-7 desk:pt-14 desk:pb-9">
+        <div class="max-desk:col-span-full">
+          <span class="flex items-center gap-2.5 font-mono text-label font-medium tracking-logo text-on-dark">
+            <span class="icon size-5.5 icon-logo"></span>
+            FBW
+          </span>
+          <p class="mt-3.5 max-w-75 text-label leading-roomy">Private flights, door to door. One fixed price, and a named person from quote to landing.</p>
+          <button class="mt-4.5 pill border-night-line-strong bg-transparent text-on-dark" type="button" data-open="chat" aria-haspopup="dialog">
+            <span class="size-2 animate-live rounded-full bg-live"></span>
+            Sofia · 24/7 · +44 20
+            <span class="to-confirm">[0000 0000]</span>
+          </button>
+        </div>
+        <div>
+          <h5 class="mt-1 mb-3 font-mono text-micro font-medium tracking-caps text-on-dark-faint uppercase">Fly</h5>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="request.html#empty">Get a fixed price</a>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="aircraft.html">Aircraft</a>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="routes.html">Routes</a>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="sign-in.html#sign-in">My trips</a>
+        </div>
+        <div>
+          <h5 class="mt-1 mb-3 font-mono text-micro font-medium tracking-caps text-on-dark-faint uppercase">FBW</h5>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="about.html">About us</a>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="promise.html">The promise</a>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="advisers.html">For advisers</a>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="sign-in.html#sign-in">Sign in</a>
+        </div>
+        <div>
+          <h5 class="mt-1 mb-3 font-mono text-micro font-medium tracking-caps text-on-dark-faint uppercase">Help</h5>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="help.html">Help and FAQ</a>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="help.html">Contact us</a>
+          <button class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" type="button" data-open="chat" aria-haspopup="dialog">Message Sofia</button>
+        </div>
+        <div>
+          <h5 class="mt-1 mb-3 font-mono text-micro font-medium tracking-caps text-on-dark-faint uppercase">The small print</h5>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="legal.html#terms">Booking terms</a>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="legal.html#privacy">Privacy</a>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="legal.html#operator">Who operates your flight</a>
+          <a class="block py-1.5 text-left text-label text-on-dark-soft hover:text-on-dark" href="legal.html#complaints">Complaints</a>
+        </div>
+      </div>
+      <div class="mx-4.5 flex max-w-286 flex-wrap gap-x-6 gap-y-2.5 border-t border-night-line pt-4.5 pb-30 text-caption text-on-dark-faint desk:mx-auto desk:pt-5 desk:pb-27.5">
+        <span>Flights operated by <span class="to-confirm">[Operator Ltd]</span>, UK CAA AOC <span class="to-confirm">[no.]</span>. FBW is <span class="to-confirm">[legal entity, company no.]</span>.</span>
+        <span class="ml-auto">Prototype · sample data · square brackets are facts to confirm</span>
+      </div>
+    </footer>
+
+    <!-- Sofia, always in reach on a phone -->
+    <aside class="fixed inset-x-2.5 bottom-2.5 z-20 flex items-center gap-2.5 rounded-card border border-line bg-surface/96 p-2.5 shadow-bar backdrop-blur-md desk:hidden" aria-label="Sofia, here for you">
+      <div class="avatar size-9.5 text-small">SM<span class="online-dot"></span></div>
+      <div class="min-w-0 flex-1 text-small leading-compact">
+        <b class="block text-label font-semibold">Sofia, here for you</b>
+        Replies in about 5 min
+      </div>
+      <button class="button button-small button-secondary px-3" type="button" data-open="chat" aria-haspopup="dialog">
+        <span class="icon size-4 icon-chat"></span>
+        Message
+      </button>
+      <button class="button-primary button button-small px-3" type="button" data-toast="Calling Sofia on +44 20 [0000 0000]" aria-label="Call Sofia">
+        <span class="icon size-4 icon-phone"></span>
+      </button>
+    </aside>
+
+    <!-- Panels and menus -->
+    <dialog id="menu" class="drawer" aria-label="Menu">
+      <div class="flex items-center gap-3 border-b border-line px-5.5 py-4.5">
+        <span class="flex items-center gap-2.5 font-mono text-label font-medium tracking-logo">
+          <span class="icon size-5.5 icon-logo"></span>
+          FBW
+        </span>
+        <button class="ml-auto icon-button" type="button" data-close aria-label="Close">
+          <span class="icon size-4 icon-close"></span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5.5">
+        <nav aria-label="Your trips" data-for="concierge adviser" hidden>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="workspace.html#concierge" data-attr="href:user.home">
+            Trips
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="client.html#record">
+            Clients
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="request.html#booker">
+            New trip
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+        </nav>
+        <nav aria-label="Menu">
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="index.html" aria-current="page">
+            Home
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="aircraft.html">
+            Aircraft
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="routes.html">
+            Routes
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="promise.html">
+            The promise
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="advisers.html">
+            For advisers
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="about.html">
+            About
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+          <a class="flex items-center justify-between border-b border-line px-0.5 py-4 text-subheading font-semibold tracking-snug aria-[current=page]:text-good" href="help.html">
+            Help
+            <span class="icon size-4.5 icon-chevron-right"></span>
+          </a>
+        </nav>
+        <div class="mt-5.5 grid gap-2.5">
+          <a class="button-primary button" href="request.html#empty">Get a fixed price</a>
+          <a class="button button-secondary" href="sign-in.html#sign-in" data-for="guest">Sign in</a>
+        </div>
+        <div class="mt-5.5 flex items-center gap-3">
+          <span class="text-small text-muted">Prices in</span>
+          <div class="segmented" role="group" aria-label="Currency">
+            <button class="segment" type="button" data-set-currency="GBP" aria-pressed="true">GBP</button>
+            <button class="segment" type="button" data-set-currency="EUR" aria-pressed="false">EUR</button>
+            <button class="segment" type="button" data-set-currency="USD" aria-pressed="false">USD</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="chat" class="drawer" aria-label="Message Sofia">
+      <div class="flex items-center gap-3 border-b border-line px-5.5 py-4.5">
+        <div class="flex items-center gap-3">
+          <div class="avatar">SM<span class="online-dot"></span></div>
+          <div>
+            <b class="block font-semibold">Sofia Marin</b>
+            <span class="block text-small text-muted">Replies in about 5 min · also on WhatsApp</span>
+          </div>
+        </div>
+        <button class="ml-auto icon-button" type="button" data-close aria-label="Close">
+          <span class="icon size-4 icon-close"></span>
+        </button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-5.5">
+        <div class="flex flex-col gap-2.5" data-messages aria-live="polite">
+          <div class="max-w-4/5 self-start rounded-panel rounded-bl-mark bg-ground px-3.5 py-2.5 text-label leading-copy">Hi <span data-text="user.first"></span>, I’m Sofia. <span data-if="trip">I own <span data-if="forClient"><span data-text="client.first"></span>’s trip</span><span data-if="forSelf">your trip</span> to <span data-text="trip.destination"></span>. </span>Ask me anything here, or on WhatsApp.<span class="mt-1 block font-mono text-micro opacity-60">10:31</span></div>
+        </div>
+        <template data-message="mine">
+          <div class="max-w-4/5 self-end rounded-panel rounded-br-mark bg-ink px-3.5 py-2.5 text-label leading-copy text-on-dark">
+            <span data-message-text></span>
+            <span class="mt-1 block font-mono text-micro opacity-60">10:44</span>
+          </div>
+        </template>
+        <template data-message="reply">
+          <div class="max-w-4/5 self-start rounded-panel rounded-bl-mark bg-ground px-3.5 py-2.5 text-label leading-copy">On it. I’ll come back to you by 10:55, here and on WhatsApp.<span class="mt-1 block font-mono text-micro opacity-60">10:45</span></div>
+        </template>
+      </div>
+      <form class="flex gap-2 border-t border-line px-5.5 pt-3.5 pb-5.5" data-chat>
+        <input class="h-11.5 min-w-0 flex-1 rounded-full border border-line-strong px-4" placeholder="Message Sofia" autocomplete="off" aria-label="Message">
+        <button class="grid size-11.5 flex-none place-items-center rounded-full bg-ink text-on-dark" type="submit" aria-label="Send">
+          <span class="icon size-4.5 icon-send"></span>
+        </button>
+      </form>
+    </dialog>
+    <dialog id="trust" class="drawer" aria-label="Why you can trust this">
+      <div class="flex items-center gap-3 border-b border-line px-5.5 py-4.5">
+        <b class="font-semibold">Why you can trust this</b>
+        <button class="ml-auto icon-button" type="button" aria-label="Close" data-close>
+          <span class="icon size-4 icon-close"></span>
+        </button>
+      </div>
+      <div class="flex-1 p-5.5">
+        <p class="mb-2.5 text-small text-muted">Every line here links to the source document. Square brackets are facts FBW is still verifying.</p>
+        <div class="flex gap-3.5 border-t border-line py-4">
+          <span class="mt-0.5 icon size-5 text-ink-soft icon-shield"></span>
+          <div>
+            <b class="block font-semibold">The operator</b>
+            <span class="block text-small text-muted"><span class="to-confirm">[Operator Ltd]</span> · UK CAA Air Operator Certificate <span class="to-confirm">[GB.000]</span> · <span class="to-confirm">[ARGUS / Wyvern]</span> audited</span>
+            <button class="mt-1.5 inline-block text-link" type="button" data-toast="Opens the source document">See document</button>
+          </div>
+        </div>
+        <div class="flex gap-3.5 border-t border-line py-4">
+          <span class="mt-0.5 icon size-5 text-ink-soft icon-users"></span>
+          <div>
+            <b class="block font-semibold">The crew</b>
+            <span class="block text-small text-muted">Two pilots on every flight · <span class="to-confirm">[n]</span> hours average · type-rated, recurrent training every 6 months</span>
+            <button class="mt-1.5 inline-block text-link" type="button" data-toast="Opens the source document">See document</button>
+          </div>
+        </div>
+        <div class="flex gap-3.5 border-t border-line py-4">
+          <span class="mt-0.5 icon size-5 text-ink-soft icon-jet"></span>
+          <div>
+            <b class="block font-semibold">The record</b>
+            <span class="block text-small text-muted"><span class="to-confirm">[n,nnn]</span> flights flown since <span class="to-confirm">[year]</span> · <span class="to-confirm">[safety record line]</span></span>
+            <button class="mt-1.5 inline-block text-link" type="button" data-toast="Opens the source document">See document</button>
+          </div>
+        </div>
+        <div class="flex gap-3.5 border-t border-line py-4">
+          <span class="mt-0.5 icon size-5 text-ink-soft icon-user"></span>
+          <div>
+            <b class="block font-semibold">The people behind FBW</b>
+            <span class="block text-small text-muted">Founded by <span class="to-confirm">[names]</span>, <span class="to-confirm">[background]</span>. Sofia Marin, operations lead, <span class="to-confirm">[n]</span> years in flight ops</span>
+            <button class="mt-1.5 inline-block text-link" type="button" data-toast="Opens the source document">See document</button>
+          </div>
+        </div>
+        <div class="flex gap-3.5 border-t border-line py-4">
+          <span class="mt-0.5 icon size-5 text-ink-soft icon-document"></span>
+          <div>
+            <b class="block font-semibold">Insurance and money</b>
+            <span class="block text-small text-muted"><span class="to-confirm">[Insurer]</span> · cards held, not charged, until confirmed · client money in a <span class="to-confirm">[segregated account]</span></span>
+            <button class="mt-1.5 inline-block text-link" type="button" data-toast="Opens the source document">See document</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="from-menu" class="menu" aria-label="Choose where you start">
+      <label class="mb-1.5 flex h-11.5 items-center gap-2.5 rounded-field border border-line-strong px-3 text-muted">
+        <span class="icon size-4 icon-search"></span>
+        <input class="min-w-0 flex-1 text-ink outline-none" placeholder="Address, postcode, airport or helipad" autocomplete="off" data-search="from-menu-list" aria-label="Choose where you start">
+      </label>
+      <div id="from-menu-list">
+        <div data-if="forClient">
+          <div class="px-2.5 pt-2.5 pb-1 eyebrow" data-list-heading>Saved for <span data-text="client.first"></span></div>
+          <template data-each="place in client.places">
+            <button class="option-row" type="button" data-row data-attr="data-pick:place.name data-note:place.code">
+              <span class="grid size-8.5 flex-none place-items-center rounded-segment bg-ground">
+                <span class="icon size-4" data-icon="place.icon"></span>
+              </span>
+              <span>
+                <b class="block text-label font-medium" data-text="place.name"></b>
+                <span class="block text-caption text-muted" data-text="place.code"></span>
+              </span>
+            </button>
+          </template>
+        </div>
+        <div class="px-2.5 pt-2.5 pb-1 eyebrow" data-list-heading>Popular</div>
+        <template data-each="place in places">
+          <button class="option-row" type="button" data-row data-attr="data-pick:place.name data-note:place.code">
+            <span class="grid size-8.5 flex-none place-items-center rounded-segment bg-ground">
+              <span class="icon size-4" data-icon="place.icon"></span>
+            </span>
+            <span>
+              <b class="block text-label font-medium" data-text="place.name"></b>
+              <span class="block text-caption text-muted" data-text="place.code"></span>
+            </span>
+          </button>
+        </template>
+        <div class="note mt-1 mb-1.5 tone-warn" role="alert" data-no-match hidden>
+          <span class="icon size-4.5 text-tone icon-pin"></span>
+          <div>
+            <b class="block font-semibold">We can’t find “<span data-searched></span>”.</b>
+            <span class="mt-0.5 block">Check the spelling, or try a postcode or the nearest town or airport.</span>
+          </div>
+        </div>
+        <button class="option-row" type="button" data-no-match hidden data-close data-toast="Sent to Sofia. She’ll find the address and add it to your trip.">
+          <span class="grid size-8.5 flex-none place-items-center rounded-segment bg-ground">
+            <span class="icon size-4 icon-chat"></span>
+          </span>
+          <span>
+            <b class="block text-label font-medium">Send it to Sofia</b>
+            <span class="block text-caption text-muted">She finds the address and adds it for you</span>
+          </span>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="to-menu" class="menu" aria-label="Choose where you’re going">
+      <label class="mb-1.5 flex h-11.5 items-center gap-2.5 rounded-field border border-line-strong px-3 text-muted">
+        <span class="icon size-4 icon-search"></span>
+        <input class="min-w-0 flex-1 text-ink outline-none" placeholder="Address, postcode, airport or helipad" autocomplete="off" data-search="to-menu-list" aria-label="Choose where you’re going">
+      </label>
+      <div id="to-menu-list">
+        <div data-if="forClient">
+          <div class="px-2.5 pt-2.5 pb-1 eyebrow" data-list-heading>Saved for <span data-text="client.first"></span></div>
+          <template data-each="place in client.places">
+            <button class="option-row" type="button" data-row data-attr="data-pick:place.name data-note:place.code">
+              <span class="grid size-8.5 flex-none place-items-center rounded-segment bg-ground">
+                <span class="icon size-4" data-icon="place.icon"></span>
+              </span>
+              <span>
+                <b class="block text-label font-medium" data-text="place.name"></b>
+                <span class="block text-caption text-muted" data-text="place.code"></span>
+              </span>
+            </button>
+          </template>
+        </div>
+        <div class="px-2.5 pt-2.5 pb-1 eyebrow" data-list-heading>Popular</div>
+        <template data-each="place in places">
+          <button class="option-row" type="button" data-row data-attr="data-pick:place.name data-note:place.code">
+            <span class="grid size-8.5 flex-none place-items-center rounded-segment bg-ground">
+              <span class="icon size-4" data-icon="place.icon"></span>
+            </span>
+            <span>
+              <b class="block text-label font-medium" data-text="place.name"></b>
+              <span class="block text-caption text-muted" data-text="place.code"></span>
+            </span>
+          </button>
+        </template>
+        <div class="note mt-1 mb-1.5 tone-warn" role="alert" data-no-match hidden>
+          <span class="icon size-4.5 text-tone icon-pin"></span>
+          <div>
+            <b class="block font-semibold">We can’t find “<span data-searched></span>”.</b>
+            <span class="mt-0.5 block">Check the spelling, or try a postcode or the nearest town or airport.</span>
+          </div>
+        </div>
+        <button class="option-row" type="button" data-no-match hidden data-close data-toast="Sent to Sofia. She’ll find the address and add it to your trip.">
+          <span class="grid size-8.5 flex-none place-items-center rounded-segment bg-ground">
+            <span class="icon size-4 icon-chat"></span>
+          </span>
+          <span>
+            <b class="block text-label font-medium">Send it to Sofia</b>
+            <span class="block text-caption text-muted">She finds the address and adds it for you</span>
+          </span>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="when-menu" class="menu" aria-label="When">
+      <div class="px-1.5 pt-1.5 pb-3">
+        <div class="segmented" role="group" aria-label="Leave or arrive">
+          <button class="segment" type="button" data-choose aria-pressed="true">Leave at</button>
+          <button class="segment" type="button" data-choose aria-pressed="false">Arrive by</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-1.5 px-1.5 pb-3" role="group" aria-label="Quick dates">
+        <template data-each="day in quickDates">
+          <button class="chip h-8.5 px-3 text-small" type="button" aria-pressed="false" data-attr="data-set-date:day.date" data-text="day.label"></button>
+        </template>
+      </div>
+      <div class="grid grid-cols-date-time gap-2.5 px-1.5 pb-2">
+        <label class="field">
+          Date
+          <input class="input" type="date" data-date min="2026-12-23" data-value="trip.flights.0.isoDate">
+        </label>
+        <label class="field">Time (local)<input class="input" type="time" data-time step="900" value="08:15"></label>
+      </div>
+      <div class="grid grid-cols-date-time gap-2.5 px-1.5 pb-2" data-if="trip.isReturn">
+        <label class="field">
+          Return date
+          <input class="input" type="date" min="2026-12-23" data-value="trip.flights.1.isoDate">
+        </label>
+        <label class="field">Time (local)<input class="input" type="time" step="900" value="15:00"></label>
+      </div>
+      <div class="p-1.5">
+        <button class="button-primary button button-small w-full" type="button" data-set-when data-close>Done</button>
+      </div>
+    </dialog>
+    <dialog id="who-menu" class="menu" aria-label="Who is travelling">
+      <div class="flex items-center gap-3 p-2.5">
+        <span class="grid size-8.5 place-items-center rounded-segment bg-ground">
+          <span class="icon size-4.5 icon-user"></span>
+        </span>
+        <div class="flex-1">
+          <b class="block font-medium">Adults</b>
+          <span class="text-caption text-muted">12 and over</span>
+        </div>
+        <button class="icon-button" type="button" aria-label="Fewer Adults" data-count="-adults">
+          <span class="icon size-4 icon-minus"></span>
+        </button>
+        <span class="w-5.5 text-center font-mono font-medium" data-counter="adults" aria-live="polite">1</span>
+        <button class="icon-button" type="button" aria-label="More Adults" data-count="+adults">
+          <span class="icon size-4 icon-plus"></span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 p-2.5">
+        <span class="grid size-8.5 place-items-center rounded-segment bg-ground">
+          <span class="icon size-4.5 icon-child"></span>
+        </span>
+        <div class="flex-1">
+          <b class="block font-medium">Children</b>
+          <span class="text-caption text-muted">2 to 11</span>
+        </div>
+        <button class="icon-button" type="button" aria-label="Fewer Children" data-count="-children">
+          <span class="icon size-4 icon-minus"></span>
+        </button>
+        <span class="w-5.5 text-center font-mono font-medium" data-counter="children" aria-live="polite">0</span>
+        <button class="icon-button" type="button" aria-label="More Children" data-count="+children">
+          <span class="icon size-4 icon-plus"></span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 p-2.5">
+        <span class="grid size-8.5 place-items-center rounded-segment bg-ground">
+          <span class="icon size-4.5 icon-baby"></span>
+        </span>
+        <div class="flex-1">
+          <b class="block font-medium">Infants</b>
+          <span class="text-caption text-muted">Under 2, on a lap</span>
+        </div>
+        <button class="icon-button" type="button" aria-label="Fewer Infants" data-count="-infants">
+          <span class="icon size-4 icon-minus"></span>
+        </button>
+        <span class="w-5.5 text-center font-mono font-medium" data-counter="infants" aria-live="polite">0</span>
+        <button class="icon-button" type="button" aria-label="More Infants" data-count="+infants">
+          <span class="icon size-4 icon-plus"></span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 p-2.5">
+        <span class="grid size-8.5 place-items-center rounded-segment bg-ground">
+          <span class="icon size-4.5 icon-paw"></span>
+        </span>
+        <div class="flex-1">
+          <b class="block font-medium">Dogs and cats</b>
+          <span class="text-caption text-muted">Travel in the cabin with you</span>
+        </div>
+        <button class="icon-button" type="button" aria-label="Fewer Dogs and cats" data-count="-pets">
+          <span class="icon size-4 icon-minus"></span>
+        </button>
+        <span class="w-5.5 text-center font-mono font-medium" data-counter="pets" aria-live="polite">0</span>
+        <button class="icon-button" type="button" aria-label="More Dogs and cats" data-count="+pets">
+          <span class="icon size-4 icon-plus"></span>
+        </button>
+      </div>
+      <div class="flex items-center gap-3 p-2.5">
+        <span class="grid size-8.5 place-items-center rounded-segment bg-ground">
+          <span class="icon size-4.5 icon-bag"></span>
+        </span>
+        <div class="flex-1">
+          <b class="block font-medium">Hold bags</b>
+          <span class="text-caption text-muted">Skis and golf bags count as one</span>
+        </div>
+        <button class="icon-button" type="button" aria-label="Fewer Hold bags" data-count="-bags">
+          <span class="icon size-4 icon-minus"></span>
+        </button>
+        <span class="w-5.5 text-center font-mono font-medium" data-counter="bags" aria-live="polite">1</span>
+        <button class="icon-button" type="button" aria-label="More Hold bags" data-count="+bags">
+          <span class="icon size-4 icon-plus"></span>
+        </button>
+      </div>
+      <div class="p-1.5">
+        <button class="button-primary button button-small w-full" type="button" data-close>Done</button>
+      </div>
+    </dialog>
+
+    <!-- Short messages -->
+    <div id="toast" class="fixed inset-x-4 bottom-22 z-50 mx-auto w-fit animate-rise rounded-button bg-ink px-4.5 py-3 text-label text-on-dark shadow-popover desk:bottom-7" role="status" hidden></div>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/bind.js"></script>
+    <script src="scripts/app.js"></script>
+    <script src="scripts/prototype.js"></script>
+  </body>
+</html>
