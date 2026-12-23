@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All screens and states · FBW prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="styles/site.css">
+  </head>
+  <body>
+    <!-- A map of the prototype: pick a state on the left, see it on the right. Leave it out of the app. -->
+    <main class="desk:flex desk:h-screen">
+      <nav class="overflow-y-auto border-line bg-surface p-5.5 desk:w-80 desk:flex-none desk:border-r" aria-label="Screens and states">
+        <h1 class="text-heading font-semibold tracking-heading">All screens and states</h1>
+        <p class="mt-1.5 text-small text-muted">Each one is its own markup, with its own address you can share.</p>
+
+        <h2 class="mt-6.5 mb-1.5 eyebrow">Booking</h2>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Home <span class="ml-auto text-caption text-muted">1</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="index.html#home" target="preview">Home</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Request <span class="ml-auto text-caption text-muted">18</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#empty" target="preview">Empty</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#filled" target="preview">Filled in</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#return" target="preview">Return</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#multi-leg" target="preview">Multi-leg</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#booker" target="preview">Booking for a client</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#booker-return" target="preview">Booking a return for a client</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#booker-multi-leg" target="preview">Booking multi-leg for a client</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#needs-a-person" target="preview">Sofia prices this one</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#loading" target="preview">Loading: working out the price</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#error-missing" target="preview">Error: something’s missing</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#error-address" target="preview">Error: address not found</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#error-same-place" target="preview">Error: same start and end</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#error-too-far" target="preview">Error: too far to fly</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#error-past-date" target="preview">Error: date in the past</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#error-too-soon" target="preview">Error: too soon to price online</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#error-legs-overlap" target="preview">Error: legs overlap</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#error-legs-gap" target="preview">Check: legs don’t join up</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="request.html#error-too-many" target="preview">Error: too many people</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Quote <span class="ml-auto text-caption text-muted">12</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#one-way" target="preview">One way</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#return" target="preview">Return</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#multi-leg" target="preview">Multi-leg</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#client" target="preview">For a client</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#commission" target="preview">For a client, with commission</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#biggin-hill" target="preview">Biggin Hill chosen</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#other-aircraft" target="preview">Other aircraft open</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#sofia-offer" target="preview">Sofia’s offer</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#loading" target="preview">Loading</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#error-no-price" target="preview">Error: price didn’t load</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#error-fully-booked" target="preview">Error: no aircraft free</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="quote.html#error-price-ended" target="preview">Error: held price ended</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Sofia prices it <span class="ml-auto text-caption text-muted">4</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="check.html#waiting" target="preview">Sofia prices this one</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="check.html#offer-ready" target="preview">Offer ready</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="check.html#error-running-late" target="preview">Error: Sofia needs longer</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="check.html#error-not-possible" target="preview">Error: landing not possible</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Price ended <span class="ml-auto text-caption text-muted">1</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="price-ended.html#expired" target="preview">Held price ended</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Sign in to book <span class="ml-auto text-caption text-muted">14</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#create" target="preview">Create an account</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#sign-in" target="preview">Sign in</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#code" target="preview">Enter the code</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#details" target="preview">Your details</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#loading" target="preview">Loading: checking the code</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#error-email" target="preview">Error: email not valid</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#error-account-exists" target="preview">Error: account already exists</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#error-no-account" target="preview">Error: no account with that email</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#error-apple" target="preview">Error: Apple didn’t finish</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#error-code" target="preview">Error: wrong code</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#error-code-expired" target="preview">Error: code ran out</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#error-locked" target="preview">Error: too many tries</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#error-details" target="preview">Error: name or mobile missing</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="account.html#error-signed-out" target="preview">Error: signed out while booking</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Sign in <span class="ml-auto text-caption text-muted">4</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="sign-in.html#sign-in" target="preview">Sign in</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="sign-in.html#create" target="preview">Create an account</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="sign-in.html#code" target="preview">Enter the code</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="sign-in.html#details" target="preview">Your details</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Confirm <span class="ml-auto text-caption text-muted">13</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#traveller" target="preview">Traveller</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#multi-leg" target="preview">Multi-leg</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#client" target="preview">For a client</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#route-credit" target="preview">Paying with route credit</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#loading" target="preview">Loading: holding the card</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#error-no-traveller" target="preview">Error: no one is flying</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#error-no-name" target="preview">Error: name or mobile missing</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#error-passport" target="preview">Error: passport runs out too soon</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#error-card-declined" target="preview">Error: card declined</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#error-bank-check" target="preview">Error: bank check not finished</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#error-credit" target="preview">Error: not enough route credit</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#error-aircraft-taken" target="preview">Error: aircraft just taken</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="confirm.html#error-connection" target="preview">Error: connection lost while booking</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Trip <span class="ml-auto text-caption text-muted">12</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#confirming" target="preview">Being confirmed</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#confirmed" target="preview">Confirmed</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#multi-leg" target="preview">Multi-leg, confirmed</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#client" target="preview">For a client, confirmed</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#changed" target="preview">Something changed</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#loading" target="preview">Loading</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#empty" target="preview">Empty: no trips yet</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#error-not-confirmed" target="preview">Error: we can’t confirm the trip</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#error-weather" target="preview">Error: weather delay</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#error-late-leg" target="preview">Error: a late leg moves the next</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#error-offline" target="preview">Error: no connection</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="trip.html#error-message" target="preview">Error: message not sent</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Client’s trip link <span class="ml-auto text-caption text-muted">9</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client-link.html#approve" target="preview">Waiting for approval</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client-link.html#approved" target="preview">Approved</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client-link.html#upcoming" target="preview">Confirmed</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client-link.html#on-the-day" target="preview">On the day</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client-link.html#multi-leg" target="preview">Multi-leg</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client-link.html#loading" target="preview">Loading</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client-link.html#turned-off" target="preview">Turned off</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client-link.html#error-price-ended" target="preview">Error: approval came too late</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client-link.html#error-link-ended" target="preview">Error: trip link has ended</a></li>
+          </ul>
+        </details>
+
+        <h2 class="mt-6.5 mb-1.5 eyebrow">For people who book for others</h2>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Workspace <span class="ml-auto text-caption text-muted">4</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="workspace.html#concierge" target="preview">Concierge</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="workspace.html#adviser" target="preview">Travel adviser, with commission</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="workspace.html#empty" target="preview">Empty: no trips yet</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="workspace.html#loading" target="preview">Loading</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Client record <span class="ml-auto text-caption text-muted">2</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client.html#record" target="preview">Client record</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="client.html#empty" target="preview">Empty: new client</a></li>
+          </ul>
+        </details>
+
+        <h2 class="mt-6.5 mb-1.5 eyebrow">Website</h2>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Aircraft <span class="ml-auto text-caption text-muted">1</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="aircraft.html#all" target="preview">All aircraft</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Routes <span class="ml-auto text-caption text-muted">1</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="routes.html#all" target="preview">All routes</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">One route <span class="ml-auto text-caption text-muted">2</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="route.html#priced" target="preview">Priced online</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="route.html#needs-a-person" target="preview">Sofia prices this one</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">The promise <span class="ml-auto text-caption text-muted">1</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="promise.html#promise" target="preview">The promise</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">For advisers <span class="ml-auto text-caption text-muted">2</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="advisers.html#register" target="preview">Register</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="advisers.html#registered" target="preview">Registered</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">About us <span class="ml-auto text-caption text-muted">1</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="about.html#about" target="preview">About us</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Help and FAQ <span class="ml-auto text-caption text-muted">1</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="help.html#help" target="preview">Help and FAQ</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">The small print <span class="ml-auto text-caption text-muted">4</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="legal.html#terms" target="preview">Booking terms</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="legal.html#privacy" target="preview">Privacy</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="legal.html#operator" target="preview">Who operates your flight</a></li>
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="legal.html#complaints" target="preview">Complaints</a></li>
+          </ul>
+        </details>
+
+        <h2 class="mt-6.5 mb-1.5 eyebrow">When something breaks</h2>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Page not found <span class="ml-auto text-caption text-muted">1</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="not-found.html#not-found" target="preview">Page not found</a></li>
+          </ul>
+        </details>
+        <details class="border-b border-line">
+          <summary class="flex items-center gap-2 py-2.5 text-label font-medium">Something went wrong <span class="ml-auto text-caption text-muted">1</span></summary>
+          <ul class="pb-2.5">
+            <li><a class="block rounded-segment px-2 py-1.5 text-small text-ink-soft hover:bg-hover aria-[current=true]:bg-ink aria-[current=true]:text-on-dark" href="error.html#error" target="preview">Something went wrong</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="group flex min-w-0 flex-1 flex-col max-desk:hidden" data-width="desktop">
+        <div class="flex items-center gap-3.5 border-b border-line px-5.5 py-3">
+          <div class="segmented" role="group" aria-label="Preview width">
+            <button class="segment" type="button" data-set-width="desktop" aria-pressed="true">Desktop</button>
+            <button class="segment" type="button" data-set-width="phone" aria-pressed="false">Phone</button>
+          </div>
+          <a class="ml-auto text-link text-small" href="index.html" target="_blank" data-open-alone>Open on its own</a>
+        </div>
+        <iframe class="mx-auto w-full flex-1 bg-ground group-data-[width=phone]:my-4.5 group-data-[width=phone]:max-w-phone group-data-[width=phone]:rounded-panel group-data-[width=phone]:shadow-popover" name="preview" src="index.html" title="Preview"></iframe>
+      </div>
+    </main>
+    <script src="scripts/states.js"></script>
+  </body>
+</html>
